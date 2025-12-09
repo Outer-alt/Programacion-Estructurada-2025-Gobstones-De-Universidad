@@ -1,0 +1,118 @@
+program {
+    
+}
+
+/*PRACTICA DE UNIDAD N°3*/
+
+/*Punto 3.1*/
+procedure Mover3VecesAlNorte(){
+    /*
+    PROPOSITO: Mover 3 celdas al norte de la posicion actual.
+    PRECONDICIONES: *Requiere que haya un largo de 3 celdas hacia el norte
+    */
+    repeat (3){
+        Mover(Norte)
+    }
+}
+
+/*Punto 3.2*/
+procedure Mover3VecesAlEste(){
+    /*
+    PROPOSITO: Mover 3 celdas al este de la posicion actual.
+    PRECONDICIONES: *Requiere que haya un largo de 3 celdas hacia el este.
+    */
+    repeat (3){
+        Mover(Este)
+    }
+}
+
+/*Punto 3.3*/
+procedure Poner6DeColorNegro(){
+    /*
+    PROPOSITO: Poner 6 bolitas de color negro sobre la celda actual.
+    PRECONDICIONES: *Ninguna.
+    */
+    repeat (6){
+        Poner(Negro)        
+    }
+}   
+
+/*Punto 3.4*/
+procedure Poner6DeColorVerde(){
+    /*
+    PROPOSITO: Poner 6 bolitas de color verde sobre la celda actual.
+    Precondiciones: *Ninguna.
+    */
+    repeat (6){
+        Poner(Verde)
+    }
+}
+
+/*Punto 3.5*/
+procedure DibujarRectánguloRojoYNegroDe5x3(){
+    /*
+    PROPOSITO: Dibujar rectángulo rojo y negro, con 5 columnas y 3 filas.
+    PRECONDICIONES: *Requiere que haya un tablero con un minimo de 5 columnas y 3 filas.
+    */
+    repeat (2){
+        DibujarLargoRojoYNegroDe5()
+        Mover5CeldasHaciaElOeste()
+        Mover(Norte)
+    }
+    DibujarLargoRojoYNegroDe5()
+}
+
+procedure DibujarLargoRojoYNegroDe5(){
+    /*
+    PROPOSITO: Dibujar largo de bolitas en rojo y negro de 5 celdas hacia el Este.
+    PRECONDICIONES: *Requiere que haya 5 celdas de largo hacia el Este.
+    */
+    repeat(4){
+        PonerRojoYNegro()
+        Mover(Este)
+    }
+    PonerRojoYNegro()
+}
+
+/*Punto 3.6*/
+procedure PintarElTableroDeAzul(){
+    /*
+    PROPOSITO: Pintar un tablero de 10 columnas y 7 filas de azul.
+    PRECONDICONES:  *Requiere que haya un minimo de 10 columnas y 7 filas.
+                    *Requiere que el tablero este vacio.
+    */
+    repeat(10){
+        PintarAzul7VecesHaciaElEste()
+        Mover7VecesHaciaElOeste()
+        Mover(Norte)
+    }
+    PintarAzul7VecesHaciaElEste()
+}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,259 @@
+program {
+     CopiarOrigenEnEsquinas()
+    
+}
+
+procedure Mover_Si(){
+    if (hayBolitas_Hacia_(Azul, Este)){
+        Mover(Norte)
+    }
+    else {
+        Mover(Norte)
+        Mover(Norte)
+    }
+}
+
+
+/*Unidad #09 punto 1 */
+function hayBolitas_EnCeldaAl_(color, dirección){
+    /*
+    Propósito: Indica si hay bolitas de *color* hacia la celda lindante *dirección*.
+    Precondición: *Requiere que haya una celda lindante hacia *dirección*
+    Parametros: *color - Color: color de bolita a indicar si hay.
+                *dirección - Dirección: dirección a indicar si hay bolita. 
+    Tipo: Boole
+    */
+    Mover(dirección)
+    return (hayBolitas(color))
+}
+
+/*Unidad #09 punto 2 Biblioteca*/
+function hayBolitas_Al_(color, dirección){
+    /*
+    Propósito: Indica si hay una celda lindante en la dirección indicada y si la misma tiene bolitas del color dado.
+    Precondición: *Ninguna.
+    Parametros: *color - Color: color a indicar si hay.
+                *dirección - Dirección: dirección a indicar si hay celda. 
+    Tipo: Boole
+    */
+    
+    return (puedeMover(dirección) && hayBolitas_EnCeldaAl_(color, dirección)
+    )
+}
+
+
+
+/*Unidad #09 punto 3*/
+function hayBolitas_EnElBorde_(color, dirección){
+    /*
+    Propósito: Indica si hay bolitas de *color* hacia el borde de *dirección*.
+    Precondición: *Ninguna
+    Parametros: color - Color: Color a detectar. 
+                dirección - Dirección: Dirección a ir al borde.
+    Tipo: Boole
+    */
+    IrAlBorde(dirección)
+    return (hayBolitas(color))
+}
+
+/*Unidad #09 punto 4*/
+function hayBolitas_Hacia_(color, direcciónDeFila){
+    /*
+    Propósito: indica si hay bolitas de la fila hacia *direcciónDeFila*
+    Precondición: *Requiere que al menos una celda hacia *direcciónDeFila*
+    Parametros: color - Color: Color a detectar. 
+                direcciónDeFila - Dirección:
+    Tipo: Boole
+    */
+    Mover(direcciónDeFila)
+    while (puedeMover(direcciónDeFila) && not hayBolitas(color)){
+        Mover(direcciónDeFila)
+        
+    }
+    return (hayBolitas(color))
+}
+
+/*Unidad #09 punto 5*/
+function hayCeldaVacíaHacia_(direcciónDeFila){
+    /*
+    Propósito: Indica si en alguna de las celdas hacia *direcciónDeFila* hay una que este vacía sin incluir la celda actual.
+    Precondición: *Requiere que haya una celda hacía *direcciónDeFila*
+    Parametros: *direcciónDeFila - Dirección: dirección de fila a elegir.
+    Tipo: Boole
+    */
+    Mover(dirección)
+    while (puedeMover(direcciónDeFila)){
+        Mover(direcciónDeFila)
+    }
+    return (esCeldaVacía)
+}
+
+/*Unidad #09 punto 6*/
+function hayAlgunaBolita_(color){
+    /*
+    Propósito: Indica si en alguna celda del tablero hay una bolita de *color*.
+    Precondición: *Ninguna
+    Parametros: *color - Color: color a detectar si hay en el tablero.
+    Tipo: Boole
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) && hayBolitas(color)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) 
+    }
+    return (hayBolitas(color))
+}
+
+/*Unidad #09 punto 7*/
+function hayAlgunaCeldaVacía(){
+        /*
+    Propósito: Indica si en alguna celda del tablero hay alguna celda vacía.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) && esCeldaVacía()){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) 
+    }
+    return (esCeldaVacía)
+}
+
+/*VARIABLES*/
+
+/*Unidad #09 punto 8*/
+procedure CopiarCeldaAl_(direcciónAPegar){
+    /*
+    Propósito: Copiar celda actual hacia la lindante al *dirección*.
+    Precondición: *Ninguna
+    Parametros: *direcciónAPegar - Dirección: dirección a pegar.
+    */
+    MoverTodasLasDe_Al_(Azul, direcciónAPegar)
+    MoverTodasLasDe_Al_(Negro, direcciónAPegar)
+    MoverTodasLasDe_Al_(Rojo, direcciónAPegar)
+    MoverTodasLasDe_Al_(Verde, direcciónAPegar)
+}
+
+procedure MoverTodasLasDe_Al_(colorDeBolitasAMover, direcciónAMover){
+    /*
+    Propósito: Copia y mueve todas las bolitas de *colorDeBolitasAMover* hacia *dirección*
+    Precondición: *Ninguna
+    Parametros: *colorDeBolitasAMover - color: color a mover.
+                *direcciónAMover - dirección: dirección a mover.
+    */
+    colorActual := nroBolitas(colorDeBolitasAMover)
+    if (hayBolitas(colorDeBolitasAMover)){
+        Mover(direcciónAMover)
+        SacarTodasLasDeColor_(colorDeBolitasAMover)
+        Poner_DeColor_(colorActual, colorDeBolitasAMover)
+        Mover(opuesto(direcciónAMover))
+    }
+}
+
+/*Unidad #09 punto 9*/
+
+procedure CopiarOrigenEnEsquinas(){
+    /*
+    Propósito: Copiar la celda actual y pegar en cada esquina del tablero.
+    Precondición: *Requiere que se posicione en una esquina.
+    Observación: Al haber variables para copiar, al copiar 0, pegara 0. Asi que no habra falta una 
+                 precondición o una alternativa condicional para requerir que haya o no color.
+    */
+    contadorAzul := nroBolitas(Azul) 
+    contadorNegro := nroBolitas(Negro) 
+    contadorRojo := nroBolitas(Rojo) 
+    contadorVerde := nroBolitas(Verde)
+    IrAlBorde(Este)
+    VaciarLaCeldaSiHayAlguna()
+    PegarColores(contadorAzul, contadorNegro, contadorRojo, contadorVerde)
+    IrAlBorde(Norte)
+    VaciarLaCeldaSiHayAlguna()
+    PegarColores(contadorAzul, contadorNegro, contadorRojo, contadorVerde)
+    IrAlBorde(Oeste)
+    VaciarLaCeldaSiHayAlguna()
+    PegarColores(contadorAzul, contadorNegro, contadorRojo, contadorVerde)
+
+}
+
+procedure VaciarLaCeldaSiHayAlguna(){
+    /*
+    Propósito: Vacía la celda de bolitas segun las que haya.
+    Precondición: *Ninguna
+    */
+    Vaciar_SiHay(Azul)
+    Vaciar_SiHay(Negro)
+    Vaciar_SiHay(Rojo)
+    Vaciar_SiHay(Verde)
+}
+
+procedure PegarColores(contadorAPonerAzul, contadorAPonerNegro, contadorAPonerRojo, contadorAPonerVerde){
+    /*
+    Propósito: Pegar colores *contadorAPonerAzul*, *contadorAPonerNegro*, 
+               *contadorAPonerRojo*, *contadorAPonerVerde* en la celda actual.
+    Precondición: *Requiere que se utilice en un procedimiento con 4 variables.
+    Parametros: *contadorAPonerAzul - Cantidad: cantidad a comparar.
+                *contadorAPonerNegro - Cantidad: cantidad a comparar.
+                *contadorAPonerRojo - Cantidad: cantidad a comparar.
+                *contadorAPonerVerde - Cantidad: cantidad a comparar.
+    */
+    PegarAzules(contadorAPonerAzul)
+    PegarNegros(contadorAPonerNegro)
+    PegarRojos(contadorAPonerRojo)
+    PegarVerdes(contadorAPonerVerde)
+}
+
+procedure Vaciar_SiHay(color){
+    /*
+    Propósito: Vacía la celda actual de *color*.
+    Precondición: *Ninguna.
+    Parametros: *color - Color: color a sacar.
+    */
+    if (hayBolitas(color)){
+        Sacar_DeColor_(nroBolitas(color), color)
+    }
+}
+
+procedure PegarAzules(contadorAPonerAzul){
+    /*
+    Propósito: Pega la cantidad de bolitas obtenidas de una variable *contadorAPonerAzul* sobre la celda.
+    Precondición: Requiere que sea parte de un procedimiento con variables.
+    Parametros: *contadorAPonerAzul - Cantidad: cantidad a comparar.
+    */
+    while (nroBolitas(Azul) /= contadorAPonerAzul){
+        Poner(Azul)
+    }
+}
+
+
+procedure PegarNegros(contadorAPonerNegro){
+    /*
+    Propósito: Pega la cantidad de bolitas obtenidas de una variable *contadorAPonerNegro* sobre la celda.
+    Precondición: Requiere que sea parte de un procedimiento con variables.
+    Parametros: *contadorAPonerNegro - Cantidad: cantidad a comparar.
+    */
+    while (nroBolitas(Negro) /= contadorAPonerNegro){
+        Poner(Negro)
+    }
+}
+
+
+procedure PegarRojos(contadorAPonerRojo){
+    /*
+    Propósito: Pega la cantidad de bolitas obtenidas de una variable *contadorAPonerRojo* sobre la celda.
+    Precondición: Requiere que sea parte de un procedimiento con variables.
+    Parametros: *contadorAPonerRojo - Cantidad: cantidad a comparar.
+    */
+    while (nroBolitas(Rojo) /= contadorAPonerRojo){
+        Poner(Rojo)
+    }
+}
+
+
+procedure PegarVerdes(contadorAPonerVerde){
+    /*
+    Propósito: Pega la cantidad de bolitas obtenidas de una variable *contadorAPonerAzul* sobre la celda.
+    Precondición: Requiere que sea parte de un procedimiento con variables.
+    Parametros: *contadorAPonerVerde - Cantidad: cantidad a comparar.
+    */
+    while (nroBolitas(Verde) /= contadorAPonerVerde){
+        Poner(Verde)
+    }
+}

@@ -1,0 +1,1536 @@
+program {
+    return (previoFecha_(elDíaQueNvevoEnBsAs()))
+}
+
+/*Unidad  4 punto 9*/
+procedure Poner_DeColor_(cantidadAPoner, colorAPoner){
+	/*
+Propósito: Poner bolitas según la cantidad descrita por *cantidadAPoner* y del color elegido por *colorAPoner*. 
+
+Precondición: *Ninguna
+
+Parámetros: *cantidadAPoner – Número: cantidad a colocar.
+		*colorAPoner – Color: color a colocar
+*/
+	repeat (cantidadAPoner){
+		Poner(colorAPoner)
+	}
+} 
+
+/*UNIDAD 10 Programación Estructurada*/
+function  cantidadDeVotosDe_(partidoPolítico){
+    
+    return(True)
+}
+
+/*Ejercicio 1 punto a, b y c*/
+type DíaDeLaSemana is variant {
+    /*
+    Propósito: Modela dias de la semana.
+    */
+    case Lunes {} 
+    case Martes {}
+    case Miercoles {}
+    case Jueves {}
+    case Viernes {}
+    case Sabado {}
+    case Domingo {}
+}
+
+function díaSiguiente_(unDía){
+    /*
+    Propósito: Describe el dia siguiente de *unDía*.
+    Precondición: *Ninguna.
+    Parametros: *unDía - Día de la semana: día de la semana a escoger.
+    Tipo: Día de la semana
+    */
+    return  (choose
+                    Lunes       when (unDía == Domingo)
+                    Martes      when (unDía == Lunes)
+                    Miercoles   when (unDía == Martes)
+                    Jueves      when (unDía == Miercoles)
+                    Viernes     when (unDía == Jueves)
+                    Sabado      when (unDía == Viernes)
+                    Domingo     otherwise
+            )
+}
+
+function diaPrevio_(unDía){
+    /*
+    Propósito: Describe el dia previo de *unDía*.
+    Precondición: *Ninguna.
+    Parametros: *unDía - Día de la semana: día de la semana a escoger.
+    Tipo: Día de la semana
+    */
+    return  (choose 
+                    Lunes       when (unDía == Martes)
+                    Martes      when (unDía == Miercoles)
+                    Miercoles   when (unDía == Jueves)
+                    Jueves      when (unDía == Viernes)
+                    Viernes     when (unDía == Sabado)
+                    Sabado      when (unDía == Domingo)
+                    Domingo     otherwise
+            )
+}
+    
+function esDíaDeFinDeSemana_(unDía){
+    /*
+    Propósito: Describe si *unDía* es un día de fin de semana.
+    Precondición: *Ninguna.
+    Parametros: *unDía - Día de la semana: día de la semana a escoger.
+    Tipo: Día de la semana.
+    */
+    return ( 
+                    (unDía == Sabado) ||
+                    (unDía == Domingo)
+    
+            )
+}
+
+/*Ejercicio 2 En papel*/
+type PartidoPolítco is variant{
+    /*
+    Propósito: Modela los 4 partidos politicos.
+    */
+    case DemocracíaPorLaVerdad{}
+    case UnidosPorLaRepública{}
+    case LiberalesPorLaLibertad{}
+    case IzquierdaDeLosObreros{}
+    
+}
+
+/*a)*/
+function tieneMásVotantes_Que_(priPartidoAEscoger, segPartidoAEscoger){
+    /*
+    Propósito: Indica si *priPartidoAEscoger* tiene más votantes que *segPartidoAEscoger*
+    Precondición: *Ninguna
+    Parametros: *priPartidoAEscoger - partido político a colocar para su comparación.
+                *segPartidoAEscoger - partido político a colocar para su comparación.
+    Tipo: Boole
+    */
+    return  (choose  
+                    priPartidoAEscoger when (cantidadDeVotosDe_(priPartidoAEscoger) > cantidadDeVotosDe_(segPartidoAEscoger)) 
+                    segPartidoAEscoger otherwise
+            )
+}
+
+/*b)*/
+function elQueTieneMásVotos(){
+    /*
+    Propósito: Describe el partido con mas votos.
+    Precondición: *Ninguna
+    */
+    return  (choose
+                    DemocracíaPorLaVerdad        when (masVotosDe_QueOtros(DemocracíaPorLaVerdad))
+                    UnidosPorLaRepública        when (masVotosDe_QueOtros(UnidosPorLaRepública))
+                    LiberalesPorLaLibertad       when (masVotosDe_QueOtros(LiberalesPorLaLibertad))
+                    IzquierdaDeLosObreros         otherwise
+            )
+}
+
+
+function masVotosDe_QueOtros(partidoPolítico){
+    /*
+    Propósito: Indica el partido con mayor número de votos.
+    Precondición: *Ninguna.
+    Tipo: Número
+    */
+    return  (choose
+                cantidadDeVotosDe_(partidoPolítico) when (cantidadDeVotosDe_(partidoPolítico) > cantidadDeVotosDe_(DemocracíaPorLaVerdad))
+                cantidadDeVotosDe_(partidoPolítico) when (cantidadDeVotosDe_(partidoPolítico) > cantidadDeVotosDe_(UnidosPorLaRepública))
+                cantidadDeVotosDe_(partidoPolítico) when (cantidadDeVotosDe_(partidoPolítico) > cantidadDeVotosDe_(LiberalesPorLaLibertad))
+                cantidadDeVotosDe_(partidoPolítico) when (cantidadDeVotosDe_(partidoPolítico) > cantidadDeVotosDe_(IzquierdaDeLosObreros))
+                cantidadDeVotosDe_(partidoPolítico) otherwise
+            )
+}
+
+
+// c)
+function habráBallotage(){
+    /*
+    Proposito: Indica si habrá ballotage.
+    Precondicion: Ninguna.
+    Tipo: Booleano.
+    */
+    return( not tieneMasDel50ElMasVotado() && not elMasVotadoLeSaca10AlSegundo() )
+}
+
+function elSegundoMásVotado(){
+    /*
+    Proposito: Describe al segundo politico mas votado.
+    Precondicion: Ninguna.
+    Tipo: PartidoPolitico.
+    */
+    partidoActual:= DemocracíaPorLaVerdad
+    
+    elSegMásVotado:= partidoActual
+    while (partidoActual /= IzquierdaDeLosObreros){
+        partidoActual:= siguiente(partidoActual)
+        elSegMásVotado:= asignar_SiTieneMásVotosQue_YNoEsElMásVotado(partidoActual,elSegMasVotado)
+    }
+    
+    return(elMasVotado)
+}
+
+function asignar_SiTieneMásVotosQue_YNoEsElMásVotado(partido1,partido2){
+    /*
+    Proposito: Describe al partido *partido1* si tiene mas votos que *partido2* y a su vez no es el más votado. Describe al partido *partido2* sino.
+    Precondicion: Ninguna.
+    Parametros: partido1: PartidoPolitico   - El primer  partido a comparar votos.
+                partido2: PartidoPolitico   - El segundo partido a comparar votos.
+    Tipo: PartidoPolitico.
+    */
+    return(choose
+                partido1 when (tieneMásVotantes_Que_(partido1, partido2) && partido1 /= elQueTieneMásVotos())
+                partido2 otherwise
+        )
+}
+
+function totalDeVotos(){
+    /*
+    Proposito: Describe la cantidad total de votos.
+    Precondicion: Ninguna.
+    Tipo: Número.
+    */
+    return  (
+            cantidadDeVotosDe_(DemocracíaPorLaVerdad)   +
+            cantidadDeVotosDe_(UnidosPorLaRepública)    +
+            cantidadDeVotosDe_(LiberalesPorLaLibertad)  +
+            cantidadDeVotosDe_(IzquierdaDeLosObreros)
+            )
+}
+
+function el50DeLosVotos(){
+    /*
+    Proposito: Describe el 50% de los votos válidamente emitidos.
+    Precondicion: Ninguna.
+    Tipo: Número.
+    */
+    return( totalDeVotos() * 50 div 100)
+    //Menos rebuscado es hacer totalDeVotos() / 2
+}
+
+function tieneMasDel50ElMasVotado(){
+    /*
+    Proposito: Indica si el partido más votado tiene más del 50% de los votos.
+    Precondicion: Ninguna.
+    Tipo: Booleano.
+    */
+    return( cantidadDeVotosDe_(elQueTieneMásVotos()) > el50DeLosVotos() )
+}
+
+function elMasVotadoLeSaca10AlSegundo(){
+    /*
+    Proposito: Indica si el partido politico más votado tiene 10% más votos que el 2do.
+    Precondicion: 
+    Tipo: Booleano.
+    */
+    return( ( porcentajeDeVotosDe_(elQueTieneMásVotos()) - porcentajeDeVotosDe_(elSegundoMásVotado()) ) > 10 )
+}
+
+function porcentajeDeVotosDe_(partido){
+    /*
+    Proposito: Describe el porcentaje de votos del partido *partido*.
+    Precondicion: Ninguna.
+    Parametros: partido: PartidoPolitico    - El partido del que se devolverá el porcentaje de votos.
+    Tipo: Número.
+    */
+    return(cantidadDeVotosDe_(partido) * 100 div totalDeVotos())
+}
+
+
+/*Ejercicio 3*/
+type CartaDeTruco is record{
+    /*
+    Propósito: Modelar una carta de truco
+    INV. REP.
+        El campo de númeroDeCarta debe estar comprendido entre el 1 y 7, y entre 10 y 12.
+    */
+    field paloDeCarta //un valor de tipo palo.
+    field númeroDeCarta //un valor de tipo número.
+}
+
+
+type Palo is variant{
+    /*
+    Propósito: Modelar los palos de cartas españolas.
+    */
+    case Bastos {}
+    case Copas {}
+    case Espadas {}
+    case Oros {}
+}
+
+/*Ejercicio 3 punto a*/
+function anchoDeEspadas(){
+    /*
+    Propósito: Describe el 1 de espadas.
+    Precondición: *Ninguna.
+    Tipo: Carta de truco.
+    */
+    return      (
+                    CartaDeTruco    (
+                                        númeroDeCarta <- 1,
+                                        paloDeCarta <- Espadas
+                                    )
+        
+                )
+}
+
+/*Ejercicio 3 punto b*/
+function anchoDeBastos(){
+    /*
+    Propósito: Describe el 1 de bastos.
+    Precondición: *Ninguna.
+    Tipo: Carta de truco.
+    */
+    return  (CartaDeTruco 
+                            (
+                                númeroDeCarta <- 1,
+                                paloDeCarta <- Bastos
+                            )
+        
+            )
+}
+
+/*Ejercicio 3 punto c*/
+function laCarta_de_(número, palo){
+    /*
+    Propósito: Describe la carta *númeroDeCarta* de *paloDeCarta* de la baraja española (40 cartas). 
+    Precondición: *númeroDeCarta* tiene que ser 1 menor *númeroDeCarta* menor 7.
+                  *paloDeCarta* tiene que ser un palo de la carta de truco.
+    Tipo: Carta de truco.
+    Parametros: *númeroDeCarta - Número: El número de la carta.
+                *paloDeCarta - Palo : paloDeCarta.
+    */
+    return (
+                CartaDeTruco (
+                                númeroDeCarta <- número,
+                                paloDeCarta <- palo
+                            )
+            )
+    
+}
+
+/*Ejercicio 3 punto d*/
+function esUnAncho_(unaCarta){
+    /*
+    Propósito: Indica si la carta tiene un ancho de 1. 
+    Precondición: *Ninguna.
+    Tipo: Carta de truco.
+    */
+    return (númeroDeCarta(unaCarta) == 1)
+}
+
+/*Ejercicio 3 punto e*/
+/* esFigura_ que dada una carta, indica si la misma es una figura (las figuras son los 10s, los 11s y los 12s).*/
+function esFigura_(unaCarta){
+    /*
+    Propósito: 
+    Precondición
+    Tipo:
+    
+    */
+    return  (
+                (númeroDeCarta(unaCarta) == 10) ||
+                (númeroDeCarta(unaCarta) == 11) ||
+                (númeroDeCarta(unaCarta) == 12) 
+            )
+}
+
+
+/*Ejercicio 3 punto f*/
+function esDeOro_(unaCarta){
+    /*
+    Propósito: Indica si la carta es de Oros
+    Precondición: *Ninguna.
+    Parametros: *unaCarta - CartaDeTruco: Carta de truco a colocar.
+    */
+    return(paloDeCarta(unaCarta) == Oros)
+}
+
+
+/*Ejercicio 3 punto g*/
+function tieneUnNúmeroMásGrande_Que_(unaCarta, otraCarta){
+    /*
+    Propósito: Indica dada dos cartas si la primera *unaCarta* es más grande que *otraCarta*.
+    Precondición *Ninguna.
+    Parametros:
+    */
+    return  (númeroDeCarta(unaCarta) > númeroDeCarta(otraCarta))
+}
+
+
+/*Ejercicio 3 punto h*/
+function sonDelMismoPalo_Y_(priCarta, segCarta){
+    /*
+    Propósito:
+    Precondición:
+    Tipo:
+    */
+    
+    return  (
+                paloDeCarta(priCarta) ==
+                paloDeCarta(segCarta)
+            )
+}
+
+/*
+que describa el número que aporta la carta dada en el canto del envido. 
+El número se corresponde al número de la carta, si la misma no es figura, y cero, si fuera fi gura.
+*/
+/*Ejercicio 3 punto i*/
+function valorParaEnvidoDe_(unaCarta){
+    /*
+    
+    */
+    return (    númeroDeCarta(unaCarta) && not esFigura_(unaCarta) &&
+                númeroDeCarta(unaCarta) && not esFigura_(unaCarta) &&                    
+                númeroDeCarta(unaCarta) && not esFigura_(unaCarta) && 
+                númeroDeCarta(unaCarta) /= 0 
+                                    
+            )
+}
+
+/*Ejercicio 3 punto j*/
+function mayorValorEntre_Y_(primerValor, segundoValor){
+    /*
+    Propósito: Indica el mayor valor entre *primerValor* y *segundoValor* de una carta de truco.
+    Precondición: *Ninguna.
+    Parametros: *primerValor - Número: Carta de truco a poner para comparar su valor.
+                *segundoValor - Número: Carta de truco a poner para comparar su valor.
+    */
+    return  (choose 
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 7 && númeroDeCarta(segundoValor) > 7)
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 6 && númeroDeCarta(segundoValor) > 6)
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 5 && númeroDeCarta(segundoValor) > 5)
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 4 && númeroDeCarta(segundoValor) > 4)
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 3 && númeroDeCarta(segundoValor) > 3)
+                    númeroDeCarta(primerValor) when (númeroDeCarta(primerValor) == 2 && númeroDeCarta(segundoValor) > 2)
+                    númeroDeCarta(primerValor) otherwise
+            )
+}
+
+
+
+/*Ejercicio 3 punto k*/
+function sumaParaElEnvidoCon_Y_(primerValor, segundoValor){
+    /*
+    Propósito: Describe el número que dadas dos cartas, describe el número que tienen las mismas para el envido.
+    Precondición: *Ninguno
+    Parametros: *primerValor - número: primer valor a poner para comparar.
+                *segundoValor - número: segundo valor a poner para comparar.
+    */
+    return  (
+                 númeroDeCarta(primerValor) +
+                 númeroDeCarta(segundoValor)
+            
+            )
+}
+
+
+/*Ejercicio 4*/
+type Celda is record{
+    /*PROPÓSITO. Modelar una celda del tablero 
+    INV.REP. Los números son todos >=0 
+    */
+    field cantidadDeAzules // Número 
+    field cantidadDeNegras // Número 
+    field cantidadDeRojas  // Número 
+    field cantidadDeVerdes // Número
+}
+
+/*Ejercicio 4 a)*/
+function celdaActual(){
+    /*
+    Propósito: Describe la información de la celda actual y retorna un dato de tipo celda.
+    Precondición: *Ninguno.
+    Tipo: Celda
+    */
+    return  (Celda  (
+                        cantidadDeAzules <- nroBolitas(Azul),
+                        cantidadDeNegras <- nroBolitas(Negro),
+                        cantidadDeRojas  <- nroBolitas(Rojo),
+                        cantidadDeVerdes <- nroBolitas(Verde)
+                    )
+        
+            )
+    
+}
+
+
+/*Ejercicio 4 b)*/
+procedure Escribir_EnCeldaActual_(unaCelda, informaciónDeCelda){
+    /*
+    Propósito: Escribe *datoDeCelda* según la *informaciónDeCelda* en el tablero de la celda actual.
+    Precondición: *Ninguna
+    Parametros: *datoDeCelda - Celda: 
+                *informaciónDeCelda - Celda:
+    */
+    Poner_DeColor_(cantidadDeAzules(unaCelda), informaciónDeCelda)
+    Poner_DeColor_(cantidadDeNegras(unaCelda), informaciónDeCelda)
+    Poner_DeColor_(cantidadDeRojas(unaCelda), informaciónDeCelda)
+    Poner_DeColor_(cantidadDeVerdes(unaCelda), informaciónDeCelda)
+}
+
+
+
+function tienenMismaCantidadDeRojas_Y_(unaCelda, otraCelda){
+    /*
+    Propósito: Indica si dados dos datos del tipo celda, *unaCelda* tiene la misma cantidad de rojas que *otraCelda*.
+    Precondición: *Ninguna.
+    Parametros: *unaCelda - Celda: primera celda a comparar.
+                *otraCelda - Celda: segunda celda a comprar.
+    Tipo: Celda
+    */
+    return(cantidadDeRojas(unaCelda) == cantidadDeRojas(otraCelda))
+
+}
+
+/*Ejercicios 5 */
+
+type Persona is record {
+    /*
+    Propósito: Modelar una persona.
+    INV. REP.
+        El campo de númeroDeDni debe estar comprendido entre un número de 7 millones hasta 100 millones.
+        El campo de domicilio debe ser una calle y un número de al menos 1 cifra y maximo 5 cifras.
+    */
+    field númeroDeDNI // String
+    field domicilio // String
+    field donanteDeOrganos // Boole
+}
+
+/*Función de uso común*/
+function ricarditoArjona(){
+    /*
+    Propósito: Describe a R. Arjona.
+    Precondición: Ninguna.
+    Tipo: Persona
+    */
+    return  (
+                Persona (
+                            númeroDeDNI <- "93, 888,342",
+                            domicilio   <- "Calle 12, GM",
+                            donanteDeOrganos   <- True
+                        )
+            )
+}
+
+/*Función de uso común*/
+function mirtitaLegrand(){
+    /*
+    Propósito: Describe a M. Legrand.
+    Precondición: Ninguna.
+    Tipo: Persona
+    */
+    return  (
+                Persona (
+                            númeroDeDNI <- "00, 888,342",
+                            domicilio   <- "Calle 1888, BS",
+                            donanteDeOrganos   <- False
+                        )
+            )
+}
+
+
+/*Función de uso común*/
+function persona_Vive_Yes_(númeroDeDniAColocar, domicilioAColocar, donanteAReconocer){
+    /*
+    Propósito: Describe a M. Legrand.
+    Precondición: Ninguna.
+    Tipo: Persona
+    */
+    return  (
+                Persona (
+                            númeroDeDNI <- númeroDeDniAColocar,
+                            domicilio  <- domicilioAColocar,
+                            donanteDeOrganos   <- donanteAReconocer
+                        )
+            )
+}
+
+/*Ejercicio 5 punto a*/
+function sonConvivientes_Y_(priPersona, segPersona){
+    /*
+    Propósito: Indica si *priPersona* y *segPersona son convivientes.
+    Precondición: *Ninguna
+    Parametros: *priPersona - String: indica la *priPersona* a comparar con la *segPersona*.
+                +segPersona - String: indica la *segPersona a comparar con la *priPersona*.
+    Tipo: Boole
+    */
+    return  (
+                domicilio(priPersona) == domicilio(segPersona)
+            )
+}
+
+/*Ejercicio 5 punto b*/
+function personaNacidaDe_(personaMadre){
+    /*
+    Propósito: Describe una persona nacida proveniente de su madre.
+    Precondición: *Ninguna.
+    Parametros:  *personaMadre - Persona: nombre de la madre de la persona.
+    Tipo: Persona
+    */
+    return  (Persona(                 
+                        númeroDeDNI <- sinAsignar(),
+                        domicilio   <- domicilio(personaMadre),
+                        donanteDeOrganos   <- False
+                    )
+                    && sonConvivientes_Y_(personaMadre, númeroDeDNI)
+            )
+}
+
+/*Ejercicio 5 punto c*/
+function sinAsignar(){
+    /*
+    Propósito: Indica un DNI no asignado como vacio.
+    */
+    return(" ")
+}
+
+
+
+/*Ejercicio 5 creado por el profesor*/
+function es_Donante(unaPersona){
+    /*
+    Propósito: Indica si *unaPersona* es donante.
+    Precondición: *Ninguna
+    Parametros: *unaPersona - Persona: nombre de persona a colocar.
+    Tipo: Persona.
+    */
+    return (donanteDeOrganos(unaPersona))
+    
+}
+
+
+/*Ejercicio 5 punto d*/
+function persona_RegistradaCon_(unaPersona, dniDeRegistro){
+    /*
+    Propósito: Describe a una persona con *dniSinAsignar y a un *dniDeRegistro* para devolver un dni asignado.
+    Precondición: *Ninguna.
+    Parametros: *unaPersona - Persona: DNI sin asignar a colocar.
+                *dniDeRegistro - String: DNI para registrar a colocar.
+    Tipo: Persona.
+    */
+    return  (   Persona (
+                            númeroDeDNI <- númeroDeDNI(dniDeRegistro),
+                            domicilio   <- domicilioDePersonaCon(unaPersona),
+                            donanteDeOrganos   <- es_Donante(conDniSinAsignar)
+                        )
+            )
+}
+
+/*Función de uso común*/
+function domicilioDePersonaCon(dniDePersona){
+    /*
+    Propósito: describe el domicilio de *dniDePersona*.
+    Precondición: *Requiere que la información de *dniDePersona* sea legitima.
+    Parametros: *dniDePersona - Persona: DNI de persona sin asignar.
+    Tipo: Persona
+    */
+    return(domicilio(dniDePersona))
+    
+}
+
+
+/*Ejercicio 5 punto e*/
+function persona_ConDomicilioNuevoEn_(unaPersona, direcciónDeDomicilio){
+    /*que recibe una persona y un nuevo domicilio y describe a la persona con el domicilio cambiado.*/
+    /*
+    Propósito: Describe a una persona con un domicilio viejo y describe a la persona con un domicilio cambiado.
+    Precondición: *Requiere que la persona se encuentre en la base de datos.
+    Parametros: *personaDelDomicilioViejo - Persona: persona con un domicilio viejo a cambiar.
+                *direcciónDeDomicilio - String: dirección del domicilio nuevo.
+    Tipo: Persona
+    
+    */
+    return  (Persona (unaPersona | domicilio <- direcciónDeDomicilio))
+}
+
+
+/*Ejercicio 5 punto f*/
+function persona_ConSituaciónComoDonanteCambiada(unaPersona){
+    /*
+    Propósito: Retorna a una persona *unaPersona* con su situación como donante cambiada al opuesto de lo que estaba.
+    Precondición: *Requiere que haya *unaPersona* en el sistema de datos.
+    Parametros: *unaPersona - 
+    Tipo: Persona
+    */
+        return  (   Persona (
+                            númeroDeDNI <- númeroDeDNI(unaPersona),
+                            domicilio   <- domicilio(unaPersona),
+                            donanteDeOrganos   <- not(es_Donante(unaPersona))
+                        )
+            )
+    
+}
+
+
+
+/*Ejercicio 6*/
+type Empleado is record{
+    /*
+    Propósito: Modelar empleado como registro.
+    INV.REP: 
+    */
+    field persona // Persona
+    field identidadDeEmpleado //String
+    field puestoEnLaEmpresa //Puesto 
+    field sueldoModelado //Número en pesos 
+}
+
+
+
+type Puesto is variant{
+    /*
+    PROPÓSITO: Modelar los diferentes puestos que hay dentro de una empresa de software.
+    */
+    case GestorDeProyecto {} 
+    case LiderDeProyecto {} 
+    case Desarrollador {} 
+    case Operador {}
+}
+
+function jorgitoMarle(){
+    /*
+    Proposito: Describe a la Jorgito Marle.
+    Precondición: *Ninguna.
+    Tipo: Persona
+    */
+    return(persona_Vive_Yes_("8.499.599", "Centro, Muñiz", True))
+}
+
+function jorgitoMarleEmpleado(){
+    /*
+    Proposito: Describe al empleado de Jorgito Marle
+    Precondición: *Ninguno
+    Tipo: Empleado
+    */
+    return (Empleado   (    
+                            persona <- jorgitoMarle(),
+                            identidadDeEmpleado <- "Jorgito Marle",
+                            puestoEnLaEmpresa <- Operador,
+                            sueldoModelado <- 1000000
+                        )
+
+            )
+    
+}
+
+function marquitoAurelioEmpleado(){
+        /*
+    Proposito: Describe al empleado Marquito Aurelio
+    Precondición: *Ninguno
+    Tipo: Empleado
+    */
+    return (Empleado   (    
+                            persona <- númeroDeDNI(marquitoAurelio()),
+                            identidadDeEmpleado <- "Marquito Aurelio",
+                            puestoEnLaEmpresa <- Desarrollador,
+                            sueldoModelado <- 1000000
+                        )
+
+            )
+
+}
+
+
+
+function marquitoAurelio(){
+    /*
+    */
+    
+    return(persona_Vive_Yes_("10.000.499", "Jose C. Paz", True))
+}
+
+function es_ConDni_SuPuestoEs_YCobraTal_(unaPersona, nombreYApellido,  puesto, sueldo){
+    /*
+    Proposito: Constructor de empleados que describe su *nombreYApellido*, además del *puesto* y cuanto tienen de *sueldo*.
+    Precondición: *Ninguna.
+    Parametros: *nombreYApellido - String: describe el nombre de la persona.
+                *puesto - Empleado: Describe el puesto de la persona empleada.
+                *sueldo - Empleado: Describe el sueldo de la persona empleada.
+    Tipo: Empleado y Empleado
+    */
+    return  (Empleado   (   
+                            persona <- númeroDeDNI(unaPersona),
+                            identidadDeEmpleado <- nombreYApellido,
+                            puestoEnLaEmpresa <- puesto,
+                            sueldoModelado <- sueldo
+
+                        )
+            )
+}
+
+
+
+
+/*Ejercicio 6 punto a*/
+
+function empleado_ConSueldoActualizadoA_(unEmpleado, nuevoSaldo){
+    /*
+    Proposito: Describe que segun un empleado *unEmpleado* y su sueldo nuevo *nuevoSaldo*. Termine describiendo 
+    al empleado con su nuevo sueldo.
+    Precondición: *Ninguna.
+    Parametros: *unEmpleado - Empleado: Empleado a cambiar su sueldo.
+                *nuevoSaldo - SueldoModelado: Nuevo sueldo a asignar al empleado.
+    Tipo: Empleado.
+    
+    */
+    return  (Empleado   
+                        (unEmpleado | sueldoModelado <- nuevoSaldo))
+    
+}
+
+
+/*Ejercicio 6 punto b*/
+function empleado_ConNuevoPuesto_(unEmpleado, puestoNuevo){
+    /*
+    Propósito: Describe al empleado indicado en *unEmpleado* con un nuevo puesto de trabajo en *puestoNuevo*.
+    Precondición: *Ninguna.
+    Parametros: *unEmpleado - Empleado: empleado a colocar.
+                *puestoNuevo - Puesto: puesto a colocar para el empleado.
+    Tipo: Empleado
+    */
+    return  (Empleado 
+                        (unEmpleado | puestoEnLaEmpresa <- puestoNuevo)
+            )
+}
+
+/*Ejercicio 6 punto c*/
+function categoríaDelPuesto_(valorDelPuesto){
+    /*
+    Propósito: Describe una categoría del puesto segun un valor del 1 al 4.
+    Precondición: *Ninguna
+    Parametros: *valorDelPuesto - Número: Valor a colocar del 1 al 4.
+    Tipo:Empleado.
+    Observación: Números:   *1* Es Operador.
+                            *2* Es Desarrollador. 
+                            *3* Es LiderDeProyecto.
+                            *4* Es GestorDeProyecto.
+    
+    */
+    return (choose  1 when (valorDelPuesto == Operador)
+                    2 when (valorDelPuesto == Desarrollador)
+                    3 when (valorDelPuesto == LiderDeProyecto)
+                    4 when (valorDelPuesto == GestorDeProyecto)
+                     boom ("Número no valido") otherwise
+  
+            )
+}
+
+
+
+/*Ejercicio 6 punto d*/
+function empleadoConMayorCargoEntre_Y_(unEmpleado, otroEmpleado){
+    /*
+    Propósito: Indica el empleado con mayor cargo entre *unEmpleado* y *otroEmpleado*.
+    Precondición: *Ninguna.
+    Parametros: *unEmpleado - Empleado: empleado a colocar.
+                *otroEmpleado - Empleado: empleado a colocar.
+    Tipo: Empleado
+    Observación:
+
+    */
+    return  (choose Operador        when    (máximoEntre_Y_(categoríaDelPuesto_(puestoEnLaEmpresa(unEmpleado)),
+                                            categoríaDelPuesto_(puestoEnLaEmpresa(otroEmpleado))) == 1)  
+                            
+                    Desarrollador   when    (máximoEntre_Y_(categoríaDelPuesto_(puestoEnLaEmpresa(unEmpleado)),
+                                            categoríaDelPuesto_(puestoEnLaEmpresa(otroEmpleado))) == 2)
+                                            
+                    LiderDeProyecto when    (máximoEntre_Y_(categoríaDelPuesto_(puestoEnLaEmpresa(unEmpleado)),
+                                            categoríaDelPuesto_(puestoEnLaEmpresa(otroEmpleado))) == 3)
+                                        
+                    GestorDeProyecto otherwise
+            )
+}
+
+/*Ejercicio 6 punto e*/
+function tienenIgualSueldo_Y_(unEmpleado, otroEmpleado){
+    /*
+    Propósito: Indica si el empleado *unEmpleado* tiene un sueldo igual a *otroEmpleado*.
+    Precondición: *Ninguna.
+    Parametros: *unEmpleado - Empleado: un empleado a colocar.
+                *otroEmpleado - Empleado: otro empleado a colocar.
+    Tipo:Boole
+    */
+    return  (
+                sueldoModelado(jorgitoMarleEmpleado()) == sueldoModelado(marquitoAurelioEmpleado())
+            )
+}
+
+/*Ejercicio 6 punto f*/
+
+function empleado_ConAumentoEn_PorBonoDeFinalizaciónDeProyecto(unEmpleado, porcentajeAColocar){
+    /*
+    Propósito: Describe al empleado *unEmpleado* con aumento *porcentajeAColocar* en el bono de la finalización del proyecto.
+    Precondición: *Requiere que porcentajeAColocar sea un número del 0 al 99.
+    Parametros: *unEmpleado - Empleado: Empleado a colocar.
+                *porcentajeAColocar - Número: Número a colocar.
+    Tipo: Empleado
+    */
+    return  (Empleado   ( 
+                            unEmpleado | sueldoModelado <- sueldoModelado(unEmpleado) + ((sueldoModelado(unEmpleado) * porcentajeAColocar) div 100)
+                        )
+            )
+            
+            
+    
+}
+
+/*
+que dado un empleado y un nuevo domicilio, describe el empleado en donde la identidad se ha actualizado para contener el nuevo domicilio.
+*/
+/*Ejercicio 6 punto g*/
+
+function empleado_ConDomicilioActualizadoA_(unEmpleado, nuevaVivienda){
+    /*
+    Propósito: Describe al empleado *unEmpleado* con una vivienda actualiada a *nuevaVivienda*.
+    Precondición: *Ninguna.
+    Parametros: *unEmpleado - Empleado
+                *nuevaVivienda - String
+    Tipo: Empleado
+    */
+    return (Empleado 
+                    (unEmpleado | persona <- persona_ConDomicilioNuevoEn_(persona(unEmpleado, nuevaVivienda)))
+            )
+    
+}
+
+/*Ejercicios Unidad 7*/
+type Fecha is record{
+    /*
+    Propósito: Modelar Fechas como día, mes y año.
+    INV. REP.
+    */
+    field día //Número
+    field mes //Més
+    field año //Número 
+}
+
+
+type Mes is variant{
+    case Enero{}
+    case Febrero{}
+    case Marzo{}
+    
+    case Abril{}
+    case Mayo{}
+    case Junio{}
+    
+    case Julio{}
+    case Agosto{}
+    case Septiembre{}
+    
+    case Octubre{}
+    case Noviembre{}
+    case Diciembre{}
+}
+
+type Estación is variant{
+    case Verano{}
+    case Otoño{}
+    case Invierno{}
+    case Primavera{}
+}
+
+/*Ejercicio Común*/
+function elDíaQueNvevoEnBsAs(){
+    /*
+    Propósito:
+    Precondición:
+    Parametros:
+    Tipo: Fechas
+     > y <
+    */
+    return  (Fecha  (
+                        día <- 1,
+                        mes <- Enero,
+                        año <- 2007
+
+                    )
+        
+ 
+            )
+}
+
+/*Unidad 10 Ejercicio 7 Punto b)*/
+function registrarElDíaDeLaMemoria(){
+    /*
+    Propósito: registra el dia de la memoría.
+    Precondición: *Ninguna.
+    Tipo: Fechas
+    */
+    return (escribirFechaConDía_Mes_Año_(24, Marzo, 1976))
+}
+
+
+
+/*Unidad 10 Ejercicio 7 Punto b)*/
+function escribirFechaConDía_Mes_Año_(díaReg, mesReg, añoReg){
+    /*
+    Propósito: Genera fechas segun los números en *diaReg*, *mesReg*, *añoReg*.
+    Precondición: *Ninguno.
+    Tipo: Fechas
+    Observación: *díaReg* debe estar entre 1 a 31 días.
+                 *mesReg* debe estar entre 1 a 12.
+                 *año* debe estar entre 1900 a 2100.
+    */
+    return  (
+                Fecha (
+                            día <- díaReg,
+                            mes <- mesReg,
+                            año <- añoReg
+                        )
+            )
+}
+
+function diaCualquiera(){
+    /*
+    Propósito:
+    Precondición:
+    Tipo:
+    */
+    return (escribirFechaConDía_Mes_Año_(27, 10, 2025))
+}
+
+
+/*Unidad 10 Ejercicio 8*/
+procedure EscribirFecha_ (unaFecha){
+    /*
+    Propósito: Representa con bolitas negras una fecha tal como se indique en *fechaAColocar*.
+    Precondición: *Ninguna.
+    Parametros: *fechaAColocar - Número
+    */
+    Poner_DeColor_(día(unaFecha), Negro)
+    Mover(Este)
+    Poner_DeColor_(númeroDelMes_(mes(unaFecha)), Negro)
+    Mover(Este)
+    Poner_DeColor_(año(unaFecha), Negro)
+}
+
+
+
+/*Ejercicio Común*/
+function nacimientoDePim(){
+    /*
+    */
+    return  (escribirFechaConDía_Mes_Año_(20, 5, 1990))
+    
+}
+
+/*Ejercicio Común*/
+function cumpleañosPim_Del_(añoIngresar){
+    /*
+    */
+    return  (   
+                Fecha(
+                            nacimientoDePim | 
+                            año <- añoIngresar
+                    
+                    )
+            )
+    
+}
+
+
+
+/*Unidad 10 Ejercicios 9 Punto a)*/
+function esDíaDeÑoquis_(unaFecha){
+    /*
+    Propósito: Indica si es el día 29 de ñoquis.
+    Precondición: *Ninguna
+    Parametros: *díaACOlocar - Fechas: día a colocar. 
+    Tipo: Boole
+    */
+    return (día(unaFecha) == día(29))
+}
+
+
+/*Unidad 10 Ejercicios 9 Punto b)*/
+function esDelPrimerSemestreCon_Y_(unaFecha, mesAColocar){
+    /*
+    Propósito: Indica si es del primer semestre, por la fecha entre 1ro de Enero y 31 de Julio.
+    Precondición: *Ninguno
+    Parametros: *díaADeterminar - Fechas: día a colocar para determinar.
+    Tipo: Boole
+    */
+    return  (
+                        unaFecha >= 1 && unaFecha <= 31 &&
+                        númeroDelMes_(mesAColocar)
+            )
+    
+}
+
+
+/*Unidad 10 Ejercicio 9 Punto c)*/
+function esFechaDeAñoBisiesto_(unaFecha){
+    /*
+    Propósito: Describe si el año de la fecha *unaFecha* es bisiesto si la misma cae dentro de un año bisiesto.
+    Precondición: *Requiere que sea una fecha con un año entre 2000 a 2100
+    Parametros: *UnaFecha - Fecha: Fecha a colocar
+    Tipo: Boole
+    */
+    
+    
+    return  (choose unaFecha    when    (((unaFecha mod 400) == 0) && 
+                                        ((unaFecha mod 4) == 0) && 
+                                        ((unaFecha mod 100) == 0))
+                                        noEsAñoBisisesto() otherwise
+        
+            )   
+    
+}
+
+function noEsAñoBisisesto(){
+    /*
+    Propósito: Es un mensaje string dentro de una función
+    Precondición: *Ninguna.
+    Tipo: String
+    */
+    return ("No es fecha de año bisiesto")
+}
+
+
+
+/*Ejercicio Común*/
+function númeroDelMes_(mesAColocar){
+    /*
+    Propósito: Describe el número del mes.
+    Precondición: *Ninguna
+    Parametros: *mesAColocar - Fechas:
+    */
+    return (choose  1 when (mesAColocar ==     Enero)
+                    2 when (mesAColocar ==     Febrero)
+                    3 when (mesAColocar ==     Marzo)
+                    4 when (mesAColocar ==     Abril)
+                    5 when (mesAColocar ==     Mayo)
+                    6 when (mesAColocar ==     Junio)
+                    7 when (mesAColocar ==     Julio)
+                    8 when (mesAColocar ==     Agosto)
+                    9 when (mesAColocar ==     Septiembre)
+                    10 when (mesAColocar ==     Octubre)
+                    11 when (mesAColocar ==     Noviembre)
+                    12 when (mesAColocar ==    Diciembre)
+                    1 otherwise
+            )
+            
+    
+}
+
+
+/*Unidad 10 Ejercicio  9 Punto d)*/
+function primerDíaDelInviernoDe_(unAño){
+    /*
+    Propósito: Describe el primer día del invierno de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Año
+    */
+    return  (escribirFechaConDía_Mes_Año_(20, Junio, unAño))
+}
+
+
+/*Unidad 10 Ejercicio  9 Punto e)*/
+function últimoDíaDelInviernoDe_(unAño){
+    /*
+    Propósito: Describe el último día del invierno de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Año
+    */
+    return  (escribirFechaConDía_Mes_Año_(21, Septiembre, unAño))
+}
+
+
+/*Unidad 10 Ejercicios 9 Punto f)*/
+function esMásAntiguaQue_De_(priFecha, segFecha){
+    /*
+    Propósito: *indica la fecha más antigua entre *priFecha, segFecha*.
+    Precondición: *Ninguno.
+    Tipo: Boole
+    */
+    return  (choose priFecha when (priFecha  < segFecha)
+                    segFecha otherwise
+            )
+}
+
+
+/*Unidad 10 Ejercicio 9 Punto g)*/
+function esInviernoEl_(unaFecha){
+    /*
+    Propósito: Indica si *unaFecha* es invierno.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  (choose True    when    ( día(unaFecha) >= día(primerDíaDelInviernoDe_(año(unaFecha))) &&
+                                      númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelInviernoDe_(año(unaFecha)))))
+                                      
+                    True    when    ( día(unaFecha) <= día(últimoDíaDelInviernoDe_(año(unaFecha))) &&
+                                      númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelInviernoDe_(año(unaFecha)))))                
+                    noEsElDía() otherwise 
+    
+            )
+}
+
+function noEsElDía(){
+    /*
+    Propósito: Es un string diciendo que no es el día correspondido.
+    Precondición: *Ninguna.
+    */
+    return ("No es el día")
+}
+
+/*Unidad 10 Ejercicio 9 Punto h)*/
+/*Verano*/
+function primerDíaDeVeranoDe_(unAño){
+    /*
+    Propósito: Describe el primer día del verano de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Año
+    */
+    return  (escribirFechaConDía_Mes_Año_(21, Diciembre, unAño))
+}
+
+/*Verano*/
+function últimoDíaDelVeranoDe_(unAño){
+    /*
+    Propósito: Describe el último día de verano de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Año
+    */
+    return  (escribirFechaConDía_Mes_Año_(20, Marzo, unAño))
+}
+
+/*Primavera*/
+function primerDíaDePrimaveraDe_(unAño){
+    /*
+    Propósito: Describe el primer día de primavera de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Año
+    */
+    return  (escribirFechaConDía_Mes_Año_(23, Septiembre, unAño))
+}
+
+
+/*Primavera*/
+function últimoDíaDePrimaveraDe_(unAño){
+    /*
+    Propósito: Describe el último día de primavera de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Fecha
+    */
+    return  (escribirFechaConDía_Mes_Año_(21, Diciembre, unAño))
+}
+
+/*Otoño*/
+function primerDíaDeOtoñoDe_(unAño){
+    /*
+    Propósito: Describe el primer día de otoño de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Fecha
+    */
+    return  (escribirFechaConDía_Mes_Año_(21, Marzo, unAño))
+}
+
+
+/*Otoño*/
+function últimoDíaDeOtoñoDe_(unAño){
+    /*
+    Propósito: Describe el último dia de otoño de *unAño*.
+    Precondición: *Ninguna.
+    Parametros: *unAño - Fecha: año a colocar.
+    Tipo: Fecha
+    */
+    return  (escribirFechaConDía_Mes_Año_(21, Junio, unAño))
+}
+
+
+/*Unidad 10 Ejercicios 9 Punto h)*/
+function esVeranoEl_(unaFecha){
+    /*
+    Propósito: Indica si es verano en *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Boole
+    */
+    return  (
+            día(unaFecha) >= día(primerDíaDeVeranoDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelVeranoDe_(año(unaFecha)))) || 
+                                      
+            día(unaFecha) <= día(últimoDíaDelInviernoDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelVeranoDe_(año(unaFecha))))                
+            )
+}
+
+/*Unidad 10 Ejercicio 9 Punto h)*/
+function esPrimaveraEl_(unaFecha){
+    /*
+    Propósito: Indica si es primavera en *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Boole
+    */
+    return  (
+            día(unaFecha) >= día(primerDíaDePrimaveraDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelVeranoDe_(año(unaFecha)))) ||
+                                      
+            día(unaFecha) <= día(últimoDíaDePrimaveraDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDePrimaveraDe_(año(unaFecha))))                
+            )
+}    
+
+
+/*Unidad 10 Ejercicios 9 Punto h)*/
+function esOtoñoEl_(unaFecha){
+    /*
+    Propósito: Indica si es otoño en *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Boole
+    */
+    return  (
+            día(unaFecha) >= día(primerDíaDeOtoñoDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDelVeranoDe_(año(unaFecha)))) ||
+            día(unaFecha) <= día(últimoDíaDePrimaveraDe_(año(unaFecha))) &&
+            númeroDelMes_(mes(unaFecha)) <= númeroDelMes_(mes(últimoDíaDeOtoñoDe_(año(unaFecha))))                
+            )
+}
+
+/*Unidad 10 Ejercicios 9 Punto i)*/
+function estaciónDe_(unaFecha){
+    /*
+    Propósito: Indica de que estación es la fecha de *unaFecha*
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Estación
+    */
+    return  (choose Verano      when (esVeranoEl_(unaFecha))   
+                    
+                    Otoño       when (esOtoñoEl_(unaFecha))
+                    
+                    Invierno    when (esInviernoEl_(unaFecha))
+                    
+                    Primavera   otherwise
+            )
+}
+
+/*Unidad 10 Ejercicios 9 Punto j)*/
+function cuántosAñosPasaronEntre_Y_(unaFecha, otraFecha){
+    /*
+    Propósito: Describe cuantos años pasaron entre *unaFecha* y *otraFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Primera fecha a colocar.
+                *otraFecha - Fecha: Segunda fecha a colocar.
+    Tipo: Número
+    */
+    return(año(unaFecha) - año(unaFecha))
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function siguienteDíaParaDía_YMes_(díaAPoner, mesAPoner){
+    /*
+    Propósito: Describe el siguiente día de *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  ( choose díaAPoner + 1 when (díaAPoner < 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon31Días(mesAPoner)))
+                     
+                     díaAPoner + 1 when (díaAPoner < 30 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon30Días(mesAPoner)))
+                     
+                     díaAPoner + 1 when (díaAPoner < 28 && númeroDelMes_(mesAPoner) == númeroDelMes_(Febrero))
+                     
+                     "No se puede" otherwise
+    
+            )
+    
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function siguienteMesParaDía_YMes_(díaAPoner, mesAPoner){
+    /*
+    Propósito: Describe el siguiente mes del més *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return (choose  Enero when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Diciembre))
+    
+                    Febrero when (díaAPoner == 28 && númeroDelMes_(mesAPoner) == númeroDelMes_(Enero))
+                    
+                    Abril when (díaAPoner == 30 && númeroDelMes_(mesAPoner) == númeroDelMes_(Febrero))
+    
+                    Marzo when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Abril))
+                    
+                    Mayo when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Marzo))
+                    
+                    Junio when (díaAPoner == 30 && númeroDelMes_(mesAPoner) == númeroDelMes_(Mayo))
+                    
+                    Julio when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Junio))
+                    
+                    Agosto when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Julio))
+                    
+                    Septiembre when (díaAPoner == 30 && númeroDelMes_(mesAPoner) == númeroDelMes_(Agosto))
+                    
+                    Octubre when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Septiembre))
+                    
+                    Noviembre when (díaAPoner == 30 && númeroDelMes_(mesAPoner) == númeroDelMes_(Octubre))
+                    
+                    Diciembre when (díaAPoner == 31 && númeroDelMes_(mesAPoner) == númeroDelMes_(Noviembre))
+                    mesAPoner otherwise
+            )
+                    
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function mesesCon31Días(mesAPoner){
+    /*
+    Propósito: Describe a los meses que contienen 31 días dado al *mesAPoner*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  ( choose  Enero   when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Enero))
+                    
+                    Marzo   when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Marzo))
+                    
+                    Mayo    when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Mayo))
+                    
+                    Julio   when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Julio))
+                    
+                    Agosto  when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Agosto))
+                    
+                    Octubre when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Octubre))
+                    
+                    Diciembre   when (númeroDelMes_(mesAPoner) == númeroDelMes_(Diciembre))
+                    False otherwise
+            )
+}                   
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function mesesCon30Días(mesAPoner){
+    /*
+    Propósito: Describe a los meses que contienen 30 días dado al *mesAPoner*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  ( choose  Abril   when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Abril))
+                    
+                    Junio   when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Junio))
+                    
+                    Septiembre    when (númeroDelMes_(mesAPoner) ==    númeroDelMes_(Septiembre))
+                    
+                    Noviembre   when (númeroDelMes_(mesAPoner) ==   númeroDelMes_(Noviembre))
+                    False otherwise
+            )
+} 
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function siguienteFecha_(unaFecha){
+    /*
+    Propósito: Describe la siguiente fecha de *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  (Fecha  (
+                        día <-  siguienteDíaParaDía_YMes_(día(unaFecha), mes(unaFecha)),
+                        mes <-  siguienteMesParaDía_YMes_(día(unaFecha), mes(unaFecha)),
+                        año <-  año(unaFecha)
+                    )
+                    
+            )
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function previoDíaParaDía_YMes_(díaAPoner, mesAPoner){
+    /*
+    Propósito: Describe el siguiente día de *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  ( choose díaAPoner - 1 when (díaAPoner < 31 && díaAPoner > 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon31Días(mesAPoner)))
+                     
+                     díaAPoner - 1 when (díaAPoner < 30 && díaAPoner > 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon30Días(mesAPoner)))
+                     
+                     díaAPoner - 1 when (díaAPoner < 28 && díaAPoner > 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Febrero))
+                     
+                     31 when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon31Días(mesAPoner)))
+                     
+                     30 when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(mesesCon30Días(mesAPoner)))
+                     
+                     28 when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Febrero))
+                     
+                     "No se puede" otherwise
+    
+            )
+    
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function previoMesParaDía_YMes_(díaAPoner, mesAPoner){
+    /*
+    Propósito: Describe el mes previo del més *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return (choose  Enero when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Febrero))
+    
+                    Febrero when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Abril))
+                    
+                    Abril when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Marzo))
+    
+                    Marzo when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Mayo))
+                    
+                    Mayo when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Junio))
+                    
+                    Junio when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Julio))
+                    
+                    Julio when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Agosto))
+                    
+                    Agosto when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Septiembre))
+                    
+                    Septiembre when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Octubre))
+                    
+                    Octubre when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Noviembre))
+                    
+                    Noviembre when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Diciembre))
+                    
+                    Diciembre when (díaAPoner == 1 && númeroDelMes_(mesAPoner) == númeroDelMes_(Enero))
+                    mesAPoner otherwise
+            )
+                    
+}
+
+/*Unidad 10 Ejercicios 9 Punto k)*/
+function previoFecha_(unaFecha){
+    /*
+    Propósito: Describe la fecha previa de *unaFecha*.
+    Precondición: *Ninguna.
+    Parametros: *unaFecha - Fecha: Fecha a colocar.
+    Tipo: Fecha
+    */
+    return  (Fecha  (
+                        día <-  previoDíaParaDía_YMes_(día(unaFecha), mes(unaFecha)),
+                        mes <-  previoMesParaDía_YMes_(día(unaFecha), mes(unaFecha)),
+                        año <-  año(unaFecha)
+                    )
+                    
+            )
+}
+
+
+/*Unidad 10 Ejercicios 9 Punto m)*/
+/* No tengo ganas de hacerlo*/
+

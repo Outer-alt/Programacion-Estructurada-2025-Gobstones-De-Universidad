@@ -1,0 +1,297 @@
+program {
+  DibujarBandaDeAlto_YAncho_DeColor_(3, 4, Negro)
+}
+
+
+/*BIBLIOTECA*/
+procedure Mover_VecesAl_(cantidadAMover, direcciónAMover){
+/*Falta proposito porque es de biblioteca*/
+    repeat(cantidadAMover){
+        Mover(direcciónAMover)
+    }
+}
+
+procedure Poner_DeColor_(cantidadAPoner, colorAPoner){
+/*Falta proposito porque es de biblioteca*/
+    repeat (cantidadAPoner){
+        Poner(colorAPoner)
+    }
+}
+
+
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+    repeat (cantidadASacar) {
+        Sacar(colorASacar)
+    }
+}
+
+/*Biblioteca*/
+
+
+
+/*
+Practica 1 hecho
+*/
+
+/*Unidad 5, Practica 2 */
+procedure Mover_SegúnColor_(direcciónAMover, colorAMirar){
+/*
+Proposito: Mover el cabezal hacia la dirección indicada por **direcciónAMover** y la cantidad
+            de veces como cuente el color de **colorAMirar**.
+Parametros: direcciónAMover - Dirección: Indica la dirección hacia donde ira el cabezal.
+            colorAMirar - Color: Color de las bolias a mirar.
+Precondiciones: *Debe haber tantas celdas hacia la dirección de **direcciónAMover** indicadas
+                por la cantidad de bolitas de color seleccionadas por **colorAMirar*.
+*/
+    Mover_VecesAl_(nroBolitas(colorAMirar), direcciónAMover)
+}
+
+
+/*Unidad 5, Practica 3*/
+procedure Poner_SemillasAL_(cantidadDeSemillas, direcciónAPoner){
+/*
+Proposito:  Poner segun **cantidadDeSemillas** y hacia la dirección indicada por
+            **direcciónAPoner**.
+            
+Parametros: *cantidadDeSemillas - Número: cantidad de semillas a colocar.
+            *direcciónAPoner - Dirección: dirección hacia donde moverse.
+            
+Precondiciones: *Debe haber una celda hacia la dirección indicada por **direcciónAPoner**.
+*/
+    Mover(direcciónAPoner)
+    Poner_DeColor_(cantidadDeSemillas, Rojo)
+    Mover(opuesto(direcciónAPoner))
+}
+
+
+procedure Sacar_ÁrbolesAl_(cantidadDeÁrboles, direcciónASacar){
+/*
+Proposito: Sacar arboles tantos como indique **cantidadDeÁrboles** y hacia la dirección de 
+            **direcciónASacar**.
+            
+Parametros: *cantidadDeArboles - Número: cantidad de arboles que se va a sacar.
+            *direcciónASacar - Dirección: dirección a la que se va a sacar los arboles.
+            
+Precondiciones: *Debe haber al menos los suficientes arboles como indica **cantidadDeÁrboles**
+                hacia la dirección de **direcciónASacar**.
+
+*/
+    Mover(direcciónASacar)
+    Sacar_DeColor_(cantidadDeArboles, Verde)
+    Mover(opuesto(direcciónASacar))
+}
+
+
+procedure Sacar_SemillasEnDiagonalAl_Y_(cantidadDeSemillas, primeraDirDiagonal, segundaDirDiagonal){
+/*
+Proposito:  Sacar semillas segun **cantidadDeSemillas**, en diagonal donde apunte
+            **primeraDirDiagonal** y después **segundaDirDiagonal**.
+            
+Parametros: *canitdadDeSemillas - número: cantidad de semillas que se va a sacar.
+            *primeraDirDiagonal - dirección: primera dirección a seleccionar para moverse
+                                             en diagonal.
+            *segundaDirDiagonal - dirección: segunda direccion a seleccionar para moverse 
+                                             en diagonal.
+
+Precondición: Requiere que haya al menos una celda hacia donde apunte **primeraDirDiagonal**
+              y también hacia donde apunte **segundaDirDiagonal**.
+*/
+    Mover(primeraDirDiagonal)
+    Mover(segundaDirDiagonal)
+    Sacar_DeColor_(cantidadDeSemillas, Rojo)
+    Mover(opuesto(segundaDirDiagonal))
+    Mover(opuesto(primeraDirDiagonal))
+}
+
+procedure Sacar_ÁrbolesEnDiagonalHorariaAl_(cantidadDeÁrboles, direcciónDiagonal){
+/*
+Proposito: Sacar arboles acorde a **cantidadDeÁrboles** y hacia **direcciónDiagonal**.
+
+Parametros: *cantidadDeÁrboles - número: cantidad de arboles a sacar.
+            *direcciónDiagonal - dirección: dirección hacia donde ir.
+Precondiciones: Requiere que haya al menos 2 celdas en dirección diagonal hacia donde
+                apunte **direcciónDiagonal**
+*/
+    Mover(direcciónDiagonal)
+    Mover(siguiente(direcciónDiagonal))
+    Sacar_DeColor_(cantidadDeÁrboles, Verde)
+    Mover(opuesto(direcciónDiagonal))
+    Mover(opuesto(siguiente(direcciónDiagonal)))
+}
+
+
+
+///////////////Unidad 5 Practica 4///////////////
+procedure DibujarLaBandaGloriosaDeAncho_(ancho){
+/*
+PROPOSITO: Dibujar una banda gloriosa de celdas rojas con un ancho segun la cantidad
+            acordada por **ancho**.
+PARAMETROS: *ancho - Número: Ancho a colocar de celdas rojas.
+PRECONDICIONES: Requiere que haya cantidad de celdas de ancho segun la cantidad acordada
+                en **ancho**.
+*/
+    repeat(ancho){
+        DibujarUnAltoDe4Rojas()
+        Mover_VecesHacia_(3, Sur)
+        MoverHaciaNorteYEste()
+    }
+}
+
+procedure DibujarUnAltoDe4Rojas(){
+/*
+PROPOSITO: Dibujar 4 celdas de alto de bolitas rojas en cada celda.
+PRECONDICION: Ninguna
+*/
+    repeat(3){
+        Poner(Rojo)
+        Mover(Norte)
+    }
+    Poner(Rojo)
+}
+
+procedure MoverHaciaNorteYEste(){
+/*
+PROPOSITO: Mover una celda hacia Norte y después una celda hacia Este.
+PRECONDICIONES: *Requiere que haya una celda de espacio hacia Norte y después una celda 
+                de ancho hacia Este.
+*/
+    Mover(Norte)
+    Mover(Este)
+}
+
+procedure Mover_VecesHacia_(cantidadAMover, direcciónAMover){
+/*
+PROPOSITO: Mover segun cantidad de **cantidadAMover** y hacia la dirección acordada en 
+            direcciónAMover.
+PARAMETROS: 
+            *cantidadAMover - Número: cantidad de celdas a moverse.
+            *direcciónAMover - Dirección: dirección a Moverse.
+            
+PRECONDICION:   *Requiere que haya las celdas suficientes acordadas en *cantidadAMovese*
+                y hacia la dirección acordada en *direcciónAMover*
+*/
+    repeat(cantidadAMover){
+        Mover(direcciónAMover)
+    } 
+}
+
+////////Unidad 5 Practica 5//////////
+procedure EnviarAliadosParaDuplicarEnemigos(){
+/*
+Proposito: Enviar aliados para duplicar enemigos sobre la celda actual.
+Precondición: *Ninguna
+*/
+    Dejar_AliadosAqui(2*nroBolitas(Rojo)- nroBolitas(Negro))
+}
+
+
+procedure Dejar_AliadosAqui(cantidadDeSoldados){
+/*
+Proposito: Dejar soldados en la celda actual.
+Parametros:*cantidadDeSoldados - número: cantidad de soldados a dejar.
+Precondición:  *Ninguna
+*/
+    Poner_DeColor_(cantidadDeSoldados, Negro)
+}
+
+procedure PelearLaBatalla(){
+/*
+Proposito: Pelea la batalla en la celda actual restando bolitas aliadas y enemigas
+Precondición: *Requiere que haya al menos 2 bolitas negras en la celda actual.
+*/
+    SacrificarAliados()
+    MatarEnemigos()
+    
+}
+
+procedure MatarEnemigos(){
+/*
+Proposito: Pelea en la celda actual sacrificado matando enemigos
+Precondición: *Requiere que haya enemigos en la celda actual.
+*/
+    Sacar_DeColor_(nroBolitas(Rojo), Rojo)
+}
+
+procedure SacrificarAliados(){
+/*
+Proposito: Pelea en la celda actual sacrificado matando enemigos
+Precondición: *Requiere que haya enemigos en la celda actual.
+*/
+    Sacar_DeColor_(nroBolitas(Rojo) div 2 * 3, Negro)
+}
+
+///////Practica 5.6 Biblioteca////////
+procedure SacarTodasLasDeColor_(colorASacar){
+    Sacar_DeColor_(nroBolitas(colorASacar), (colorASacar))
+}
+
+////Practica 5.7 Biblioteca/////////
+procedure VaciarCelda(){
+    SacarTodasLasDeColor_(Azul)
+    SacarTodasLasDeColor_(Negro)
+    SacarTodasLasDeColor_(Rojo)
+    SacarTodasLasDeColor_(Verde)
+}
+
+
+
+////Unidad 5 Practica 5.8////////////////
+procedure DibujarBandaDeAlto_YAncho_DeColor_(alto, ancho, color){
+/*
+Proposito: Dibujar la banda de alto como indique **alto**, el ancho acorde a **ancho**
+           y del color seleccionado por **color**.
+           
+Parametros: *alto -  Número: altura a poner segun el número indicado. 
+            *ancho - Número: ancho a poner segun el número indicado.
+            *color - Color: Color a colocar segun el seleccionado.
+            
+Precondición: *Requiere que haya suficientes celdas al norte tal como indique 
+              **alto**.
+              
+              *Requiere que haya suficiente ancho hacia al norte y Este para colocar
+              el **ancho**.
+*/
+    DibujarBandaDeAlto_YDeColor_(alto, color)
+    Mover_VecesHacia_(alto - 1, Sur)
+    repeat (ancho - 1){
+        Mover(Este)
+        DibujarBandaDeAlto_YDeColor_(alto, color)
+        Mover_VecesHacia_(alto - 1, Sur)
+    }
+        
+}
+
+procedure DibujarBandaDeAlto_YDeColor_(altoAColocar, colorAPoner){
+/*
+Proposito: Dibujar banda de alto como indique **altoAColocar** y de color acordado por **colorAPoner**.
+
+Parametros: *altoAColocar -  Número: altura a poner segun el número indicado.
+            *colorAPoner - Color: Color a colocar segun el seleccionado.
+            
+Precondciones:*Requiere que haya suficientes celdas al norte tal como indique 
+              **altoAColocar**.
+*/
+    Poner(colorAPoner)
+    repeat (altoAColocar){
+        Mover(Norte)
+        Poner(colorAPoner)
+    }
+}
+
+procedure PasarPalabraActualAMayúsculas(){
+    /*
+    PROPOSITO: Pasar la palabra en minuscula de la fila actual a mayusculas en la fila lindante
+    al Norte de la fila actual.
+    PRECONDICIONES: 
+        *Debe haber al menos tantas celdas al Este como bolitas rojas hay en la celda actual.
+        *Debe haber al menos una celda al Norte de la celda actual.
+        *Debe haber una palabra representada en codigo ASCII al Este de la celda actual.
+        *Las celdas al Norte de la palabra representada al Este deben estar vacias.
+    */
+    repeat(nroBolitas(Negro)-32){
+        Poner(Negro)
+        
+    }
+}
+
+

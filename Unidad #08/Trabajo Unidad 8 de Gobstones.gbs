@@ -1,0 +1,402 @@
+program {
+    IrHastaLaQueTengaUnaDeCada()
+}
+
+procedure PonerUnaDeCada(){
+    Poner(Azul)
+    Poner(Negro)
+    Poner(Verde)
+    Poner(Rojo)
+    
+}
+
+procedure Poner_De_(cantidad, color){
+    repeat (cantidad){
+        Poner(color)
+    }   
+}
+
+procedure Mover_Si_(dirección, condición){
+    if (condición){
+        Mover(dirección)
+        
+    }
+}
+
+
+
+
+
+
+///////////Unidad #08///////////
+/*Unidad #08 punto 1*/
+procedure IrAlBorde_(dirección){
+    /*
+    Propósito: Ir hacia *dirección* hasta llegar al limite de celdas.
+    Precondición: *Ninguna
+    Parametros: *dirección - dirección: dirección a ir.
+    */
+    while (puedeMover(dirección)){
+        Mover(dirección)
+    }
+}
+
+procedure SacarTodasLasDeColor_(color){
+    /*
+    Propósito: Saca todas las bolitas de *color* en la celda actual.
+    Precondición: *Requiere que haya el *color* necesario para sacar sobre la celda actual
+    Parametros: *color - color: Indica el color a sacar.
+    */
+    while (hayBolitas(color)){
+        Sacar(color)
+    }
+}
+
+
+
+procedure VaciarFilaDe_(color){
+    /*
+    Propósito: Vacía la fila hasta que no haya ninguna celda con *color*.
+    Precondición: *Requiere que haya al menos una celda con *color* en la fila para vaciar
+    Parametros:*color - color: color de fila a vaciar.
+    */
+    IrAlBorde(Sur)
+    while (puedeMover(Norte)){
+        Vaciar_SiHay(color)
+        Mover(Norte)
+    }
+    Vaciar_SiHay(color)
+}
+
+procedure Vaciar_SiHay(colorASacar){
+    /*
+    Propósito:
+    Precondición:
+    Parametros: *
+    */
+    if (hayBolitas(colorASacar)){
+        SacarTodasLasDeColor_(colorASacar)
+    }
+}
+
+
+/*Unidad #08 punto 4*/
+procedure VaciarFilaDe_HaciaEl_(color, dirección){
+    /*
+    Propósito: Vaciar fila de *color* hacia el *dirección*.
+    Precondición: *Ninguna
+    Parametros: color - Color: color a sacar.
+                dirección - Dirección: Dirección a moverse.
+    */
+    while (puedeMover(dirección)){
+        SacarTodasDeColor_SiHay(color)
+        Mover(dirección)
+    }
+    SacarTodasDeColor_SiHay(color)
+    IrAlBorde(opuesto(dirección))
+}
+
+function hayFila(colorAVer){
+    /*
+    Propósito: indica si hay filas de *colorAPoner* y hacia *direcciónAVer*
+    Precondición: *Ninguna.
+    Parametros: *colorAVer - color: color a revisar hacia la celda donde revise *direcciónAVer*.
+    Tipo: Booleano
+    */
+    return (hayBolitas(colorAVer))
+}
+
+procedure SacarTodasDeColor_SiHay(color){
+    /*
+    Propósito: Saca todas de color *color* solo si hay sobre la celda actual.
+    Precondición: *Ninguna.
+    Parametros: *color - color: Color a sacar.
+    */
+    if (hayFila(color)){
+        SacarTodasLasDeColor_(color)
+    }
+}
+
+/*Unidad 08 Punto 5*/
+/*a) y b) hecho*/
+procedure VaciarTableroDe_(color){
+    /*
+    En cada uno de los casos siguientes, defi nirde la forma indicada el procedimiento VaciarTableroDe_(color), 
+    que quite todas las bolitas del color dado por el parámetro color de cada una de las celdas del tablero. 
+    El cabezal debe poder comenzar 
+    en cualquier celda del tablero, y no es relevante para el problema donde fi naliza, basta con que lo declare en su propósito.
+    */
+    /*
+    Propósito: Vacía el tablero completo de *color*.
+    Precondición: *Ninguna
+    Parametros: *Ninguna
+    Observación: El cabezal debe poder comenzar en cualquier celda del tablero.
+    */
+    IrAlInicioPor_Y_(Sur, Oeste)
+    while (puedeMover(Este) && puedeMover(Norte)){
+        VaciarFilaDe_HaciaEl_(color, Este)
+        Mover(Norte)
+    }
+    VaciarFilaDe_HaciaEl_(color, Este)
+}
+
+procedure IrAlInicioPor_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Ir a la esquina de una celda  desde *DirPrincipal* y *DirSecundaria*.
+    Precondición: *Requiere que *DirPrincipal* y *DirSecundaria* No sean opuestas o iguales.
+    Parametros: *DirPrincipal - dirección: dirección a mover.
+                *DirSecundaria - dirección: dirección a mover.
+    */
+    IrAlBorde(dirPrincipal)
+    IrAlBorde(dirSecundaria)
+}
+
+/*Unidad #08 punto 6 Biblioteca*/
+
+procedure IrAPrimeraCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Ir a primera celda durante un recorrido yendo primero a *dirPrincipal* y segundo a *dirSecundaria*.
+    Precondición: *Requiere que los parametros *dirPrincipal* y *dirSecundaria* no sean opuestas.
+    Parametros: *dirPrincipal - dirección: primera dirección a mover.
+                *dirSecundaria - dirección: segunda dirección a mover.
+    */   
+    IrAlBorde(opuesto(dirPrincipal))
+    IrAlBorde(opuesto(dirSecundaria))
+}
+
+function haySiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Indica si hay siguiente celda hacia *dirPrincipal* y *dirSecundaria*.
+    Precondición: *Requiere que los parametros *dirPrincipal* y *dirSecundaria* no sean opuestas.
+    Parametros: *dirPrincipal - dirección: primera dirección a revisar si hay celda.
+                *dirSecundaria - dirección: segunda dirección a revisar si hay celda.
+    Tipo: Booleano.
+    */   
+    return (puedeMover(dirPrincipal) || puedeMover(dirSecundaria))
+}
+
+procedure IrASiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito:  Ir a siguiente celda del recorrido hacia *dirPrincipal* y después volver 
+                para después mover una vez hacia *dirSecundaria* y mover hacia Norte.
+    Precondición: *Requiere que las direcciónes 
+    Parametros: *dirPrincipal - dirección: primera dirección a aproximarse.
+                *dirSecundaria - dirección: segunda dirección para posicionarse.
+    */   
+    if (puedeMover(dirPrincipal)){
+        Mover(dirPrincipal)
+    } 
+    else {
+        IrAlBorde(opuesto(dirPrincipal))
+        Mover(dirSecundaria)
+    }
+}
+
+/*Unidad #08 punto 7*/
+
+/*a)*/
+procedure PintarTableroDe_(color){
+    /*
+    Propósito: Pinta tablero de *color*, sin eliminar bolitas y solo poniendo en cada celda del tablero.
+    Precondición: *Ninguna
+    Parametros: *color - color: color a pintar.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (puedeMover(Norte) || puedeMover(Este)){
+        PintarFilaDe_(color)
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    PintarFilaDe_(color)
+    
+}
+
+procedure PintarFilaDe_(color){
+    /*
+    */
+    while (puedeMover(Este)){
+        Poner(color)
+        Mover(Este)
+    }
+    Poner(color)
+}
+
+
+/*b)*/
+
+procedure UnaDeCadaEnTodoElTablero(){
+    /*
+    Propósito: Pone una de cada color en el tablero.
+    Precondición: *Ninguna
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (puedeMover(Este)){
+        PintarFilaDeUnaDeCada()
+        Mover(Este)
+    }
+}
+
+procedure PintarFilaDeUnaDeCada(){
+    /*
+    Propósito: Pintar fila llenando una de cada.
+    Precondición: *Ninguna.
+    */
+        while (puedeMover(Este)){
+        PonerUnaDeCada()
+        Mover(Este)
+    }
+    Poner(color)
+}
+
+/*c)*/
+procedure RellenarCon_EnAusenciaDe_EnElTablero(colorAPoner, colorAMirar){
+    /*
+    Propósito: Rellenar con *colorAPoner* en ausencia de *colorAMirar*.
+    Precondición: *Requiere que color a poner no sea igual a color a mirar.
+    Parametros: *colorAPoner - color: color a poner.
+                *colorAMirar - color: color a mirar.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (not hayBolitas(colorAMirar)){
+        PintarFilaDe_(colorAPoner)
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    PintarFilaDe_(colorAPoner)
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+}
+
+/*d)*/
+procedure CompletarHasta_De_EnElTablero(cantidadARellenar, colorAPoner){
+    /*
+    Propósito:  Completa en cada celda, la *cantidad* de *color* y sino rellenar hasta 
+                igualar la cantidad de la celda actual hasta completar el tablero.
+    
+    Precondición: *Ninguna.
+    Parametros: *cantidad - número: cantidad a completar del tablero.
+                *color - color: color a completar en el tablero.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (puedeMover(Norte) && puedeMover(Este)){
+         CompletarFilaHasta_De_(cantidadARellenar, colorAPoner)
+         IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    CompletarFilaHasta_De_(cantidadARellenar, colorAPoner)
+}
+
+procedure CompletarFilaHasta_De_(cantidadARellenar, colorAPoner){
+    /*
+    Propósito:  Completa la fila de *colorAPoner* con *cantidadARellenar* 
+                desde la posición en la que se encuentra hasta el Este.
+    Precondición: *Ninguno
+    Parametros: *cantidadARellenar - Número: cantidad a poner, hasta rellear.
+                *colorAPoner - Color: color a poner para rellenar.
+    */
+    
+    while (puedeMover(Este)){
+        CorraborarSiNoHaySuficientesParaMeter_De_(cantidadARellenar, colorAPoner)
+        Mover(Este)
+    }
+    CorraborarSiNoHaySuficientesParaMeter_De_(cantidadARellenar, colorAPoner)
+}
+
+
+procedure CorraborarSiNoHaySuficientesParaMeter_De_(cantidadARellenar, colorAPoner){
+    /*
+    Propósito: Corrabora si no hay suficientes hasta llegar a *cantidadARellenar* de *colorAPoner*.
+    Precondición: *Ninguna.
+    Parametros: *cantidadARellenar - Número: cantidad a poner, hasta rellear.
+                *colorAPoner - Color: color a poner para rellenar.
+    */
+    if (not hayBolitas(colorAPoner)){
+        Poner_De_(cantidadARellenar, colorAPoner)
+    }
+    else {
+        RellenarHasta_Con_EnCeldaActual(cantidadARellenar, colorAPoner)
+    }
+}
+
+
+/*Despues volver y comprobar como sacar las bolitas para igualar las bolitas en las celdas.*/
+procedure  RellenarHasta_Con_EnCeldaActual(cantidadARellenar, color){
+    /*
+    Propósito:Rellenar celda actual hasta tanto indice *cantidadARellenar* en la celda actual de *colorAPoner*.
+    Precondición:   *Ninguna.
+    Parametros:     *colorAPoner - Color: color a poner para rellenar.
+    */
+    if (nroBolitas(color) <= cantidadARellenar){
+        while (comprobarSiEstaCompletoDeBolitas(cantidadARellenar, color)){
+            Poner(color)    
+        }
+    }
+    elseif (nroBolitas(color) >= cantidadARellenar){
+        while (comprobarSiEstaCompletoDeBolitas(cantidadARellenar, color)){        
+            Sacar(color)
+        }
+    }
+}
+
+function comprobarSiEstaCompletoDeBolitas(cantidadACompletar, colorAPoner){
+    /*
+    Propósito: Comprueba si *colorAPoner* es desigual a *cantidadACompletar*
+    Precondición: *Ninguna.
+    Parametros: *cantidadARellenar - Número: cantidad a revisar desigualdad.
+            *colorAPoner - Color: color a comprobar número.
+    Tipo: Booleano
+    */
+    return (nroBolitas(colorAPoner) /= cantidadACompletar)
+}   
+
+/*Trabajo de unidad 8 Punto 8*/
+procedure IrHastaLaBolitaRojaHacia_(direcciónABuscar){
+    /*
+    Propósito: Va hasta la bolita roja mas cercana hacia *direcciónABuscar*.
+    Precondición: *Ninguna.
+    Parametros: direcciónABuscar - dirección: dirección a buscar la bolita roja
+    */
+    Mover_Si_(direcciónABuscar, puedeMover(direcciónABuscar))
+    while (not hayBolitas(Rojo) && puedeMover(direcciónABuscar)){
+        Mover(direcciónABuscar)
+    }
+}
+
+/*Trabajo de Unidad 8 punto 9*/
+procedure IrALaSiguienteVacíaHacia_(dirección){
+    /*
+    Propósito: Ir a siguiente celda vacia hacia *dirección*.
+    Precondición: *Ninguna.
+    Parametros: dirección - Dirección: dirección a buscar la siguiente celda vacía.
+    */
+    Mover_Si_(dirección, puedeMover(direcciónABuscar))
+    while (not esCeldaVacía()){
+        Mover(dirección)
+    }
+}
+    
+/*Trabajo de unidad 8 punto 10*/
+procedure IrHastaLaQueTengaUnaDeCada(){
+    /*
+    Propósito: Ir hasta que haya una celda con una de cada.
+    Precondición: *Requiere que haya una de cada sino hace BOOM.
+    */
+    RecorrerFilaHastaCeldaConUnaDeCada()
+    if (hayUnaDeCadaEnElRecorrido()){
+        Poner(Rojo)
+    }
+    else { 
+        BOOM ("No hay ninguna bolita de color")
+    }
+}
+
+function hayUnaDeCadaEnElRecorrido(){
+    /*
+    Propósito: Haya una de cada en el tablero.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) && not tieneUnaDeCada()){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    return(tieneUnaDeCada())
+}
+
+

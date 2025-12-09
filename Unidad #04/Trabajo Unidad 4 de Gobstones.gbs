@@ -1,0 +1,415 @@
+/*UNIDAD 4*/
+program {
+    EscribirFechaConDía_Mes_Año_(23, 8, 1997)
+}
+
+/*Punto 4.1*/
+procedure Mover3VecesAl_(direcciónAMover){
+/*
+PROPOSITO: Mover 3 veces al **direcciónAMover** 
+PRECONDICIONES: *Requiere que haya 3 celdas minimo a hacia donde apunte **direcciónAMover**.
+Parametros: *direcciónAMover - indica la dirección a mover.
+*/
+    repeat (3){
+        Mover(direcciónAMover)
+    }
+}
+
+/*Practica 4.2*/
+procedure Poner6DeColor_(colorAPoner){
+/*
+PROPOSITO: Poner 6 bolitas de color acordado por **colorAPoner** en la celda actual. 
+PRECONDICIONES: *Ninguno.
+Parametros: *colorAPoner - selecciona color a poner.
+*/
+    repeat (6){
+        Poner(colorAPoner)
+    }
+}
+
+/*Practica 4.3*/
+procedure Poner_Al_(colorAPoner, direcciónDondePoner){
+/*
+PROPOSITO: Poner una bolita de color acordado por **colorAPoner** hacia la dirección
+acordada **direcciónDondePoner**. 
+PRECONDICIONES: *Requiere que haya una celda al menos hacia **direcciónAPoner**. 
+PARAMETROS: *colorAPoner - Color a seleccionar
+            *direcciónDondePoner - Dirección donde se colocara la bolita de color.
+*/
+Mover(direcciónDondePoner)
+Poner(colorAPoner)
+}
+
+/*Practica 4.4*/
+procedure ReemplazarUnaDe_Por_(colorAReemplazar, colorPorElCualReemplazar){
+/*
+PROPOSITO:  Reemplazar una bolita de color acordada por **colorAReemplazar** por el nuevo
+             color acordado por **colorPorElCualReemplazar.
+
+PARAMETRO:  *colorAReemplazar - Color a seleccionar para ser quitado.
+            *colorPorElCualReemplazar - Color a seleccionar para reemplazar al quitado.
+
+PRECONDICIONES: *Requiere que haya al menos una bolita del color acordado por
+                **colorAReemplazar**.
+*/
+    Sacar(colorAReemplazar)
+    Poner(colorPorElCualReemplazar)
+}
+
+/*Practica 4.5*/
+procedure Poner_ADistancia3Al_(colorAPoner, direcciónAPoner) {
+/*
+PROPOSITO: Poner bolitas de color acordado por color **colorAPoner** hacia 3 celdas
+            la dirección acordada por **direcciónAPoner.
+            
+PARAMETROS: *colorAPoner - seleccionar color a poner
+            *direcciónAPoner - seleccionar dirección hacia donde poner
+            
+PRECONDICIONES: *Requiere que haya un minimo de 3 celdas hacia la dirección
+                acordada por **direcciónAPoner**.
+*/
+    Mover3VecesAl_(direcciónAPoner)
+    Poner(colorAPoner)
+}
+
+/*Practica 4.6*/
+procedure Pintar3Puntos_(puntosAPoner) {
+/*
+PROPOSITO: Poner bolitas azules en 3 puntos simulando ser 3 puntos azules y volver sobre 
+la celda actual.
+
+PARAMETROS: *puntosAPoner - Color: Bolita de color a seleccionar
+
+PRECONDICIONES: *Requiere que haya una longitud de 6 celdas al Este y Oste
+
+*/
+    Poner(puntosAPoner)
+    Poner_ADistancia3Al_(puntosAPoner, Este)
+    Poner_ADistancia3Al_(puntosAPoner, Este)
+}
+
+/*Practica 4.7*/
+procedure PintarArcoiris(){
+    /*
+    Proposito:  Pintar arcoiris multicolor hacia el este intercalando cada 3 celdas, 3 veces
+                y volviendo hacia la celda inicial
+    Precondiciones: *Requiere que haya 9 celdas como minimo hacia el Este.
+    */
+    Pintar3Puntos_(Negro)
+    Mover6VecesAl_(Oeste)
+    Mover(Este)
+    Pintar3Puntos_(Azul)
+    Mover6VecesAl_(Oeste)
+    Mover(Este)
+    Pintar3Puntos_(Rojo)
+    Mover6VecesAl_(Oeste)
+    Mover(Norte)
+    Mover(Este)
+    Pintar3Puntos_(Verde)
+}
+
+
+/*Practica 4.8*/
+procedure Poner_DeColorRojo(cantidadAPoner){
+    repeat(cantidadAPoner){
+        Poner(Rojo)
+    }
+}
+
+
+////////////////////////////////////
+/////////////////Practica 4.9 , 4.10 y 4.11 Lo escribire en la carpeta por ser de biblioteca
+///////////////////
+///////////////////////////////////
+
+
+/*Practica 4.12*/
+procedure EscribirFechaConDía_Mes_Año_(día, mes, año){
+    /*
+    PROPOSITO: Escribir fecha del dia **dia**, mes **mes**, año **año** asignados en los parametros.
+
+    PARAMETROS: *dio - Número: fecha del dia a escribir.
+                *mes - Número: fecha del mes a escribir.
+                *año - Número: año del mes a escribir.
+
+    PRECONDICIONES: *Requiere que el número sea positivo
+                    *Requiere que **dia** tenga un limite de dias dependiendo el mes en el que se encuentre.
+                    *Requiere que **mes** tenga un limite de 12 meses.
+                    *Requiere que **año** tenga un limite de 9999 años.
+    */
+    
+    ColocarDia(dia)
+    Mover(Este)
+    ColocarMes(mes)
+    Mover(Este)
+    ColocarAño(año)
+}
+
+procedure ColocarDia(ponerDía){
+/*
+Proposito: Colocar dia en la celda actual segun el parametro de **ponerDía** con bolitas azules.
+
+Parametros: *ponerDía - Número: dia a colocar.
+
+Precondiciones: *Requiere que el número no sea negativo
+                *Requiere que tenga un limite de 31 días.
+*/
+    repeat (ponerDía){
+        Poner(Azul)
+    }
+}
+
+
+procedure ColocarMes(ponerMes){
+/*
+Proposito: Colocar el mes segun el parametro **PonerMes** en la celda actual con bolitas rojas.
+
+Parametros: *ponerMes - número: mes a colocar.
+
+Precondiciones: *Requiere que los numeros sean positivos.
+                *Requiere que haya un limite de 12 meses.
+*/
+
+    repeat (ponerMes){
+        Poner(Rojo)        
+    }
+}   
+
+
+procedure ColocarAño(ponerAño){
+/*
+Proposito: Colocar año segun corresponda por el paramtro **año** en la celda actual con bolitas verdes.
+
+Parametros:*ponerAño - Número: colocar año como parametro.
+
+Precondiciones: *Requiere que sea un número positivo.
+                *Requiere que tenga un maximo de 9999 años.
+*/
+    repeat (ponerAño){
+        Poner(Verde)
+    }
+
+}
+
+
+/**/
+/////////////////////Practica 4.14////////////////////////////
+procedure DibujarRelojAnalógicoSimplificadoDeRadio_(radio){
+/*
+PROPOSITO: Dibujar reloj analógico simplicado con un radio acordado por 
+            **radio** empezando con el cabezal en el medio.
+
+PARAMETROS: *radio - Numero: Longitud del radio desde el medio hacia cada hora. 
+
+PRECONDICIONES: *Requiere que haya un minimo de tablero de segun el **radio** seleccionado.
+                *El *radio* debe ser positivo.
+                *Debe haber al menos *radio* celdas h/ cada una de las direcciones ortogonales.
+*/
+
+    Dibujar12Segun_(radio)
+    Dibujar3Segun_(radio)
+    Dibujar6Segun_(radio)
+    Dibujar9Segun_(radio)
+}
+
+procedure Dibujar12Segun_(cantidadDeDistancia){
+/*
+PROPOSITO: Dibujar la hora 12 segun la longitud de las celdas acordado por **radio** 
+            hacia Norte y volver sobre la posición inicial.
+            
+PARAMETROS: *radio - Numero: Longitud de las celdas a colocar.
+
+PRECONDICIONES: *Requiere un minimo de celdas acordada por **radio**.
+*/
+
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Norte)
+    Dibujar12()
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Sur)
+}
+
+procedure Dibujar3Segun_(cantidadDeDistancia){
+/*
+PROPOSITO: Dibujar la hora 3 segun la longitud de las celdas acordado por **radio** 
+            hacia Norte y volver sobre la posición inicial.
+            
+PARAMETROS: *cantidadDeDistancia: Longitud de las celdas a colocar.
+
+PRECONDICIONES: *Requiere un minimo de celdas acordada por **radio**.
+*/
+
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Este)
+    Dibujar3()
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Oeste)
+}
+
+procedure Dibujar6Segun_(cantidadDeDistancia){
+/*
+PROPOSITO: Dibujar la hora 6 segun la longitud de las celdas acordado por **radio** 
+            hacia Norte y volver sobre la posición inicial.
+            
+PARAMETROS: *cantidadDeDistancia: Longitud de las celdas a colocar.
+
+PRECONDICIONES: *Requiere un minimo de celdas acordada por **radio**.
+*/
+
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Sur)
+    Dibujar6()
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Norte)
+}
+
+
+procedure Dibujar9Segun_(cantidadDeDistancia){
+/*
+PROPOSITO: Dibujar la hora 9 segun la longitud de las celdas acordado por **radio** 
+            hacia Norte y volver sobre la posición inicial.
+            
+PARAMETROS: *cantidadDeDistancia: Longitud de las celdas a colocar.
+
+PRECONDICIONES: *Requiere un minimo de celdas acordada por **radio**.
+*/
+
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Oeste)
+    Dibujar9()
+    MoverHacia_PorLaCantidadDe_(cantidadDeDistancia, Este)
+}
+
+
+procedure MoverHacia_PorLaCantidadDe_(cantidadAMover, direcciónAPoner){
+/*
+PROPOSITO: Mover hacia la dirección **direcciónAPoner** por la cantidad de celdas a moverse
+            segun el radio**radio**.
+            
+PARAMETROS: *direcciónAponer - dirección: dirección a moverse.
+            *cantidadDeDistancia - Número: longitud de las celdas a moverse.
+
+PRECONDICIONES: Requiere que haya un minimo de celdas segun el **radio** y hacia
+                la dirección acordada por direcciónAPoner.
+*/
+    repeat (cantidadAMover){
+        Mover(direcciónAPoner)
+    }
+}
+
+
+procedure Dibujar12(){
+/*
+PROPOSITO: Dibujar 12 bolitas azules en la posición actual
+PRECONDICIÓN: *Ninguna
+*/
+    repeat (12){
+        Poner(Azul)
+    }
+}
+
+procedure Dibujar3(){
+/*
+PROPOSITO: Dibujar 3 bolitas azules en la posición actual
+PRECONDICIÓN: *Ninguna
+*/
+    repeat (3){
+        Poner(Azul)
+    }
+}
+
+procedure Dibujar6(){
+/*
+PROPOSITO: Dibujar 6 bolitas azules en la posición actual
+PRECONDICIÓN: *Ninguna
+*/
+    repeat (6){
+        Poner(Azul)
+    }
+}
+
+procedure Dibujar9(){
+/*
+PROPOSITO: Dibujar 9 bolitas azules en la posición actual
+PRECONDICIÓN: *Ninguna
+*/
+    repeat (9){
+        Poner(Azul)
+    }
+}
+
+
+//////////////////Practica 4.17 /////////////////
+procedure Poner_Semillas(cantidadDeSemillasAPoner){
+/*
+PROPOSITO: Poner semillas segun la cantidad acordada por **cantidadDeSemillasAPoner**
+            en la posición actual.
+
+PARAMETROS: *cantidadDeSemillasAPoner - Número: Cantidad de semillas indicadas a poner.
+
+PRECONDICIONES: *La cantidad indicada en *cantidadDeSemillasAPoner* no sea negativa.
+*/
+    repeat (cantidadDeSemillasAPoner){
+        PonerUnaSemilla()
+    }
+}
+
+procedure Poner_Árboles(cantidadDeÁrbolesAPoner){
+/*
+PROPOSITO: Poner Árboles segun la cantidad acordada por **cantidadDeÁrbolesAPoner**
+            en la posición actual.
+PARAMETROS: *cantidadDeÁrbolesAPoner - Número: Cantidad de arboles indicados a poner.
+
+PRECONDICIONES: *La cantidad indicada en *cantidadDeNutrientes* no sea negativa.
+*/  
+    repeat (cantidadDeÁrbolesAPoner){
+        PonerUnÁrbol()
+    }
+}
+
+procedure Poner_Nutrientes(cantidadDeNutrientesAPoner){
+/*
+PROPOSITO: Poner nutrientes segun la cantidad acordada por **cantidadDeNutrientesAPoner**.
+PARAMETROS: *cantidadDeNutrientesAPoner - Número: Cantidad de arboles indicados a poner.
+PRECONDICIONES: *La cantidad indicada en *cantidadDeNutrientes* no sea negativa.
+*/    
+    repeat (cantidadDeNutrientesAPoner){
+        PonerUnNutriente()
+    }
+}
+
+procedure Sacar_Semillas(cantidadDeSemillasASacar){
+/*
+PROPOSITO: Sacar semillas segun **cantidadDeSemillasASacar** en la posición actual.
+
+PARAMETROS: *cantidadDeSemillasASacar - Número: Cantidad de semillas indicados a sacar 
+
+PRECONDICIONES: *Requiere que **cantidadDeSemillasASacar** no sea negativo.
+                *Requiere que haya semillas a sacar segun la cantidad acordada en **cantidadDeSemillasASacar**.
+*/  
+
+    repeat(cantidadDeSemillasASacar){
+        SacarUnaSemilla()
+    }
+}
+
+procedure Sacar_Árboles(cantidadDeÁrbolesASacar){
+/*
+PROPOSITO: Sacar Árboles segun **cantidadDeÁrbolesASacar** en la posición actual.
+
+PARAMETROS: *cantidadDeÁrbolesASacar - Número: Cantidad de semillas indicados a sacar 
+
+PRECONDICIONES: *Requiere que **cantidadDeÁrbolesASacar** no sea negativo.
+                *Requiere que haya semillas a sacar segun la cantidad acordada en **cantidadDeÁrbolesASacar**.
+*/ 
+    repeat(cantidadDeÁrbolesASacar){
+        SacarUnÁrbol()
+    }
+}
+
+procedure Sacar_Nutrientes(cantidadDeNutrientesASacar){
+/*
+PROPOSITO: Sacar Árboles segun **cantidadDeNutrientesASacar** en la posición actual.
+
+PARAMETROS: *cantidadDeNutrientesASacar - Número: Cantidad de semillas indicados a sacar 
+
+PRECONDICIONES: *Requiere que **cantidadDeNutrientesASacar** no sea negativo.
+                *Requiere que haya semillas a sacar segun la cantidad acordada en **cantidadDeNutrientesASacar**.
+*/ 
+    repeat(cantidadDeNutrientesASacar){
+        SacarUnNutriente()
+    }
+}

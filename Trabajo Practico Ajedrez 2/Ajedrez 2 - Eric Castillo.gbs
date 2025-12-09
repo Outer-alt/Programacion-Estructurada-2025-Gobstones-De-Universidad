@@ -1,0 +1,305 @@
+program {
+    
+}
+
+/*
+    Trabajo de ajedrez 2 
+    Estudiante: Eric Castillo
+*/
+
+/*Ejercicio #01 Trabajo sobre ajedrez 2*/
+function hayTorreAqui(){
+    /*
+    Propósito: Indica si hay una torre en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (identificadorNúmerico() == 5)
+}
+
+
+function esEsteUnCasilleroLibre(){
+    /*
+    Propósito: Indica si es un casillero libre en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (identificadorNúmerico() == 0)
+    
+}
+
+function hayPiezaBlancaAqui(){
+    /*
+    Propósito: Indica si hay una pieza blanca en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (hayPeonAquí() || hayCaballoAquí() || hayAlfilAquí() || hayTorreAqui() || hayReinaAquí() || hayReyAquí() && not hayPiezaNegraAquí())
+}
+
+function hayCaballoNegroAqui(){
+    /*
+    Propósito: Indica si hay un caballo negro en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (hayCaballoAquí() && hayPiezaNegraAquí())
+}
+
+function hayPeonAquí(){
+    /*
+    Propósito: Describe un peon.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (identificadorNúmerico() == 1)
+}
+
+function hayCaballoAquí(){
+    /*
+    Propósito: Describe un caballo.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (identificadorNúmerico() == 2)
+    
+}
+
+function hayAlfilAquí(){
+    /*
+    Propósito: Describe un alfil.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (identificadorNúmerico() == 3)
+    
+}
+
+function hayReinaAquí(){
+    /*
+    Propósito: Describe un peon.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (identificadorNúmerico() == 10)
+}
+
+
+
+function hayReyAquí(){
+    /*
+    Propósito: Describe un peon.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (identificadorNúmerico() == 20)
+}
+
+
+
+
+function identificadorNúmerico(){
+    /*
+    Propósito: Describe un identificador númerico.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (nroBolitas(Verde))
+    
+}
+
+function hayPiezaNegraAquí(){
+    /*
+    Propósito: Indica si hay pieza negra sobre la celda actual.
+    Precondición: *Ninguna
+    Tipo: Boole
+    */
+    return (nroBolitas(piezaNegra()) == 1)
+}
+
+function piezaNegra(){
+    /*
+    Propósito: Describe una pieza negra.
+    Precondición: *Ninguno
+    Tipo: Color
+    */
+    return (Negro)
+}
+
+/*Ejercicio #02 Trabajo sobre ajedrez 2*/
+function hayAquiTorreDeColor_(blancaCon1YNegraCon2){
+    /*
+    Propósito: Indica si hay una torre de color *blancaCon1YNegraCon2*.
+    Precondición: *Requiere que haya al menos una torre sobre la celda actual.
+    Tipo: Boole
+    */
+    return (choose  not hayPiezaNegraAquí() && hayTorreAqui() when (blancaCon1YNegraCon2 == 1)
+                    hayPiezaNegraAquí() && hayTorreAqui()     when (blancaCon1YNegraCon2 == 2)
+                    False otherwise)
+}
+
+/*Ejercicio #03 Trabajo sobre ajedrez 2*/
+procedure ComerPiezaNegraConTorreHacia_(direcciónAComer){
+    /*
+    Propósito: Come pieza negra mas cercana hacía *direcciónAComer* y se posiciona la torre blanca sobre la pieza negra comida.
+    Precondición: *Requiere que sea un movimiento lineal.
+    
+    Parametros: *direcciónAComer - dirección: dirección a comer pieza negra.
+    
+    */
+    MoverTorreHacíaPiezaNegra_(direcciónAComer)
+    ComerPiezaNegraSiHayConTorre()
+} 
+
+
+procedure MoverTorreHacíaPiezaNegra_(direcciónAMover){
+    /*
+    Propósito: Mueve la torre hacía la ubicación de una pieza negra.
+    Precondición:   *Requiere que haya una torre sobre la celda actual.
+                    *Requiere que sea un movimiento lineal hacía Norte o Este o Sur o Oeste
+    Parametros: *direcciónAMover - dirección: dirección a mover torre hacía pieza negra.
+    */
+    while (puedeMoverMientrasNoHayPiezaNegra(direcciónAMover)){
+        Mover(direcciónAMover)
+    }
+}
+
+procedure ComerPiezaNegraSiHayConTorre(){
+    /*
+    Propósito: Comer pieza negra si hay con torre blanca y posicionarla sobre la pieza quitada.
+    Precondición: *Ninguna 
+    */
+    if (hayPiezaNegraAquí()){
+        SacarTodasLasPiezasNegras()
+        ColocarTorreBlanca()
+    }
+}
+
+function puedeMoverMientrasNoHayPiezaNegra(direcciónAMover){
+    /*
+    Propósito: Indica si puede mover hacia *direcciónAMover* y mientras no haya pieza negra sobre la celda actual.
+    Precondición: *Ninguna
+    Parametros: *direcciónAMover - dirección: dirección a verificar si puede mover.
+    Tipo: Boole
+    */
+    return (puedeMover(direcciónAMover) && not hayPiezaNegraAquí())
+}
+
+procedure SacarTodasLasPiezasNegras(){
+    /*
+    Propósito: Saca todas las piezas negras sobre la celda actual.
+    Precondición: *Requiere que haya al menos una pieza negra con un identificador númerico.
+    */
+    SacarTodasLasDeColor_(Verde)
+    Sacar(Negro)
+}
+
+procedure ColocarTorreBlanca(){
+    /*
+    Propósito: Coloca torre blanca sobre la celda actual.
+    Precondición: *Ninguna
+    */
+    Poner_DeColor_(5, Verde)
+}
+
+
+/*Ejercicio #04 Trabajo sobre ajedrez 2*/
+function hayDiagonalLibre(){
+   /* 
+    Proposito: Indica si alguna de las diagonales
+               a la ubicacion actual estan libres
+    Precondiciones: Ninguna
+    Tipo: Boolen
+    observación: es un recorrido de busqueda(sin saber que lo que busco esta),
+                 sobre las direcciones, buscando al menos una recta libre en 
+                 una de las direcciones
+    */
+    dirActual:= minDir()
+    while(not hayDiagonalLibreAl_Y_(dirActual,siguiente(dirActual)) && dirActual /= maxDir()){
+        dirActual:= siguiente(dirActual)
+    }
+    return( hayDiagonalLibreAl_Y_(dirActual,siguiente(dirActual)) )
+}
+
+function hayDiagonalLibreAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Proposito: Indica si todas las ubicaciones en diagonal hacia el 
+               *dirPrincipal* y *dirSecundaria* de la ubicacion actual estan libres.
+    Precondiciones: Ninguna
+    Tipo: Boolenao
+    observación: es un recorrido busqueda (sin saber que lo que busco esta)
+                sobre la diagonal actual buscando alguna pieza.
+    */    
+    while( puedeMoverAl_Y_(dirPrincipal, dirSecundaria) && not hayPiezaAl_Y_(dirPrincipal, dirSecundaria)){
+        Mover(dirPrincipal)
+        Mover(dirSecundaria)
+    }
+    return(hayPiezaAl_Y_(dirPrincipal, dirSecundaria))
+}
+
+function puedeMoverAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Indica si puede mover hacia *dirPrincipal* y *dirSecundaria*
+    Precondición: *Ninguna.
+    Tipo: Boole
+    */
+    return(puedeMover(dirPrincipal) && puedeMover(dirSecundaria))
+}
+
+function hayPiezaAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Proposito: Indica si en la ubicacion lindante al *dirPrincipal* y al
+               *dirSecundaria* hay alguna pieza.
+    Precondiciones: Hay Al menos una ubicacion hacia el *dirPrincipal* y al
+                    *dirSecundaria*
+    Tipo: Boolenao
+    */   
+    Mover(dirPrincipal)
+    Mover(dirSecundaria)
+    return(hayPiezaBlancaAqui() || hayPiezaNegraAquí())
+}
+
+
+/*Ejercicio #05)*/
+function cantidadDeMovimientosDeEsteRey(){
+    /*
+    Propósito: Indica la cantidad de movimientos que puede realizar el rey en estado de jaque.
+    Precondición: *El rey debe estar en estado de jaque.
+    Observación: Es un recorrido de direcciones y conteo, suponiendo que estamos con el cabezal encima de un rey blanco o negro en estado de jaque
+    Tipo: Número
+    */
+    dirDelRey := minDir()
+    contadorDelReyNegro := unoSi_CeroSino(hayPiezaNegraAquí() && hayPiezasAl_(dirPrincipal) == 1)
+    contadorDelReyBlanco := unoSi_CeroSino(hayPiezasAl_(dirPrincipal) == 2)
+    while (puedeMover(dirDelRey) && dirDelRey /= maxDir()){
+        Mover(dirDelRey)
+        contadorDelReyNegro := unoSi_CeroSino(hayPiezaNegraAquí() && hayPiezasAl_(dirPrincipal) == 1)
+        contadorDelReyBlanco := unoSi_CeroSino(hayPiezasAl_(dirPrincipal) == 2)
+        dirDelRey := siguiente(dirDelRey)
+    }
+    return (contadorDelReyBlanco + contadorDelReyBlanco)
+}
+
+function hayPiezasAl_(dirPrincipal){
+    /*
+    Propósito: Indica si hay piezas blancas o negras segun el número del codigo de color hacia *dirPrincipal*
+    Precondición: *Ninguna
+    Tipo: Número
+    Observación:    *Describe 1 si es blanca o otra que no sea negra. 
+                    *Describe 2 si es negra.
+    */
+    Mover(dirPrincipal)
+    return(codigoDeColorSegunEstaPieza())
+}
+
+/*Ejercicio #06*/
+function codigoDeColorSegunEstaPieza(){
+     /*
+        Propósito: Indica el color de la pieza en el casillero actual
+        Precondición: *Ninguna
+        Tipo: Número
+    */
+    return (choose  2 when (hayPiezaNegraAquí())
+                    1 otherwise)
+}
+                

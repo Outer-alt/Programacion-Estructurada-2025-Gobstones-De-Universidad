@@ -1,0 +1,1748 @@
+
+/*Unidad 2 Punto 3*/
+procedure PonerUnaDeCada(){
+	/*
+	Propósito: Poner una bolita de cada color en la celda actual.
+
+	Precondición: *Ninguna
+*/
+Poner(Azul)
+Poner(Negro)
+Poner(Rojo)
+Poner(Verde)
+}
+
+
+
+/*Unidad  4 punto 9*/
+procedure Poner_DeColor_(cantidadAPoner, colorAPoner){
+	/*
+    Propósito: Poner bolitas según la cantidad descrita por *cantidadAPoner* y del color elegido por *colorAPoner*. 
+    
+    Precondición: *Ninguna
+    
+    Parámetros: *cantidadAPoner – Número: cantidad a colocar.
+    		*colorAPoner – Color: color a colocar
+    */
+	repeat (cantidadAPoner){
+		Poner(colorAPoner)
+	}
+} 
+
+/*Unidad  4 punto 10*/
+procedure Mover_VecesAl_(cantidadAMover, direcciónAMover){
+	/*
+	Propósito: Mover tantas *cantidadAMover* hacia donde indique *direcciónAMover*
+	
+    Precondición: *Requiere que haya tantas celdas de *cantidadAMover* 
+    hacia *direcciónAMover*.
+	
+	Parametros: *cantidadAMover – Número: Cantidad de veces que se movera el cabezal.
+			*direcciónAMover – Dirección: dirección a seleccionar hacia donde moverse.
+    */
+	repeat (cantidadAMover){
+		Mover(direcciónAMover)
+	}
+}
+
+
+/*Unidad  4 punto 11*/
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+	/*
+    Proposito: Sacar bolitas de color acordado por *cantidadASacar* y seleccionando cuales sacar por *colorASacar*.
+    
+    Precondición: *Requiere que haya bolitas de color descritas por *colorASacar*.
+    		  *Debe haber la cantidad suficiente de bolitas a sacar por *cantidadASacar*.
+    
+    Parametros: *cantidadASacar – Número: Indica la cantidad de bolitas que se va a sacar.
+    		*colorASacar – Color: Indica el color de la bolita que se va a sacar.
+    */
+    
+    repeat (cantidadASacar){
+    	Sacar(colorASacar)
+    }
+}
+
+
+
+
+
+/*Unidad 5 punto 6*/
+procedure SacarTodasLasDeColor_(colorASacar){
+	/*
+	Propósito: Sacar todas las bolitas de color acordado por *colorASacar* en la celda actual.
+	Precondición:  *Requiere que haya de *colorASacar*.
+	Parámetros: *colorASacar – color: Es el color a seleccionar para sacar.
+    */
+    
+    Sacar_DeColor_(nroBolitas(colorASacar), colorASacar)
+    }
+
+/*Unidad 5 punto 7*/
+procedure VaciarCelda(){
+	/*
+	Propósito: Vaciar la celda actual de bolitas de colores.
+	Precondición: *Ninguna.
+    */
+    
+    SacarTodasLasDeColor_(Azul)
+    SacarTodasLasDeColor_(Negro)
+    SacarTodasLasDeColor_(Rojo)
+    SacarTodasLasDeColor_(Verde)
+    }
+
+/*Unidad 6 punto 4*/
+procedure Poner_Si_(color, condición){
+	/*
+	Propósito: Poner bolita de *color* dada la *condición*¨impuesta y solo si la condición es 
+    verdadera, sobre la celda actual.
+    	Precondición: *Ninguna
+    Parámetros: *color – Color: color a colocar.
+    *condición – Booleano: Condición impuesta para accionarse solo si el resultado es verdadero.
+    */
+    if (condición){
+    	Poner(color)
+    }
+}
+
+procedure Sacar_Si_(color, condición){
+	/*
+    Propósito: Sacar bolita de *color* según si la *condición* impuesta sea verdadera, sobre la celda actual.
+    Precondición: *Requiere que haya una bolita de color según *color* sobre la ubicación actual.
+    	Parámetros: *color – Color: color a colocar.
+    			*condición – Boole: condición para indicar si se cumple verdadero o falso.
+    */
+    if (condición){
+    	Sacar(color)
+    }
+}
+
+
+
+procedure Mover_Si_(dirección, condición){
+	/*
+	Propósito: Mover una celda hacia *dirección* solo si la *condición* se cumple.
+	Precondición: *Requiere que haya al menos una celda hacia *dirección*.
+	Parámetros: *dirección – Dirección: dirección a colocar. 
+    */
+
+    if (condición){
+    	Mover(dirección)
+    }
+}
+
+/*Unidad 07 punto 2 biblioteca*/
+function esCeldaVacía(){
+    /*
+    Propósito: Indica si la celda actual se encuentra vacía.
+    Precondición: *Ninguna.
+    Tipo: Booleano
+    */
+    return (not hayBolitas(Azul) && hayBolitas(Negro) && hayBolitas(Rojo) && hayBolitas(Verde))
+}
+
+function tieneUnaDeCada(){
+    /*
+    Propósito: Indica si la celda actual tiene al menos una bolita de cada color.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) && hayBolitas(Negro) && hayBolitas(Rojo) && hayBolitas(Verde))
+}
+
+function esCeldaConBolitas(){
+    /*
+    Propósito: Indica si la celda actual tiene al menos una bolita, de cualquier color.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) || hayBolitas(Negro) || hayBolitas(Rojo) || hayBolitas(Verde))
+}
+
+/*Unidad 08 punto 6 Biblioteca*/
+procedure IrAPrimeraCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Ir a primera celda durante un recorrido yendo primero a *dirPrincipal* y segundo a *dirSecundaria*.
+    Precondición: *Requiere que los parametros *dirPrincipal* y *dirSecundaria* no sean opuestas.
+    Parámetros:	*dirPrincipal - dirección: primera dirección a mover.
+               	   	*dirSecundaria - dirección: segunda dirección a mover.
+    */   
+    IrAlBorde(opuesto(dirPrincipal))
+    IrAlBorde(opuesto(dirSecundaria))
+}
+
+
+
+function haySiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Indica si hay siguiente celda hacia *dirPrincipal* y *dirSecundaria*.
+    Precondición: *Requiere que los parametros *dirPrincipal* y *dirSecundaria* no sean opuestas.
+    Parametros: *dirPrincipal - dirección: primera dirección a revisar si hay celda.
+                *dirSecundaria - dirección: segunda dirección a revisar si hay celda.
+    Tipo: Booleano.
+    */   
+    return (puedeMover(dirPrincipal) || puedeMover(dirSecundaria))
+}
+
+procedure IrASiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito:  Ir a siguiente celda del recorrido hacia *dirPrincipal* y después volver 
+    para después mover una vez hacia *dirSecundaria* y mover hacia Norte.
+    Precondición: *Requiere que las direcciones no sean opuestas.
+    Parametros:	*dirPrincipal - dirección: primera dirección a aproximarse.
+                		*dirSecundaria - dirección: segunda dirección para posicionarse.
+    */   
+    if (puedeMover(dirPrincipal)){
+        Mover(dirPrincipal)
+    } 
+    else {
+        IrAlBorde(opuesto(dirPrincipal))
+        Mover(dirSecundaria)
+    }
+}
+
+
+/*Unidad #09 punto 2 Biblioteca*/
+function hayBolitas_Al_(color, dirección){
+    /*
+    Propósito: Indica si hay una celda lindante en la dirección indicada y si la misma tiene bolitas del color dado.
+    Precondición: *Ninguna.
+    Parametros: 	*color - Color: color a indicar si hay.
+                		*dirección - Dirección: dirección a indicar si hay celda. 
+    Tipo: Boole
+    */
+    
+    return (puedeMover(dirección) && hayBolitas_EnCeldaAl_(color, dirección)
+    )
+}
+
+function hayBolitas_EnCeldaAl_(color, dirección){
+    
+    return("blabla")
+}
+
+/*Unidad 09 B punto 11 Biblioteca*/
+function mínimoEntre_Y_(primerNúmero, segundoNúmero){
+
+    /*
+    Propósito: Detectar el minimo entre *primerNúmero* y *segundoNúmero*.
+    Precondición: *Ninguno
+    Parámetros: 	*primerNúmero - Número: Primer número a indicar si es minimo o no. 
+                		*segundoNúmero - Número: Segundo número a indicar si es minimo o no.
+    Tipo: Número
+    */
+    return (choose primerNúmero when (primerNúmero < segundoNúmero)
+                segundoNúmero otherwise)
+}
+
+
+/*Unidad 09 B punto 12*/
+function máximoEntre_Y_(primerNúmero, segundoNúmero){
+    /*
+    Propósito: Detectar el maximo entre *primerNúmero* y *segundoNúmero*.
+    Precondición: *Ninguno
+    Parámetros: 	*primerNúmero - Número: Primer número a indicar si es maximo o no. 
+              	   	*segundoNúmero - Número: Segundo número a indicar si es maximo o no.
+    Tipo: Número
+    */
+    return (choose primerNúmero when (primerNúmero > segundoNúmero)
+        	      segundoNúmero otherwise)
+}
+
+
+/*Unidad #09 B Hecho punto 17 biblioteca*/
+function distanciaAlBorde_(dirección){
+    /*
+    Propósito: Describe la cantidad de celdas que quedan para llegar al borde.
+    Precondición: *Ninguna
+    Parámetros: *dirección - Dirección: dirección a contar celdas.
+    Tipo: Número
+    */
+    cantidadDeCeldasVistas  := 0
+    Mover(dirección)
+    while (puedeMover(dirección)){
+        cantidadDeCeldasVistas := cantidadDeCeldasVistas + 1
+        Mover(dirección)
+    }
+    return (cantidadDeCeldasVistas + 1)
+}
+
+
+/*Unidad #09 Punto 18 Biblioteca*/
+function coordenadaX(){
+    /*
+    Propósito: Retorna la coordenada de la fila actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    coordenadaDeLaFila := 0
+    while (puedeMover(Oeste)){
+        coordenadaDeLaFila := coordenadaDeLaFila + 1
+        Mover(Oeste)
+    }
+    return (coordenadaDeLaFila)
+}
+
+/*Unidad #09 Punto 18 Biblioteca*/
+function coordenadaY(){
+    /*
+    Propósito: Retorna la coordenada de la columna actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    coordenadaDeLaColumna := 0
+    while (puedeMover(Sur)){
+        coordenadaDeLaColumna := coordenadaDeLaColumna + 1
+        Mover(Sur)
+    }
+    return (coordenadaDeLaColumna)
+}
+
+
+
+/*Unidad #09 Punto 19 Biblioteca*/
+function nroFilas(){
+    /*
+    Propósito: Describe la cantidad del número de filas.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    contadorDeFilas := 1
+    while (puedeMover(Norte)){
+        Mover(Norte)
+        contadorDeFilas := contadorDeFilas + 1
+    }
+    return (contadorDeFilas)
+}
+
+
+
+
+
+
+
+
+
+/*Unidad #09 Punto 19 Biblioteca*/
+function nroColumna(){
+    /*
+    Propósito: Describe la cantidad del número de filas.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    contadorDeColumnas := 1
+    while (puedeMover(Este)){
+        Mover(Este)
+        contadorDeColumnas := contadorDeColumnas + 1
+    }
+    return (contadorDeColumnas)
+}
+
+/*Unidad #09 Punto 20 Biblioteca*/
+function nroVacías(){
+    /*
+    Propósito: Describe la cantidad del número de celdas vacias en el tablero.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeCeldasVacías := unoSi_ceroSino(esCeldaVacía())
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+         IrASiguienteCeldaEnUnRecorridoAl_Y_(Este,Norte)
+         contadorDeCeldasVacías := contadorDeCeldasVacías + unoSi_ceroSino(esCeldaVacía())
+    }
+    return(contadorDeCeldasVacías)
+}
+
+
+/*Unidad #09 Punto 21 Biblioteca*/
+function cantidadDeCeldasConBolitasDeColor_(color){
+    /*
+    Propósito: Describe la cantidad del número de celdas con bolitas de *color*.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeCeldasConBolitas := unoSi_ceroSino(hayBolitas(color))
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        	IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeCeldasConBolitas := contadorDeCeldasConBolitas + unoSi_ceroSino(hayBolitas(color))   
+    }
+    return (contadorDeCeldasConBolitas)
+}
+
+
+
+/*Unidad #09 Punto 22 Biblioteca*/
+function nroBolitasTotalDeColor_(color){
+    /*
+    Propósito: Describe la cantidad total de bolitas de *color* en el tablero.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeBolitasDeColor := nroBolitas(color)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+        contadorDeBolitasDeColor := contadorDeBolitasDeColor + nroBolitas(color)
+    }
+    return (contadorDeBolitasDeColor)
+}
+
+
+/*Unidad #09 Punto 25 Biblioteca*/
+function unoSi_ceroSino(condición){
+    /*
+    Propósito: Selecciona uno si la *condición* se cumple o 0 sino.
+    Precondición: *Ninguna
+    Tipo: Boole
+    Parametros: condición - Boole: condición a proponer.
+    */
+    return (choose 1 when (condición)
+            0 otherwise)
+}
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function primeraRuta(){
+    /*
+    Propósito: Describe una ruta recta
+    Precondición: *Ninguna
+    Tipo: Lista
+    */
+    return ([Norte, Norte])
+}
+
+function segundaRuta(){
+    /*
+    Propósito: Describe una ruta con curva hacia la derecha
+    Precondición: *Ninguna
+    Tipo: Lista
+    */
+    return([Este, Norte])
+}
+
+
+/*Unidad 11 Ejercicio 1 a)*/
+function haySiguienteTramoEn_(unaRuta){
+    /*
+    Propósito: Indica si hay siguiente tramo en la ruta *unaRuta*.
+    Precondición: *Ninguna.
+    Parametros: *unaRuta - Lista: Ruta a colocar.
+    Tipo: Boole
+    */
+    return  (   unaRuta == [Norte] ||
+                unaRuta == [Este] || 
+                unaRuta == [Sur] ||
+                unaRuta == [Oeste]
+            )    
+}  
+
+/*Unidad 11 Ejercicio 1 b)*/
+function sigueRectaEn_(unaRuta){
+    /*
+    Propósito: Indica si hay tramo recto en la ruta *unaRuta*.
+    Precondición: *Ninguna.
+    Parametros: *unaRuta - Lista: Ruta a colocar.
+    Tipo: Boole
+    */
+    return  (primero(unaRuta) == primero(resto(unaRuta)))    
+}     
+
+
+/*Unidad 11 Ejercicio 1 c)*/
+function sigueCurvaADerechaEn_(unaRuta){
+    /*
+    Propósito: Indica si hay tramo con curva derecha en *unaRuta*.
+    Precondición: *Ninguna.
+    Parametros: *unaRuta - Lista: Ruta a colocar.
+    Tipo: Boole
+    */
+    return  (primero(resto(unaRuta)) == Este
+            )
+}
+
+
+/*Unidad 11 Ejercicio 1 d)*/
+function sigueCurvaAIzquierdaEn_(unaRuta){
+    /*
+    Propósito: Indica si hay tramo con curva izquierda en la ruta *unaRuta*. 
+    Precondición: *Ninguna.
+    Parametros: *unaRuta - Lista: Ruta a colocar.
+    Tipo: Boole
+    */
+    return  (primero(resto(unaRuta)) == Oeste)
+}
+
+/*Unidad 11 Ejercicio 1 e)*/
+function sigueUnaCurvaEn_(unaRuta){
+    /*
+    Propósito: Indica si el tramo que sigue es una ruta con curva.
+    Precondición: *Ninguna
+    Parametros: *unaRuta - Lista: Ruta a colocar.
+    Tipo: Boole
+    */
+    return (sigueCurvaADerechaEn_(unaRuta) || sigueCurvaAIzquierdaEn_(unaRuta))
+    
+}
+
+
+
+/*Unidad 11 Ejercicio 2*/
+type CartaDeTruco is record{
+    /*
+    Propósito: Modelar una carta de truco
+    INV. REP.
+        El campo de númeroDeCarta debe estar comprendido entre el 1 y 7, y entre 10 y 12.
+    */
+    field paloDeCarta //un valor de tipo palo.
+    field númeroDeCarta //un valor de tipo número.
+}
+
+
+type Palo is variant{
+    /*
+    Propósito: Modelar los palos de cartas españolas.
+    */
+    case Bastos {}
+    case Copas {}
+    case Espadas {}
+    case Oros {}
+}
+
+
+function laCarta_de_(número, palo){
+    /*
+    Propósito: Describe la carta *númeroDeCarta* de *paloDeCarta* de la baraja española (40 cartas). 
+    Precondición: *númeroDeCarta* tiene que ser 1 menor *númeroDeCarta* menor 7.
+                  *paloDeCarta* tiene que ser un palo de la carta de truco.
+    Tipo: Carta de truco.
+    Parametros: *númeroDeCarta - Número: El número de la carta.
+                *paloDeCarta - Palo : paloDeCarta.
+    */
+    return (
+                CartaDeTruco (
+                                númeroDeCarta <- número,
+                                paloDeCarta <- palo
+                            )
+            )
+    
+}
+
+function sieteOro(){
+    /*
+    Propósito: Describe la carte de truco siete de oros.
+    Precondición: *Ninguna.
+    Tipo: CartaDeTruco
+    */   
+    return(laCarta_de_(7, Oros))
+}
+
+function doceCopa(){
+    /*
+    Propósito: Describe la carte de truco doce de copas.
+    Precondición: *Ninguna.
+    Tipo: CartaDeTruco
+    */   
+    return(laCarta_de_(12, Copas))
+}
+
+
+function doceBastos(){
+    /*
+    Propósito: Describe la carte de truco doce de bastos.
+    Precondición: *Ninguna.
+    Tipo: CartaDeTruco
+    */   
+    return(laCarta_de_(12, Bastos))
+}
+
+function cuatroEspadas(){
+    /*
+    Propósito: Describe la carte de truco doce de copas.
+    Precondición: *Ninguna.
+    Tipo: CartaDeTruco
+    */  
+    return(laCarta_de_(4, Espadas))
+}
+
+function diezEspadas(){
+    /*
+    Propósito: Describe la carte de truco diez de espadas.
+    Precondición: *Ninguna.
+    Tipo: CartaDeTruco
+    */   
+    return(laCarta_de_(10, Espadas))
+}
+
+
+
+function manoDePrimerJugador(){
+    /*
+    Propósito: Describe una lista de la mano del primer jugador.
+    Precondición: *Ninguna
+    Tipo: Lista
+    */
+    return([sieteOro(), doceCopa()])
+}
+
+function manoDelSegundoJugador(){
+    /*
+    Propósito: Describe una lista de la mano del segundo jugador.
+    Precondición: *Ninguna
+    Tipo: Lista
+    */
+    return([doceBastos(), diezEspadas()])
+}
+    
+function primerMazo(){
+    /*
+    Propósito: Describe una lista de un mazo
+    Precondición: *Ninguna
+    Tipo: Lista
+    */
+    return([doceBastos(), diezEspadas()])
+}
+
+/*Unidad 11 Ejercicio 2 a)*/
+function primerCartaDeLaMano_(manoAColocar){
+    /*
+    Propósito: Describe la primera carta de la mano *manoAColocar*
+    Precondición: *Ninguna.
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+    Tipo: Lista
+    */
+    return(primero(manoAColocar))
+}
+
+/*Unidad 11 Ejercicio 2 b)*/
+function segundaCartaDeLaMano_(manoAColocar){
+    /*
+    Propósito: Describe la segunda carta de la mano *manoAColocar*
+    Precondición: *Ninguna.
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+    Tipo: Lista
+    */
+    return(primero(resto(manoAColocar)))
+}
+
+/*Unidad 11 Ejercicio 2 c)*/
+function tercerCartaDeLaMano_(){
+     /*
+    Propósito: Describe la tercera carta de la mano *manoAColocar*
+    Precondición: *Ninguna.
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+    Tipo: Lista
+    */
+    return(primero(resto(resto(manoAColocar))))
+}
+
+/*Unidad 11 Ejercicio 2 d)*/
+function laMano_LuegoDeRobarUnaCartaDe_(manoAColocar, otraManoAColocar){
+    /*
+    Propósito: Describe la mano de *manoAColocar* luego de robarle una carta a la *otraManoAColocar*.
+    Precondición: *Ninguna
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+                *otraManoAColocar - Lista: lista de otra mano a colocar.
+    Tipo: Lista
+    */
+    return(manoAColocar ++ [primero(otraManoAColocar)])
+}
+
+/*Unidad 11 Ejercicio 2 e)*/
+function laMano_LuegoDeJugarUnaCarta(manoAColocar){
+    /*
+    Propósito: Describe la mano *manoAColocar* luego de jugar una carta.
+    Precondición: *Ninguna.
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+    Tipo: Lista
+    */
+    return(resto(manoAColocar))
+}
+
+/*Unidad 11 Ejercicio 2 e)*/
+function laMano_LuegoDeJugarLaSegundaCarta(manoAColocar){
+    /*
+    Propósito: Describe la mano *manoAColocar* luego de jugar una segunda carta.
+    Precondición: *Ninguna.
+    Parametros: *manoAColocar - Lista: lista de mano de jugador a colocar.
+    Tipo: Lista
+    */
+    return([primero(manoAColocar)] ++ [resto(resto(manoAColocar))])
+}
+
+
+///////*Unidad 11 Ejercicio 3*///////
+
+/*Unidad 11 Ejercicio 3*/
+function listaDeCantidadesDeRojasDeLaFila(){
+    /*
+    Propósito:  Describe una lista de números que corresponde cada uno a la cantidad de bolitas rojas en
+                cada celda de la fila, de Oeste a Este.
+    Precondición: *Ninguna.
+    Tipo: Lista
+    Observación: Recorrido de conteo
+    */
+    listaDeRojas := []
+    while (puedeMover(Este)){
+        listaDeRojas := listaDeRojas ++ [nroBolitas(Rojo)]
+        Mover(Este)
+    }                                                             
+    return (listaDeRojas ++ [nroBolitas(Rojo)])
+    
+}
+
+
+///////*Unidad 11 Ejercicio 4*///////
+function coloresEnCeldaActual(){
+    /*
+    Propósito: Describe la lista de colores en la celda actual.
+    Precondición: *Requiere que haya al menos una bolita de color en la celda actual.
+    Tipo: Lista
+    */
+    listaDeColores := []
+    
+    return  (       listaDeColor_(Azul) ++
+                    listaDeColor_(Negro) ++
+                    listaDeColor_(Rojo) ++
+                    listaDeColor_(Verde)
+            )
+}
+
+/*Unidad 11 Ejercicio 4 y punto común*/
+function listaDeColor_(colorAPoner){
+    /*
+    Propósito: Describe si hay un color
+    Precondición: *Requiere que haya al menos una bolita de color en la celda actual.
+    Tipo: Lista
+    */
+    listaDeColores := []
+    if (hayBolitas(colorAPoner)){
+        listaDeColores := listaDeColores ++ [colorAPoner]
+    }
+    return(listaDeColores)
+}
+
+///////*Unidad 11 Ejercicio 5*///////
+function listaDeColoresEnCeldasDelTablero(){
+    /*
+    Propósito: Describe una lista de color por cada celda del tablero.
+    Precondición: *Requiere que haya solo una bolita de color en cada celda sobre el tablero.
+    Tipo: Lista
+    Observación: Recorrido de colores de bolitas
+    */
+    listaDeColoresDelTablero := []
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Oeste, Sur)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Oeste, Sur)){
+        listaDeColoresDelTablero := listaDeColoresDelTablero ++ coloresEnCeldaActual()
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Oeste, Sur)
+        
+    }
+    return(listaDeColoresDelTablero ++ coloresEnCeldaActual())
+}
+
+
+///////*Unidad 11 Ejercicio 6*///////
+function aparicionesDeColor_(colorABuscar){
+    /*
+    Propósito:  Describe una lista de números que indican para cada una de las celdas; las cantidades
+                de bolitas de color *colorABuscar* en una lista.
+    Precondición: *Ninguna.
+    Parametros: *colorABuscar
+    Tipo: Lista
+    Observación: Es un recorrido de cantidades de *colorABuscar*.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Norte, Oeste)
+    listaDeCantidadDeColor := []
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Norte, Oeste)){
+        listaDeCantidadDeColor := listaDeCantidadDeColor ++ [nroBolitas(colorABuscar)]
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Norte, Oeste)
+    }                                                             
+    return (listaDeCantidadDeColor ++ [nroBolitas(colorABuscar)])
+    
+    
+}
+
+
+///////*Unidad 11 Ejercicio 7*///////
+function direccionesAlBorde(){
+    /*
+    Propósito: Retorna la lista de direcciones en las que el cabezal no se puede mover.
+    Precondición: *Ninguna.
+    Tipo: Lista
+    */
+    return( listaDeDireccionDondeNoPuedeMover_(Norte), 
+            listaDeDireccionDondeNoPuedeMover_(Este),
+            listaDeDireccionDondeNoPuedeMover_(Sur),
+            listaDeDireccionDondeNoPuedeMover_(Oeste)
+          )
+}
+
+///////*Unidad 11 Ejercicio 7 Común*///////
+function listaDeDireccionDondeNoPuedeMover_(dirección){
+    /*
+    Propósito: Retorna la lista de dirección de *dirección* en las que el cabezal no se puede mover.
+    Precondición: *Ninguna.
+    Tipo: Lista
+    */
+    return  (choose [dirección] when (not puedeMover(dirección))
+                    [] otherwise
+            )
+}
+
+
+///////*Unidad 11 Ejercicio 8*///////
+
+/*Unidad 11 Ejercicio 8 a)*/
+function singular_(unElemento){
+    /*
+    Propósito:  Describe una lista de un elemento de cualquier tipo sobre *unElemento*.
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Lista: elemento a transformar en lista. 
+    Tipo: Lista
+    */
+    return([unElemento])
+   
+}
+
+
+function númerosAlAzarEnLista(){
+    /*
+    Propósito: Describe una lista de números al azar.
+    Precondición: *Ninguna.
+    Tipo: Lista
+    */
+    return([1, 3, 4, 6])
+    
+}
+
+/*Unidad 11 Ejercicio 8 b)*/
+function esSingular_(unElemento){
+    /*
+    Propósito: Indica si la lista de *unElemento* contiene unicamente un elemento.  
+    Precondición: *Ninguna.
+    Parametros:  *unElemento - Lista: elemento a transformar en lista. 
+    Tipo: Lista
+    */
+    return(not esVacía(unElemento) && esVacía(resto(unElemento)))
+}
+
+/*Unidad 11 Ejercicio 8 c)*/
+function conElemento_AlFinalDe_(unElementoAlFinal, listaAColocar){
+    /*
+    Propósito: Describe un elemento *unElemento* al final de la lista *lista*. 
+    Precondición: *Requiere que *unElemento* y *lista* tengan el mismo tipo.
+    Parametros:     *unElemento - Elemento: Elemento a colocar al comienzo del mismo tipo que la lista *lista*.
+                    *lista - Lista: Lista a colocar del mismo tipo que *unElemento*
+    Tipo: Lista
+    */
+    return(lista ++ [unElementoAlFinal])
+}
+
+/*Unidad 11 Ejercicio 8 d)*/
+function conElemento_AlComienzoDe_(unElementoAlComienzo, listaAColocar){
+    /*
+    Propósito: Describe un elemento *unElemento* al comienzo de la lista *lista*. 
+    Precondición: *Requiere que *unElemento* y *lista* tengan el mismo tipo.
+    Parametros:     *unElemento - Elemento: Elemento a colocar al final del mismo tipo que la lista *lista*.
+                    *lista - Lista: Lista a colocar del mismo tipo que *unElemento*
+    Tipo: Lista
+    */  
+    return([unElementoAlComienzo] ++ lista)
+}
+
+
+/*Unidad 11 Ejercicio 8 e)*/
+function listaConElemento_Repetido_Veces(unElemento, cantidadARepetir){
+    /*
+    Propósito:  Describe un elemento *unElemento* de cualquier tipo que describe 
+                el elemento repetido segun *cantidadARepetir*.
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Elemento: Elemento a colocar.
+                *cantidadARepetir - Número: Número a colocar.
+    Tipo: Lista
+    */
+    cantidadRepetida := []
+    repeat (cantidadARepetir){
+        cantidadRepetida := cantidadRepetida ++ [unElemento]
+    }
+    return(cantidadRepetida)
+}
+
+/*Unidad 11 Ejercicio 8 f)*/
+function listaDel_Al_(priLista, segLista){
+    /*
+    Propósito: Describe una lista que tiene todos los elementos entre *priLista* y *segLista*.
+    Precondición: *Requiere que el primero sea menor al segundo.
+    Parametros: *priLista - Lista: primera lista a colocar de dirección o color o número.
+                *segLista - Lista: segunda lista a colocar de dirección o color o número.
+    Tipo: Lista
+    */
+    listaComún := []
+    elementoActual := priLista
+    while (elementoActual /= segLista){
+        listaComún := listaComún ++ [elementoActual]
+        elementoActual := siguiente(elementoActual)
+    }
+    listaComún := listaComún ++ [elementoActual]
+    return(listaComún)
+    
+}
+
+
+/*Unidad 11 Ejercicio 8 g)*/
+function todosLosParesHasta_(unNumero){
+    /*
+    Propósito: Describe una lista de números pares desde el 2 hasta el número *unNumero*.
+    Precondición: *Requiere que el número a colocar sea par o menor a *unNumero*.
+    Parametros: *unNumero - Número: número a colocar.
+    Tipo: Lista
+    */
+    listaComún := []
+    elementoActual := 2
+    while (elementoActual /= unNumero && elementoActual < unNumero){
+        listaComún := listaComún ++ [elementoActual]
+        elementoActual := elementoActual + 2
+    }
+    listaComún := listaComún ++ [elementoActual]
+    return(listaComún)
+}
+
+
+///////*Unidad 11 Ejercicio 9*///////
+
+
+type BoletoDeColectivo is record{
+    /*
+    Propósito: Modela un boleto de colectivo
+    INV.REV:
+        *El campo de númeroDeLinea debe estar entre una cifra a tres cifras.
+        *El campo de cantidadDeTramos debe ser del 1 siendo mínimo y 4 siendo máximo.
+        *El campo de serieDeColectivo solo puede estar compuesta de números y letras.
+        *El campo de númeroDeBoleto corresponde solo a un número que contenga siempre 5 digítos.
+    */
+    field númeroDeLinea // Número
+    field cantidadDeTramos //Número
+    field serieDeColectivo //String
+    field númeroDeBoleto // Número
+}
+
+function el_DelBoletoCon_De_Y_(numeroDelColectivo, cantidadDelTramo, letraYNumero, numeroDeBoletoAColocar){
+    /*
+    Propósito:  Describe a un boleto de colectivo..
+    Precondición:   En *númeroDeLinea* requiere que este entre una cifra a tres cifras.
+                    En *cantidadDeTramos* requiere que el 1 sea el mínimo tramo y 4 el máximo tramo.
+                    En *letraYNumero* requiere que este compuesto solo de números y letras.
+                    En *númeroDeBoleto* requiere que sea un número que contenga siempre 5 digítos.
+                    
+    Parametros: *numeroDelColectivo* - número: número de colectivo a colocar.
+                *cantidadDelTramo* -  número: número de tramo a colocar.
+                *letraYNumero* - String: string a colocar.
+                *numeroDeBoleto - número: número a colocar.
+    Tipo: BoletoDeColectivo
+    */
+    return  (BoletoDeColectivo (
+                                    númeroDeLinea <- numeroDelColectivo,
+                                    cantidadDeTramos <- cantidadDelTramo,
+                                    serieDeColectivo <- letraYNumero,
+                                    númeroDeBoleto <- numeroDeBoletoAColocar
+                                )
+            )
+}
+
+
+function boletoDePrimerColectivo(){
+    /*
+    Propósito:  Describe un boleto de colectivo con su número de colectivo, cantidad de tramo, el número de serie del colectivo 
+                y el número de boleto.
+                
+    Precondición: *Ninguna.
+    Parametros: *Ninguno.
+    Tipo: BoletoDeColectivo
+    */
+    return(el_DelBoletoCon_De_Y_(303, 2, "B1A", 54568))
+}
+
+
+function listaComun(){
+    
+    return([4, 3 , 2])
+}
+
+
+/*Unidad 11 Ejercicio 9 a)*/
+function esCapicúa_(numeroDeBoletoDeColectivo){
+    /*
+    Propósito: Indica si el número tiene el primer dígito igual al último y el segúndo dígito igual al anteultimo. 
+    Precondición: *Ninguna.
+    Parametros: *
+    Tipo: Boole
+    */
+    return  (
+                primerNúmeroDeBoletoDel_(numeroDeBoletoDeColectivo)  ==
+                ultimoNumeroDelBoleto_(numeroDeBoletoDeColectivo) &&
+                
+                segundoNúmeroDeBoletoDel_(numeroDeBoletoDeColectivo) ==
+                anteUltimoNumeroDelBoleto_(numeroDeBoletoDeColectivo)
+    
+            )
+}
+
+/*Unidad 11 Ejercicio 9 a)*/
+function es_Capicua2(unBoleto){
+    /*
+    PROPOSITO:INDICA SI ES BOLETO ES CAPICUA
+    TIPO:BOOLEANO
+    */
+    return  (
+                reversoDe_(númeroDeBoleto(unBoleto)) == númeroDeBoleto(unBoleto)
+            )
+}
+
+
+function listaDeDigitosDe_(numero) {
+    /*
+    Propósito: Convierte números en una lista con sus dígitos.
+    Precondición: *Requiere que el número sea positivo.
+    Parametros: *numero - número: número a colocar
+    Observación: 
+        Ejemplo: 43834 → [4, 3, 8, 3, 4]
+    */
+
+    lista := []
+    restosDeNumeros := numero
+
+    while (restosDeNumeros > 0) {
+        ultimo := restosDeNumeros mod 10
+        lista := [ultimo] ++ lista     // agrego adelante (para mantener orden)
+        restosDeNumeros := restosDeNumeros div 10
+    }
+    return(lista)
+}
+
+
+
+function segundoNúmeroDeBoletoDel_(numeroDeBoletoAColocar){
+    /*
+    Propósito: Describe el segundo número de una lista sobre el *numeroDeBoletoAColocar* del boleto de colectivo.
+    Precondición: *Requiere que *numeroDeBoletoAColocar* sea 5 números.
+    Parametros: *numeroDeBoletoAColocar - BoletoDeColectivo: número de boleto de colectivo a colocar.
+    Tipo: Lista de número
+    */
+    return(primero(resto(listaDeDigitosDe_(númeroDeBoleto(numeroDeBoletoAColocar)))))
+}
+
+
+
+
+function primerNúmeroDeBoletoDel_(numeroDeBoletoAColocar){
+    /*
+    Propósito: Describe el primer número del boleto de colectivo sobre *numeroDeBoletoAColocar* . 
+    Precondición: *Ninguna.
+    Parametros: *numeroDeBoletoAColocar - BoletoDeColectivo: número de boleto de colectivo a colocar.
+    Tipo: Lista de número
+    */
+    return([primero(listaDeDigitosDe_(númeroDeBoleto(numeroDeBoletoAColocar)))])
+}
+
+
+function ultimoNumeroDelBoleto_(numeroDeBoletoAColocar){
+    /*
+    Propósito: Describe el último número del boleto de colectivo sobre *numeroDeBoletoAColocar* . 
+    Precondición: *Ninguna.
+    Parametros: *numeroDeBoletoAColocar - BoletoDeColectivo: número de boleto de colectivo a colocar.
+    Tipo: Lista de número
+    */
+    return(resto(resto(resto(resto(listaDeDigitosDe_(númeroDeBoleto(numeroDeBoletoAColocar)))))))
+}
+
+function anteUltimoNumeroDelBoleto_(numeroDeBoletoAColocar){
+    /*
+    Propósito: Describe el anteultimo número del boleto de colectivo sobre *numeroDeBoletoAColocar* . 
+    Precondición: *Ninguna.
+    Parametros: *numeroDeBoletoAColocar - BoletoDeColectivo: número de boleto de colectivo a colocar.
+    Tipo: Lista de número
+    */
+    return(resto(resto(resto(listaDeDigitosDe_(númeroDeBoleto(numeroDeBoletoAColocar))))))
+}
+
+
+/*Unidad 11 Ejercicio 9 c)*/
+function costoDeBoleto_(boletoAColocar){
+    /*
+    Propósito: Describe el costo del boleto segun la cantidad de tramo prevista de *boletoAColocar*.
+    Precondición: *Ninguna.
+    Parametros: *boletoAColocar - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Número.
+    Observación: El boleto cuesta $18 y se suma $3 por cada tramo que sea superior a 1 y inferior a 4.
+    */
+    return  (choose 18  when (cantidadDeTramos(boletoAColocar) == 1)
+                    21  when (cantidadDeTramos(boletoAColocar) == 2)
+                    24  when (cantidadDeTramos(boletoAColocar) == 3)
+                    27  when (cantidadDeTramos(boletoAColocar) == 4)
+                    0 otherwise
+            )
+}
+
+
+
+/*Unidad 11 Ejercicio 9 d)*/
+function esCapicúaDePrimeraSerie_(boletoDeColectivoAColocar){
+    /*
+    Propósito: Indica si el primer número que sea "1" o "A" sea igual al ultimo número de la serie.
+    Precondición: *Ninguna.
+    Parametros: BoletoDeColectivoAColocar - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Boole
+    */
+    return  (es_Capicua2(serieDeColectivo(boletoDeColectivoAColocar)) && esPrimeraSerieDel_(boletoDeColectivoAColocar)) 
+}
+
+
+/*Unidad 11 Ejercicio 9 d)*/
+function esPrimeraSerieDel_(boletoAColocar){
+    /*
+    Propósito: Describe si la primera serie contiene el número 1 o la letra A. 
+    Precondición: *Ninguna.
+    Parametros: boletoAColocar - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Constructor
+    
+    */
+    return      (   númeroDeLinea(boletoAColocar) == 1 || 
+                    númeroDeLinea(boletoAColocar) == "A"
+                ) 
+}
+
+/*Unidad 11 Ejercicio 9 d)*/
+function primeraSerieDel_(boletoAColocar){
+    /*
+    Propósito: Describe si la primera serie contiene el número 1 o la letra A. 
+    Precondición: *Ninguna.
+    Parametros: boletoAColocar - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Constructor
+    */
+    return  (BoletoDeColectivo      (
+                                            boletoDePrimerColectivo() | númeroDeLinea <- 1 || "A"
+                                    )
+            ) 
+}
+
+/*Unidad 11 Ejercicio 9 e)*/
+function elBoleto_TieneElMismoNúmeroQue_(unBoleto, otroBoleto){
+    /*
+    Propósito: Indique si ambos boletos tienen el mismo número de boleto.
+    Precondición: *Ninguna.
+    Parametros: *unBoleto - BoletoDeColectivo: boleto de colectivo a colocar.
+                *otroBoleto - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Boole
+    */
+    return(númeroDeBoleto(unBoleto) == númeroDeBoleto(otroBoleto))
+}
+
+/*Unidad 11 Ejercicio 9 f)*/
+function elBoleto_EsParejaCapicúaDe_(unBoleto, otroBoleto){
+    /*
+    Propósito: Indica si el boleto *unBoleto* es pareja capicua a *otroBoleto*.
+    Precondición: *Ninguna.
+    Parametros: *unBoleto - BoletoDeColectivo: boleto a colocar.
+                *otroBoleto - BoletoDeColectivo: boleto a colocar.
+    Tipo: Boole
+    */
+    return(númeroDeBoleto(unBoleto) == reversoDe_(otroBoleto))
+}
+
+/*Unidad 11 Ejercicio 9 g)*/
+function siguienteBoletoDe_(unBoleto){
+    /*
+    Propósito: Describe el siguiente boleto con los mismos datos pero con el número de boleto cambiado.
+    Precondición: *Ninguna.
+    Parametros: *unBoleto - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: BoletoDeColectivo
+    */
+    return  (BoletoDeColectivo  (
+                                    unBoleto | númeroDeBoleto <- unNúmeroMasDe_(unBoleto)
+                                )
+            )
+    
+}
+
+function listaColorida(){
+    
+    return([Rojo, Verde, Azul])
+}
+
+
+
+/*Unidad 11 Ejercicio Común*/
+function unNúmeroMasDe_(unBoleto){
+    /*
+    Propósito: Describe al número de boleto sumandole un uno.
+    Precondición: *Ninguno.
+    Parametros: *unBoleto - BoletoDeColectivo: boleto de colectivo a colocar.
+    Tipo: Número.
+    */
+    return(númeroDeBoleto(unBoleto) + 1)
+}
+
+
+/*Unidad 11 Ejercicio 10*/
+procedure PonerColores_EnLaCeldaActual(listaDeColores){
+    /*
+    Propósito:  Pone una bolita del color correspondiente dada una lista de colores y por cada elemento en la lista,
+                coloca una bolita de ese color asignado.
+    Precondición: *Requiere que la lista a colocar sea solo de colores.
+    Parametros: *listaDeColores - Lista De Colores: lista de colores a colocar.
+    */
+    listaComún := listaDeColores
+    while (not esVacía(listaComún)){
+        Poner(primero(listaComún))
+        listaComún := resto(listaComún)
+    }
+}
+
+/*Unidad 11 Ejercicio 11*/
+procedure RecorrerCamino_(listaDeDirecciones){
+    /*
+    Propósito: Recorre el camino segun lo indique la lista de direcciones.
+    Precondición: *Requiere que haya una dirección a mover hacía donde vaya con la lista.
+    Parametros: *listaDeDirecciones - Lista de direcciones: lista de direcciones a colocar.
+    */
+    listaComún := listaDeDirecciones
+    while (not esVacía(listaComún)){
+        Mover(primero(listaComún))
+        listaComún := resto(listaComún)
+    }
+}
+
+/*Unidad 11 Ejercicio 12*/
+procedure Poner_Bolitas_EnElTablero(listaDeNúmeros, colorAPoner){
+    /*
+    Propósito:  Pone un *colorAPoner* con la cantidad que indique *listaDeNúmeros* por todo el tablero,
+                en cada celda correspondiente a lo que quede en la lista y con dirección principal hacía Norte
+                y secundaria hacia Oeste.
+    Precondición: *Requiere que la lista no contenga números negativos.
+    Parametros: *listaDeNúmeros - Lista: Lista de números a colocar.
+                *colorAPoner - Color: Color a poner.
+    Observación: Recorrido de tablero sobre listas de números.
+    */
+    listaComún := listaDeNúmeros
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Norte, Oeste)
+    while (not esVacía(listaComún) && haySiguienteCeldaEnUnRecorridoAl_Y_(Norte, Oeste)){
+        Poner_DeColor_(primero(listaComún), colorAPoner)
+        listaComún := resto(listaComún)
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Norte, Oeste)
+    }
+}
+
+/*
+Primero agarra lo primero de una lista y lo suma a la lista vacía
+después al primero que esta en la lista vacía se lo quita como resto
+por ultimo como se quito como resto al primero, se agrega el segundo a la nueva lista
+haciendo que se agreguen en reversa.
+*/
+
+/*Unidad 11 Ejercicio 12 Biblioteca*/
+function reversoDe_(unaLista){
+    /*
+    Propósito: Describe a *unaLista* pero con el orden reverso.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: Lista a colocar.
+    Tipo: Lista
+    Observación: Es un recorrido de recolocación de orden en sentido reverso de una lista.
+    */
+    listaComún := unaLista
+    nuevaLista := []
+    while (not esVacía(listaComún)){
+        nuevaLista := [primero(listaComún)] ++ nuevaLista
+        listaComún := resto(listaComún)
+    }
+    return(nuevaLista)
+}
+
+
+/*Unidad 11 Ejercicio 13 Biblioteca*/
+function longitudDe_(unaLista){
+    /*
+    Propósito: Describe la longitud de elementos en *unaLista*.
+    Precondición: *Ninguno
+    Parametros: *unaLista - Lista: lista a colocar para contar.
+    Tipo: Número
+    Observación: Recorrido de conteo de elementos en listas.
+    */
+    conteoDeElementosEnLista := 0
+    listaComún := unaLista
+    while (noEsVacía_(listaComún)){
+        conteoDeElementosEnLista := conteoDeElementosEnLista + 1
+        listaComún := resto(listaComún)
+    }
+    return(listaComún)
+}
+
+function noEsVacía_(unaLista){
+    /*
+    Propósito: Indica si una lista no es vacía.
+    Parametros: *unaLista - Lista: lista a colocar.
+    Tipo: Boole
+    */
+    return(not esVacía(unaLista))
+}
+
+/*Unidad 11 Ejercicio 14 Biblioteca*/
+function sumatoriaDe_(unaLista){
+    /*
+    Propósito: Describe la suma de todos los elementos incluidos en *unaLista*.
+    Precondición: *Requiere que *unaLista*, sea una lista de números
+    Parametros: *unaLista - Lista: lista a sumar elementos.
+    Tipo: Número
+    Observación: Recorrido de suma de lista.
+    */
+    numerosSumados := 0
+    listaComún := unaLista
+    while (noEsVacíaYSingularEn_(listaComún)){
+        numerosSumados := numerosSumados + primero(listaComún)
+        listaComún := resto(listaComún)
+    }
+    return(numerosSumados + primero(listaComún))
+}
+
+
+
+
+
+function noEsVacíaYSingularEn_(unaLista){
+    /*
+    Propósito: Indica si la lista no es vacía y no es singular en *unaLista*.
+    Precondición: *Ninguno.
+    Parametros: *unaLista - Lista: lista a sumar elementos.
+    Tipo: Boole
+    */
+    return(noEsVacía_(unaLista) && not esSingular_(unaLista))
+}
+
+/*Unidad 11 Ejercicio 14 Biblioteca*/
+function productoriaDe_(unaLista){
+    /*
+    Propósito: Describe el producto de todos los elementos pertenecientes a *unaLsta*.
+    Precondición: *Requiere que *unaLista* sea una lista de números.
+    Parametros: *unaLista - Lista: Lista de números a colocar.
+    Tipo: Número
+    Observación: Recorrido de multiplicación de listas.
+    */
+    númerosMultiplicados := 0
+    listaComún := unaLista
+    while (noEsVacíaYSingularEn_(listaComún)){
+        númerosMultiplicados := númerosMultiplicados * primero(unaLista)
+        listaComún := resto(listaComún)
+    }
+    return(númerosMultiplicados * primero(listaComún))
+    
+}
+
+/*Unidad 11 Ejercicio 15 Biblioteca*/
+function direccionesOpuestasDe_(unaLista){
+    /*
+    Propósito: Describe dada *unaLista*, una lista de direcciones en donde cada elemento es el opuesto al de la posición original.
+    Precondición: *Requiere que *unaLista* sea una lista de direcciones.
+    Tipo: Lista de dirección
+    */
+    listaComún := unaLista
+    nuevaLista := []
+    while (noEsVacíaYSingularEn_(listaComún)){
+        nuevaLista := nuevaLista ++ [opuesto(primero(listaComún))]
+        listaComún := resto(listaComún)
+    }
+    return(nuevaLista ++ [opuesto(primero(listaComún))])
+}
+
+
+/*Unidad 11 Ejercicio 15 Biblioteca*/
+function siguientesDe_(unaLista){
+    /*
+    Propósito: Describe el siguiente de los elementos contenidos de la lista de colores *unaLista*.
+    Precondición: *Requiere que en *unaLista*, sea una lista de colores.
+    Parametros: *unaLista - Lista: Lista de colores a colocar.
+    Tipo: Lista de colores
+    */
+    listaComún := unaLista
+    listaDeLosSiguientes := []
+    while (noEsVacíaYSingularEn_(listaComún)){
+        listaDeLosSiguientes := listaDeLosSiguientes ++ [siguiente(primero(listaComún))]
+        listaComún := resto(listaComún)
+    }
+    return(listaDeLosSiguientes ++ [siguiente(primero(listaComún))])
+}
+
+/*Unidad 11 Ejercicio 15 Biblioteca*/
+function elementosDe_multiplicadosPor_(unaListaDeNúmeros, número){
+    /*
+    Propósito: Describe una lista donde cada número de *unaListaDeNúmeros* fue multiplicado por *número*.
+    Precondición: *Requiere *unaListaDeNúmeros*, sea una lista de números.
+    Parametros: *unaListaDeNúmeros - Lista: Lista de números a colocar.
+                *número - Número: número a colocar.
+    Tipo: Lista de números
+    */
+    listaComún := unaListaDeNúmeros
+    listaDeLosMultiplicados := []
+    while (noEsVacíaYSingularEn_(listaComún)){
+        listaDeLosMultiplicados := listaDeLosMultiplicados ++ [primero(listaComún) * número]
+        listaComún := resto(listaComún)
+    }
+    return(listaDeLosMultiplicados ++ [primero(listaComún) * número])
+}
+
+/*Unidad 11 Ejercicio 16 Biblioteca*/
+function númerosParesDe_(unaListaDeNúmeros){
+    /*
+    Propósito: Describe la lista de números dada, retornando solo los números pares.
+    Precondición: *Ninguna
+    Parametros: *unaListaDeNúmeros - Lista: lista de números a colocar.
+    Tipo: Lista
+    */
+    listaComúnDeNúmeros := unaListaDeNúmeros
+    númerosPares := []
+    while (noEsVacíaYSingularEn_(listaComúnDeNúmeros)){
+        númerosPares := númerosPares ++ es_SiEsPar(primero(listaComúnDeNúmeros))
+        listaComúnDeNúmeros := resto(listaComúnDeNúmeros)
+    }
+    return(númerosPares ++ es_SiEsPar(primero(listaComúnDeNúmeros)))
+    
+}
+
+
+
+function es_SiEsPar(número){
+    /*
+    Propósito: Describe el número solo si es par.
+    Precondición: *Ninguno
+    Parametros: *número - Número: número a colocar.
+    Tipo: Boole
+    */
+
+    return  (choose [número] when (número mod 2 == 0)
+                    []  otherwise
+            )
+}
+
+
+/*Unidad 11 Ejercicio 16 Biblioteca*/
+function laLista_SinElElemento_(unaLista, unElemento){
+    /*
+    Propósito: Describe a una *unaLista* sin *unElemento* borrandolo completamente.
+    Precondición: *Ninguno.
+    Parametros: *unaLista - Lista: lista a colocar
+                *unElemento - Elemento: elemento a colocar.
+    Tipo: Lista 
+    */
+    listaComún := unaLista
+    listaSinElElemento := []
+    while (noEsVacíaYSingularEn_(listaComún)){
+        listaSinElElemento := listaSinElElemento ++ quitar_DeLaListaSiHayEnUna_(unElemento, listaComún)
+        listaComún := resto(listaComún)    
+    }
+    return(listaSinElElemento ++ quitar_DeLaListaSiHayEnUna_(unElemento, listaComún))
+
+}
+
+function un_EsIgualA_(unElemento, otroElemento){
+    /*
+    Propósito: Indica si el *unElemento* es igual a *otroElemento*
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Elemento: Elemento general a colocar.
+                *otroElemento - Elemento: Elemento general a colocar.
+    Tipo: Boole
+    */
+    return (unElemento == otroElemento)
+}
+
+
+
+function quitar_DeLaListaSiHayEnUna_(unElemento, unaLista){
+    /*
+    Propósito: 
+    Precondición: *Ninguno
+    Parametros: *unElemento - Elemento: Elemento general a colocar.
+    Tipo: Elemento
+    */
+    
+    return  (choose [primero(unaLista)] when (not un_EsIgualA_(primero(unaLista), unElemento))
+                    [] otherwise
+
+            )
+}
+
+
+
+/*Unidad 11 Ejercicio 16 Biblioteca*/
+function losMayoresA_De_(unElemento, unaLista){
+    /*
+    Propósito: Describe todos los elementos que pertenecen a *unaLista* y sean mayores a *unElemento.
+    Precondición: *Ninguno
+    Parametros: *unElemento - Elemento: elemento a colocar.
+                *unaLista - Lista: Lista a colocar.
+    Tipo: Lista de elementos
+    */
+    listaComún := unaLista
+    listadeMayores := []
+    while (noEsVacíaYSingularEn_(listaComún)){
+        listadeMayores := listadeMayores ++ seleccionar_MayorEnLista_SiHay(unElemento, listaComún)
+        listaComún := resto(listaComún)
+    }
+    return(listaComún)
+}
+
+function seleccionar_MayorEnLista_SiHay(unElemento, unaLista){
+    /*
+    Propósito: Describe si *unElemento* es mayor que el primero de una lista solo si hay. 
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Elemento: elemento a colocar.
+                *unaLista - Lista: Lista a colocar.
+    Tipo: Elemento
+    */
+    return  (choose [unElemento] when (unElemento > primero(unaLista))
+                    [] otherwise
+            )
+}
+
+/*Unidad 11 Ejercicio 17 Biblioteca*/
+function contiene_A_(unaLista, unElemento){
+    /*
+    Propósito: Indica si *unaLista* contiene al menos a *unElemento*.
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Elemento: elemento a colocar.
+                *unaLista - Lista: Lista a colocar.
+    Tipo: Boole
+    */
+    nuevaLista := unaLista
+    while(not esVacía(nuevaLista) && primero(nuevaLista) /= unElemento){
+        nuevaLista := resto(nuevaLista)
+    }
+    return(not esVacía(nuevaLista))
+}
+
+
+/*Unidad 11 Ejercicio 17 Biblioteca*/
+function algunoMayorQué_En_(unElemento, unaLista){
+    /*
+    Propósito: indica si hay *unElemento* mayor en *unaLista* 
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Elemento: elemento a colocar.
+                *unaLista - Lista: Lista a colocar.
+    Tipo: Boole
+    */
+    listaComún := unaLista
+    while (noEsVacíaYSingularEn_(listaComún) && not un_EsMayorA_(primero(listaComún), unElemento)){
+        listaComún := resto(listaComún)
+    }
+    return(un_EsMayorA_(primero(listaComún), unElemento))
+}
+
+
+function un_EsMayorA_(unElemento, otroElemento){
+    /*
+    Propósito: Indica si *unElemento* es mayor al *otroElemento*.
+    Precondición: Ninguno.
+    Parametros: *unElemento - Elemento: un elemento a colocar.
+                *otroElemento - Elemento: otro elemento a colocar.
+    Tipo: Boole
+    */
+    return(unElemento > otroElemento)
+}
+
+/*Unidad 11 Ejercicio 17 Biblioteca*/
+function hayAlgunoDe_Entre_Y_(unaLista, unNúmero, otroNúmero){
+    /*
+    Propósito:Indica si hay algun número de *unaLista* entre *unNúmero Y *otroNúmero* 
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: lista de números a colocar.
+                *unNúmero - Número: número a colocar.
+                *otroNúmero - Número: otro número a colocar.
+    Tipo: Boole
+    */
+    listaComún := unaLista
+    while (noEsVacíaYSingularEn_(listaComún) && not hayUn_Entre_Y_(primero(listaComún), unNúmero, otroNúmero)){
+        listaComún := resto(listaComún)
+    }
+    return(hayUn_Entre_Y_(primero(listaComún), unNúmero, otroNúmero))
+    
+}
+
+function hayUn_Entre_Y_(unElemento, otroElemento, otroSegundoElemento){
+    /*
+    Propósito: Indica si hay *unElemento* entre *otroElemento* y *otroSegundoElemento*.
+    Precondición: Ninguno.
+    Parametros: unElemento - Elemento: elemento a colocar.
+                *otroElemento - Elemento: elemento a colocar.
+    Tipo: Boole
+    */
+    return(unElemento > otroElemento || unElemento < otroSegundoElemento)
+}
+
+/*Unidad 11 Ejercicio 17 Biblioteca*/
+function hayAlgúnElementoImparDe_(unaLista){
+    /*
+    Propósito: Indica si hay algun elemento impar de *unaLista*.
+    Precondición: *Ninguna.
+    Parametros: *unaLista* - Lista: lista a colocar.
+    Tipo: Boole
+    */
+    listaComún := unaLista
+    while (noEsVacíaYSingularEn_(listaComún) && not esPar_(primero(listaComún))){
+        listaComún := resto(listaComún)
+    }
+    return(not esPar_(primero(listaComún)))
+}
+
+function esPar_(unNúmero){
+    /*
+    Propósito: Indica si *unNúmero* es par.
+    Precondición: *Ninguna.
+    Parametros: *unNúmero - Número: número a colocar.
+    Tipo: Boole
+    */
+    return(unNúmero mod 2 == 0)
+}
+
+
+function sinDuplicados_(unaLista){
+    /*
+    Propósito: Describe a *unaLista* como una nueva lista pero sin los elementos duplicados.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: Lista a colocar.
+    Tipo: Lista
+    */
+    listaComún := unaLista
+    listaSinDuplicados := []
+    while (not esVacía(listaComún) && not esSingular_(listaComún)){
+        listaSinDuplicados := listaSinDuplicados ++ singular_Si_(primero(listaComún),  not contiene_A_(resto(listaComún), primero(listaComún)))
+        listaComún := resto(listaComún)
+    }
+    
+    return(listaSinDuplicados ++ singular_Si_(primero(listaComún),  not contiene_A_(resto(listaComún), primero(listaComún))))
+}
+
+
+
+function singular_Si_(unElemento, condicion){
+    /*
+    Proposito: Describe en forma de lista a *unElemento* si se cumple la condicion
+    *condicion*.
+    Precondicion: Ninguna.
+    Parametros: *unElemento*. Sobrecargado. El dato a procesar.
+    Tipo: Lista.
+    */
+    return( choose  singular_(unElemento) when (condicion)
+                    [] otherwise)
+}
+
+
+function posiciónDe_enLaQueAparece_(unaLista, unElemento){
+    /*
+    Proposito: Describe la posición del *unElemento* en el que este incluido en *unaLista*.
+    Precondicion:   *El número de la posición inicial es 0 
+                    y dara esta posición si se encuentra a *unElemento en primer lugar de *unaLista*.
+    Parametros: *unaLista - Lista: Lista a colocar.
+    Tipo: Número
+    */
+    listaComún := unaLista
+    posiciónDelElemento := 0
+    while (elPrimeroDe_EsDesigualA_(listaComún, unElemento)){
+        listaComún := resto(listaComún)
+        posiciónDelElemento := posiciónDelElemento + 1
+    }
+    return(posiciónDelElemento)
+}
+
+function elPrimeroDe_EsDesigualA_(unaLista, unElemento){
+    /*
+    Proposito: indica si el primero de una lista sería desigual a un elemento.
+    Precondición: *Ninguno.
+    Parametros: *unaLista - Lista: lista a colocar.
+                *unElemento - Elemento: elemento a colocar.
+    Tipo: Boole
+    */
+    return(primero(unaLista) /= unElemento)
+}
+
+
+function lista_estáIncluidaEn_(unaLista, otraLista){
+    /*
+    Proposito: Indica si la totalidad de *unaLista* esta dentro de *otraLista*.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: lista a colocar.
+                *otraLista - Lista: otra lista a colocar.
+    Tipo: Boole
+    Observación:    Vereficara si todos los elementos de *unaLista* estan incrustrados dentro 
+                    de *otraLista* para retornar como verdadero y retornara falso si hay minimo 1
+                    elemento que no se haya incluido.
+    */
+    listaAComparar := unaLista
+    otraListaParaComparar := otraLista
+    while (not noEsVacíaLa_YEsSingular(unaLista) && contiene_A_(otraListaParaComparar, primero(listaAComparar))){
+        listaAComparar := resto(listaAComparar)
+    }
+    return(contiene_A_(otraListaParaComparar, primero(listaAComparar)))
+    
+}
+
+
+function noEsVacíaLa_YEsSingular(unaLista){
+    /*
+    Proposito: Indica si *unaLista* no es vacía y si es un elemento singular en una lista.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: lista a comparar.
+    */
+    return(not esVacía(unaLista) && not esSingular_(unaLista))
+}
+
+program {
+    return(intersecciónDe_Con_([1, 3, 7, 8, 4], [4, 1, 2, 3, 4]))
+}
+
+function intersecciónDe_Con_(unaLista, otraLista){
+    /*
+    Proposito:  Describe una intersección entre *unaLista* y *otraLista* mostrando solo los elementos 
+                que aparecen de *unaLista* en *otraLista*
+    Precondición: En *unaLista* no debe haber elemento repetido y tampoco en *otraLista*
+    Parametros: *unaLista - Lista: lista sin elementos repetidos a colocar.
+                *otraLista - Lista: lista sin elementos repetidos a colocar.
+    Tipo: Lista
+    */
+    listaDeEntrada := unaLista
+    otraListaDeEntrada := otraLista
+    listaDeIntersección := []
+    while (noEsVacíaLa_YEsSingular(listaDeEntrada)){
+        listaDeIntersección := listaDeIntersección ++   escoger_ParaListaSoloSi_(primero(listaDeEntrada), contiene_A_(otraLista, primero(listaDeEntrada))) ++
+                                                        escoger_ParaListaSoloSi_(primero(otraListaDeEntrada), contiene_A_(unaLista, primero(otraListaDeEntrada)))
+        listaDeEntrada := resto(listaDeEntrada)
+        otraListaDeEntrada := resto(otraListaDeEntrada)
+    }
+    return(sinDuplicados_(listaDeIntersección))
+    
+}
+
+
+function escoger_ParaListaSoloSi_(unElemento, condición){
+    /*
+    Proposito:
+    Precondición:
+    Parametros:
+    Tipo:
+    */
+    return(singular_Si_(unElemento, condición))
+}
+
+
+function uniónDe_Con_(unaLista, otraLista){
+    /*
+    Proposito: Describe una lista que sea la union entre *unaLista* y *otraLista* sin repetidos.
+    Precondición: *Requiere que *unaLista* y *otraLista* sean del mismo tipo de listas.
+    Parametros: *unaLista - Lista: lista a colocar.
+                *otraLista - Lista: lista a colocar.
+    Tipo: Lista
+    */
+    listaUnida := unaLista ++ otraLista
+    return(sinDuplicados_(listaUnida))
+}

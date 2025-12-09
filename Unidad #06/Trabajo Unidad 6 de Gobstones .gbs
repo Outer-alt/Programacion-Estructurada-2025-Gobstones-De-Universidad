@@ -1,0 +1,393 @@
+program {
+    ConvertirHasta_PesosA_(200, dólaresEstadounidenses())
+}
+
+function laLuzEstaPrendida(){
+    return(hayBolitas(Azul))
+}
+
+procedure LaluzSePrenderaSiEsPosible(){
+    if (noHayBolitasEnLaCeldaActual()){
+        Sacar(Azul)
+    }
+    else { 
+        Mover(Norte)
+        Poner(Azul)
+    }
+}
+
+
+/*Biblioteca*/
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+    repeat(cantidadASacar){
+        Sacar(colorASacar)
+    }
+    
+}
+
+procedure SacarTodasLasDeColor_(colorASacar){
+    Sacar_DeColor_(nroBolitas(colorASacar), colorASacar)
+}
+
+procedure Poner_DeColor_(cantidadAPoner, colorAPoner){
+    repeat(cantidadAPoner){
+        Poner(colorAPoner)
+    }
+}
+
+procedure Poner_Si_(color, condición){
+    if (condición){
+        Poner(color)
+    }
+}
+
+procedure Sacar_Si_(color, condición){
+    if (condición){
+        Sacar(color)
+    }
+}
+
+procedure Mover_Si_(dirección, condición){
+    if (condicion){
+        Mover(dirección)
+    }
+}
+
+
+
+/*Biblioteca*/
+
+
+//////////////////Unidad #06 Punto 2////////////////////
+/*a)*/
+function siHayMasDe5Bolitas(){
+/*
+Proposito: Detecta si en la celda actual tiene mas de 5 bolitas de color rojo
+Precondición: *Ninguna
+Tipo: Boole
+*/
+    return (nroBolitas(Azul) > 5)
+    
+}
+
+
+/*b)*/
+function hayIgualDeBolitas9RojasYNegras(){
+/*
+Proposito: Detecta cuando la celda actual tiene al menos 9 bolitas en total entre rojas y negras.
+Precondición: *Ninguna
+Tipo: Boole
+*/
+    return (nroBolitas(Negro) && nroBolitas(Rojo) == 9)
+}
+
+/*c)*/
+function hayCeldaEnLaEsquinaDiagonalDerecha(){
+/*
+Proposito: Detectar la celda actual es la esquina Norte - Este.
+Precondición: *Ninguna
+Tipo: Boole
+*/
+    return (puedeMover(Norte) && puedeMover(Este))
+
+}
+
+/*d)*/
+function noHayBolitasEnLaCeldaActual(){
+/*
+Proposito: Indicar cuando la celda actual está vacía.
+Precondición: *Ninguna
+Tipo: Boole
+*/   
+    return (not hayBolitas(Azul) && not hayBolitas(Rojo) && not hayBolitas(Negro) && not hayBolitas(Verde))
+}
+
+/*e)*/
+function hayUnaSolaCeldaEnElTablero(){
+/*
+Proposito: Indicar cuando hay una sola celda en el tablero.
+Precondición: *Ninguna
+Tipo: Boole
+*/
+    return (not puedeMover(Norte) && not puedeMover(Este) && not puedeMover(Sur) && not puedeMover(Oeste)
+    )
+}
+
+//////////////////Unidad #06 Punto 3////////////////////
+
+/*a)*/
+
+procedure SacarUnaFicha_SiSePuede(colorDeFicha){
+/*
+Proposito: Sacar una ficha segun *colorDeLaFicha* si se puede y si hay varias, sacara solo una.
+Precondición: *Ninguna
+Parametros: colorDeFicha - Color: color a seleccionar de la ficha.
+*/
+    if (hayFichasEnLaCeldaActual()){
+        Sacar_DeColor_(1, colorDeFicha)
+    }
+}
+
+function hayFichasEnLaCeldaActual(){
+/*
+Proposito: Indica si hay fichas en la celda actual.
+Precondición: *Ninguno.
+*/
+    return (hayBolitas(Azul) || hayBolitas(Negro) || hayBolitas(Rojo) || hayBolitas(Verde))
+}
+
+/*b)*/
+
+procedure DesempatarParaElLocal_Contra_(colorDelLocal, colorDelVisitante){
+/*
+Proposito: Desempatar solo si los puntos del *colorDelLocal*, son iguales a *colorDelVisitante*, 
+            otorgando un punto al *colorDelLocal* en la celda actual.
+            
+Precondición: *Requiere que el *colorDelLocal* y *colorDeVisitante* no sean iguales.
+
+Parametros: *colorDelLocal - color: color seleccionado para el equipo local.
+            *colorDelVisitante - color: color seleccionado para el equipo de visitante.
+*/
+    if (nroBolitas(colorDelLocal) == nroBolitas(colorDelVisitante)){
+        Poner_DeColor_(1, colorDelLocal)
+    }
+}
+
+/*c*/
+procedure ExpandirBacteriaDeLaColonia(){
+/*
+Proposito:Expandir bacteria solo si hay un cultivo de bacterias
+        y suficientes nutrientes en la celda actual agregando una bacteria y consumiendo dos nutrientes.
+        
+Precondición:   *Requiere que haya un cultivo de bacterias.
+                *Requiere que haya dos nutrientes.
+*/
+    if (hayCultivoDeBacteriaYNutrientes()){
+        ConsumirDosNutrientes()
+        CrearBacteria()
+    }
+    
+}
+
+ procedure ConsumirDosNutrientes(){
+ /*
+ Proposito: Consume 2 nutrientes de la celda actual.
+ Precondiciones: *Requiere que haya 2 nutrientes en la celda actual.
+ */  
+    Sacar_DeColor_(2, Rojo)
+ }
+
+procedure CrearBacteria(){
+/*
+Proposito: Crear 1 bacteria sobre la celda actual.
+Precondiciones: *Ninguno
+*/
+    Poner(Verde)
+}
+
+function hayCultivoDeBacteriaYNutrientes(){
+/*
+Proposito: Revisar si hay cultivo de bacteria y dos nutrientes en la celda actual.
+Precondiciones: *Ninguna
+*/
+    return((nroBolitas(Verde) == 1) && (nroBolitas(Rojo) == 2))
+}
+
+/*d)*/
+
+procedure PonerFlecha_AlNorteSiCorresponde(colorDeLaFlecha){
+    /*
+    Proposito: Poner flecha como se indique en *colorDeLaFlecha* al norte, solo si es posible.
+    Precondición: *Requiere que haya una celda lindante al Norte.
+    Parametros: colorDeLaFlecha - color: Representa el color de la flecha que se va a colocar.
+    */
+        if (puedeMover(Norte)){
+            Mover(Norte)
+            Poner(colorDeLaFlecha)
+        }
+}
+
+
+
+procedure Poner_ColorSi_(color, condición){
+    if (condición){
+        Poner(color)
+    }
+}
+
+
+/*Unidad #06 punto 5 b)*/
+
+procedure SacarExactamente_BolitasDeColor_(cantidadASacar, colorASacar){
+    /*
+    Proposito:  Sacar exactamente como indique *cantidadASacar* de bolitas de color *colorASacar*
+                sobre la ubicación actual.
+    Precondición:   *Requiere que haya tantas bolitas como indique *cantidadAsacar*
+                    y del color *colorASacar* para sacar.
+    Parametros: *cantidadASacar - cantidad: cantidad a sacar de bolitas sobre la celda actual.
+                *colorASacar - color: color a sacar de bolitas sobre la celda actual.
+    */
+    
+    repeat (cantidadASacar) { 
+        Sacar_Si_(colorASacar, hayBolitas(colorASacar)) 
+        
+    } 
+}
+
+/*Unidad #06 punto 6 parte 1*/
+
+/*
+bolitas negras para pesos argentinos.
+▪ bolitas verdes para dólares estadounidenses.
+▪ bolitas azules para euros.
+▪ bolitas rojas para yuanes chinos.
+*/
+
+function pesosArgentinos(){
+    /*
+    Propósito: Convierte bolitas negras como pesos argentinos.
+    Tipo: Color
+    */
+    return (Negro)
+}
+
+function dólaresEstadounidenses(){
+    /*
+    Propósito: Convierte bolitas verdes como dólares estado unidenses.
+    Tipo: Color
+    */
+    return (Verde)
+}
+
+function euros(){
+    /*
+    Propósito: Convierte bolitas azules como euros.
+    Tipo: Color
+    */
+    return (Azul)
+}
+
+function yuanesChinos(){
+    /*
+    Propósito: Convierte bolitas rojas en yuanes chinas.
+    Tipo: Color
+    */
+    return (Rojo)
+}
+
+/*a)*/
+procedure Depositar_EnMoneda_ComoPesos(cantidadADepositar, moneda){
+    /*
+    Proposito:  Depositar *cantidadADepositar* del tipo de moneda como se
+                indique en *moneda* para convertirlo en pesos si se puede. 
+    Precondición: *Ninguna
+    Parametros: *cantidadADepositar - cantidad: cantidad de *moneda* que se va a depositar.
+                *moneda - moneda: Indicar la moneda a depositar para su conversión.
+    */
+    if (nroBolitas(moneda) == nroBolitas(yuanesChinos())){
+        Poner_DeColor_(cantidadADepositar * 12, pesosArgentinos())
+    }
+    elseif (nroBolitas(moneda) == nroBolitas(euros())){
+        Poner_DeColor_(cantidadADepositar * 90, pesosArgentinos())
+    }
+    elseif (nroBolitas(moneda) == nroBolitas(dólaresEstadounidenses())){
+        Poner_DeColor_(cantidadADepositar * 80, pesosArgentinos())
+    }
+}
+
+/*b)*/
+
+procedure ExtraerHasta_EnMoneda_(cantidadAExtraer, moneda){
+    /*
+    Propósito: Extraer tantas *moneda* como indique *cantidadAExtraer* si puede, sino 
+                sacar toda las *moneda*.
+    Precondición:   *Requiere que haya la *cantidadAExtraer*
+                    de la *moneda* sobre la celda actual.
+    Parametros: *cantidadAExtraer - cantidad: cantidad a extraer de *moneda*.
+                *moneda - moneda: moneda a extraer.
+    */
+    if (nroBolitas(moneda) == nroBolitas(yuanesChinos()) && nroBolitas(pesosArgentinos())
+        && nroBolitas(euros()) && nroBolitas(dólaresEstadounidenses())){
+        Sacar_DeColor_(cantidadAExtraer, moneda)
+    }
+    else { SacarTodasLasDeColor_(moneda)
+    }
+}
+
+procedure ConvertirHasta_PesosA_(pesosAConvertir, moneda){
+    /*
+    Propósito: Convertir la totalidad *pesosAConvertir* hacia la *moneda* impuesta a transformarse
+                solo si se puede, sino hay tantos pesos indicados, se convierte todo lo que haya.
+                
+    Precondición:   *Requiere que haya al menos una *moneda* sobre la ubicación actual.
+                    *Requiere que haya al menos una minima cantidad de *pesosAConvertir* indicados en la cuenta. 
+                    
+    Parametros: *pesosAConvertir - pesos: Son los pesos que se ingresaran para convertir. 
+                *moneda - moneda: Son la moneda a indicar para convertir tales como
+                yuanesChinos, pesosArgentinos, dólaresEstadounidenses, euros.
+                
+    */
+    if  (nroBolitas(moneda) == nroBolitas(dólaresEstadounidenses())){
+        Si_EsMenorQueTantosPesos_ConvertirA_(pesosAConvertir, 100, dólaresEstadounidenses())
+        ConvertirTantosPesos_A_(pesosAConvertir, 100, dólaresEstadounidenses())
+    }
+    elseif (nroBolitas(moneda) == nroBolitas(yuanesChinos())){
+        Si_EsMenorQueTantosPesos_ConvertirA_(pesosAConvertir, 17, yuanesChinos())
+        ConvertirTantosPesos_A_(pesosAConvertir, 17, yuanesChinos())
+    }
+    elseif (nroBolitas(moneda) == nroBolitas(euros())){
+        Si_EsMenorQueTantosPesos_ConvertirA_(pesosAConvertir, 115, euros())
+        ConvertirTantosPesos_A_(pesosAConvertir, 115, euros())
+    }
+}
+
+procedure Si_EsMenorQueTantosPesos_ConvertirA_(pesosAConvertir, calculoParaConvertir, convertirA){
+        /*
+        Proposito:  Si *pesosAConvertir* es menor a los pesos indicados en *calculoParaConvertir*, entonces
+                    convertira la totalidad de pesos argentinos.
+        Precondiciones: *Requiere que haya al menos un peso argentino sobre la ubicación actual.
+    
+        Parametros: *pesosAConvertir - cantidad: cantidad de pesos a convertir.
+                    *calculoParaConvertir - número: calculo con el que se hara la conversión.
+                    *convertirA - moneda: moneda en la que se va a convertir después de la conversión.
+        */
+        if (pesosAConvertir < calculoParaConvertir){
+            Poner_DeColor_(pesosAConvertir div calculoParaConvertir, convertirA)
+            Sacar_DeColor_(nroBolitas(pesosArgentinos()), pesosArgentinos())
+    }
+
+}
+
+procedure ConvertirTantosPesos_DeForma_Hacia_(pesosAPoner, calculoParaConvertir, monedaConvertida){
+    /*
+    Proposito:  Convierte tantos *pesosAPoner* de la forma de *calculoParaConvertir 
+                hacia *monedaConvertida* sobre la celda actual.
+                
+    Precondiciones: *Requiere que los *pesosAPoner* sean mayores que el *calculoParaConvertir*.
+    
+    Parametros: *pesosAPoner - cantidad: cantidad de pesos a poner.
+    
+                *calculoParaConvertir - numero: numero indicado para hacer el calculo de la división.
+                *monedaConvertida - moneda: Es la moneda a la que se seleccionara para convertirse.
+    */
+    Poner_DeColor_(pesosAPoner div calculoParaConvertir, monedaConvertida)
+    Sacar_DeColor_(pesosArgentinos * pesosAPoner, pesosArgentinos())
+}
+
+procedure RealizarCorridaCambiaria(){
+/*
+que dado un tablero de 1 única fi la y 10 columnas, donde cada celda representa una cuenta bancaria, 
+se realiza una corrida cambiaria, donde en cada cuenta se cambia la totalidad de los pesos a dólares.
+*/
+    /*
+    Propósito:  Realiza una corrida cambiaria donde dado que un tablero tenga una unica fila y 10 columnas,
+                se cambiara la totalidad de los pesos a dólares sobre cada cuenta moviendose sobre celda.
+    Precondiciones:
+    */
+    repeat (9){
+        ConvertirHasta_PesosA_(nroBolitas(pesosArgentinos), dólaresEstadounidenses)
+        Mover(Este)
+    }
+    ConvertirHasta_PesosA_(nroBolitas(pesosArgentinos), dólaresEstadounidenses)
+    
+}

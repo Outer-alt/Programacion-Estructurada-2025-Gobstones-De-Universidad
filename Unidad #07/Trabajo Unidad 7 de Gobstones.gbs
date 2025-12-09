@@ -1,0 +1,583 @@
+program {
+    (cuantosEurosSePuedeComprarCon_Pesos(17))
+}
+
+/*Biblioteca*/
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+    repeat (cantidadASacar){
+        Sacar(colorASacar)
+    }
+}
+
+procedure Poner_De_Color(cantidad, color){
+    repeat (cantidad){
+        Poner(color)
+    }
+}
+
+
+
+procedure Poner_Si_(color, condición){
+    if (condición){
+        Poner(color)
+    }
+}
+
+/////////////UNIDAD #07///////////////
+/*Unidad #07 punto 1*/
+
+/*a)*/
+function cantidadTotal(){
+    /*
+    Propósito: Describa la cantidad de bolitas en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    return (nroBolitas(Azul) + nroBolitas(Negro) + nroBolitas(Rojo) + nroBolitas(Verde))
+}
+/*b)*/
+function hayMásDe5Bolitas(){
+    /*
+    Propósito: Indica si hay mas de 5 bolitas en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (cantidadTotal() > 5)
+}
+
+/*c)*/
+function hay5BolitasExactamente(){
+    /*
+    Propósito: Indica si hay exactamente 5 bolitas en la celda actual
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return(cantidadTotal == 5)
+}
+
+
+/*d)*/
+function hayAlMenos5Bolitas(){
+    /*
+    Propósito: Indica si hay al menos 5 bolitas sobre la celda actual.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return(cantidadTotal <= 5)
+}
+
+
+/*e)*/
+function hayBolitasDeTodosLosColores(){
+    /*
+    Propósito: Indica si hay bolitas de todos los colores en la celda actual.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) && hayBolitas(Negro) && hayBolitas(Rojo) && hayBolitas(Verde))
+}
+
+/*f)*/
+function noHayNingunaBolita(){
+    /*
+    Propósito: Indica si la celda actual esta vacía.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return(not hayBolitasDeTodosLosColores())
+}
+
+/*g)*/
+function hayAlgunasBolitas(){
+    /*
+    Propósito: Indica si hay algunas bolitas en la celda actual
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) || hayBolitas(Negro) || hayBolitas(Rojo) || hayBolitas(Verde))
+}
+
+/*Unidad #07 punto 2 biblioteca*/
+
+/*a)*/
+function esCeldaVacía(){
+    /*
+    Propósito: Indica si la celda actual se encuentra vacía.
+    Precondición: *Ninguna.
+    Tipo: Booleano
+    */
+    return (not hayBolitas(Azul) && hayBolitas(Negro) && hayBolitas(Rojo) && hayBolitas(Verde))
+}
+
+function tieneUnaDeCada(){
+    /*
+    Propósito: Indica si la celda actual tiene al menos una bolita de cada color.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) && hayBolitas(Negro) && hayBolitas(Rojo) && hayBolitas(Verde))
+}
+
+function esCeldaConBolitas(){
+    /*
+    Propósito: Indica si la celda actual tiene al menos una bolita, de cualquier color.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(Azul) || hayBolitas(Negro) || hayBolitas(Rojo) || hayBolitas(Verde))
+}
+
+
+/*
+Unidad #07 punto 3
+¡A la batalla!, parte 2
+*/
+/*a)*/
+function cantidadDeSoldadosDe_(colorDelEjército){ 
+    /*
+    Propósito: Describe la cantidad de soldados de la celda actual del ejército dado por *colorDelEjército*.
+    Precondición: *Requiere que haya un ejercito del *colorDelEjército*.
+    Parametros: *colorDelEjército - color: Selecciona el color del ejercito a verificar su cantidad.
+    Tipo: Número
+    */    
+    return (nroBolitas(colorDelEjército))
+}
+
+function ejercitoAliado(){
+    /*
+    Propósito: Describe el color del ejercito aliado.
+    Precondición: *Ninguno.
+    Tipo: Color
+    */
+    return (Negro)
+}
+
+function ejercitoEnemigo(){
+    /*
+    Propósito: Describe el color del ejercito enemigo:
+    Precondición: *Ninguno.
+    Tipo: Color
+    */
+    return (Rojo)
+}
+
+/*b)*/
+procedure EnviarAliadosParaDuplicarEnemigos(){
+    /*
+    Propósito: Enviar aliados para duplicar a los enemigos sobre la ubicación actual.
+    Precondición: *Requiere que haya enemigos para duplicar aliados en la celda actual.
+    */
+    Poner_Si_(cantidadDeSoldadosDe_(ejercitoAliado()) * 2, hayBolitas(cantidadDeSoldadosDe_(ejercitoEnemigo()))){
+        
+    }
+}
+
+procedure PelearLaBatalla(){
+    /*
+    Propósito: Sacrifica aliados segun cuantos enemigos haya en la celda actual.
+    Precondición:
+    */
+    SacrificarAliados()
+    MatarEnemigos()
+}
+
+procedure MatarEnemigos(){
+/*
+Proposito: Matar enemigos en la celda actual.
+Precondición: *Requiere que haya enemigos en la celda actual.
+*/
+    Sacar_DeColor_(cantidadDeSoldadosDe_(ejercitoEnemigo()), ejercitoEnemigo())
+}
+
+procedure SacrificarAliados(){
+/*
+Proposito: Sacrifica aliados segun cuantos enemigos haya en la celda actual.
+Precondición: *Requiere que haya enemigos en la celda actual.
+*/
+    Sacar_DeColor_(cantidadDeSoldadosDe_(ejercitoEnemigo()) div 2 * 3, ejercitoAliado())
+}
+
+/*c)*/
+function esCeldaIndefensa(){
+    /*
+    Propósito: Indica si no hay soldados aliados en la celda actual.
+    Precondición: *Ninguno
+    Tipo: Booleano
+    */
+    return (not hayBolitas(ejercitoAliado()))
+}
+
+/*d)*/
+function estadoDeEmergencia(){
+    /*
+    Propósito: Indica si existen más de 100 soldados enemigos, y además la celda está indefensa.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (cantidadDeSoldadosDe_(ejercitoEnemigo()) > 100 && esCeldaIndefensa())
+}
+
+/*e)*/
+function hayAlMenos_AliadosPorCada_Atacantes(cantidadDefensa, cantidadAtaque){
+    /*
+    Propósito:  Indica si hay por lo menos *cantidadDefensa* soldados aliados
+                por cada *cantidadAtaque* soldados enemigos en la celda actual.
+    Precondición: *Requiere que haya al menos 1 *cantidadDefensa* sobre la celda actual.
+                  *Requiere que haya al menos 1 *cantidadAtaque* sobre la celda actual.
+    Parametros: *cantidadDefensa - Número: Indica la cantidad de defensa. 
+                *cantidadAtaque - Número: Indica la cantidad de ataque.
+    */
+    return (nroBolitas(ejercitoAliado()) * cantidadAtaque >= nroBolitas(ejercitoEnemigo()) * cantidadDefensa)
+}
+
+
+/*f)*/
+function aliadosNecesariosParaDefensaEficazContra_(cantidadDeSoldadosEnemigosAdicionales){
+    /*
+    Propósito:  describe el número de soldados aliados que faltan para defender la celda actual si
+                a ella se suman la cantidad de soldados enemigos dada.
+    Precondición: *Requiere que no haya tantos soldados aliados por encima de los enemigos.
+    Parametros: ¨*cantidadDeSoldadosEnemigosAdicionales - Número:
+    
+    */
+    return (cantidadDeSoldadosEnemigosAdicionales * 3 div 2)
+}
+
+/*Unidad #07 punto 4 El Bosque*/
+/*a) árbol(), semilla(), bomba(), nutriente()*/
+function árbol(){
+    /*
+    Propósito: Describe la bolita de color del árbol como verde.
+    Precondición: *Ninguna
+    Tipo: Color
+    */
+    return (Verde)
+}
+
+function semilla(){
+    /*
+    Propósito: Describa la bolita del color de la semilla como rojo.
+    Precondición: *Ninguna.
+    Tipo: Color
+    */   
+    return(Rojo)
+}
+
+function bomba(){
+    /*
+    Propósito: Describe la bolita del color de la bomba como negro.
+    Precondición: *Ninguna
+    Tipo: Color
+    */
+    return (Negro)
+}
+
+function nutriente(){
+    /*
+    Propósito: Describe la bolita de color del nutriente como azul.
+    Precondición: *Ninguna
+    Tipo: Color
+    */
+    return (Azul)
+}
+
+procedure GerminarSemilla(){
+    /*
+    Propósito: Germinar sermilla en un árbol sobre la celda actual, consumiendo tres nutrientes
+               solo si hay semilla y suficientes nutrientes, sino no se hace nada.
+    Precondición: *Ninguna
+    */
+    if (haySemilla() && hayNutrientesSuficientes(3)){
+        Sacar(semilla())
+        Consumir_Nutrientes(3)
+        Poner(árbol())
+    }
+}
+
+
+procedure Consumir_Nutrientes(cantidadDeNutriente){
+    /*
+    Propósito: Sacar 3 nutrientes sobre la celda actual
+    Precondición: *Requiere que haya 3 nutrientes sobre la celda actual.
+    */
+    Sacar_DeColor_(cantidadDeNutriente, nutriente())
+}
+
+function haySemilla(){
+    /*
+    Propósito: Indica si hay semillas sobre la celda actual.
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return (hayBolitas(semilla()))
+    
+}
+
+function hayNutrientesSuficientes(nutrienteAIndicar){
+    /*
+    Propósito: indica si hay 3 nutrientes sobre la celda actual.
+    Precondición: *Ninguna.
+    Tipo: Booleano
+    */
+    return (nroBolitas(nutriente()) == nutrienteAIndicar)
+}
+
+
+/*c)*/
+procedure AlimentarÁrboles(){
+    /*
+    Propósito:  Alimentar árboles sobre la celda actual consumiendo un nutriente por árbol. Si hay menos
+                nutrientes de los que se necesita, entonces consumir todo.
+    Precondición: *Ninguna
+    */
+    if (hayNutrientesSuficientes(nroBolitas(árbol)) && hayÁrboles()){
+        Consumir_Nutrientes(1 * nroBolitas(árbol))
+    }
+    else {
+        Consumir_Nutrientes(nroBolitas(nutrientes))
+    }
+}
+
+function hayÁrboles(){
+    /*
+    Propósito: Indica si hay árboles en la celda actual
+    Precondición: *Ninguna
+    Tipo: Booleano
+    */
+    return(hayBolitas(árbol))
+}
+    
+/*d)*/
+procedure ExplotarBomba(){
+    /*
+    Propósito:  Explota una bomba en la celda actual, elimina 5 árboles por bomba y 3 en la celda lindante al Norte.
+                Si la celda actual está en el borde Norte,
+    Precondición: *Requiere que haya una bomba sobre la ubicacion actual.
+    */
+    ExplotarSiHayBomba()
+}
+
+procedure ExplotarSiHayBomba(){
+    if (hayBomba() && nroBolitas(árbol()) >= 5){
+        Sacar(bomba())
+        Destruir_Árbol(5)
+        Destruir_ÁrbolLindanteAl_(3, Norte)
+    }
+    elseif (haybomba && nroBolitas(árbol()) <= 5){
+        Sacar(bomba())
+        Destruir_Árbol(nroBolitas(árbol()))
+        Destruir_ÁrbolLindanteAl_(3, Norte)
+        
+    }
+}
+
+procedure Destruir_Árbol(cantidadDeÁrbol){
+    /*
+    Propósito: Destruir árbol sobre la celda actual tantos como indique *cantidadDeÁrbol*
+    Precondición: *Requiere que haya al menos 1 árbol.
+    Parametros: *cantidadDeÁrbol - número: refiere a la cantidad de árboles a destruir.
+    */
+    Sacar_DeColor_(cantidadDeÁrbol, árbol())
+}
+
+procedure Destruir_ÁrbolLindanteAl_(cantidadDeÁrbol, direcciónADestruir){
+    /*
+    Propósito: Destruir tantos *cantidadDeÁrbol* lindante al *direcciónADestruir* como sea posible solo si es superior a 5,
+                Y sino, destruir todos los árboles si son menores a 5.
+    Precondición: *Requiere que haya una bomba sobre la celda actual.
+    Parametros: *cantidadDeÁrbol - número: refiere a la cantidad de árboles a destruir.
+                *direcciónADestruir - dirección: refiere a la dirección hacia donde va a destruir los árboles.
+    */
+    if (puedeMover(direcciónADestruir) && nroBolitas(árbol()) >= 5){
+        Mover(direcciónADestruir)
+        Sacar_DeColor_(cantidadDeÁrbol, árbol())
+    }
+    elseif (puedeMover(direcciónADestruir) && nroBolitas(árbol()) <= 5){
+        Mover(direcciónADestruir)
+        Sacar_DeColor_(nroBolitas(árbol()), árbol())
+    }
+}
+
+
+
+function hayBomba(){
+    /*
+    Propósito: Indica si hay bomba sobre la ubi. actual.
+    Precondición: *Ninguno
+    Tipo: Booleano
+    */
+    return (hayBolitas(bomba()))
+}
+
+/*d)*/
+procedure Polinizar(){
+/*
+los árboles en la celda actual polinizan la celda lindante en la dirección Este, generando 
+tantas semillas en esa celda como árboles haya en la celda actual, menos 3. Por ejemplo, si en la celda actual
+hay 5 árboles, se generan 2 semillas en la celda lindante al Este. Si en la celda actual hay menos de 3 árboles, 
+o no tiene lindante al Este, entonces no se hace nada.
+*/
+    /*
+    Propósito:  Polinizar los arboles de la celda lindante al Este con los árboles de la celda actual. generando tantas semillas
+                 en la celda lindante como tantos árboles pero menos 3 en la celda actual. Si hay menos de 3 árboles en la celda actual,
+                 o no tiene lindante al Este, entonces no se hace nada.
+    Precondición: *Requiere que haya arboles en la celda actual.
+    */
+    
+    if (detectaSiHayMásDe_Árbol(3) && puedeMover(Este)){
+        ColocarSemillasSegúnÁrbolHaciaEste()
+    }
+}
+
+procedure ColocarSemillasSegúnÁrbolHaciaEste(){
+    /**/
+    repeat (nroBolitas(árbol())){
+        Mover(Este)
+        Poner(semilla())
+        Mover(opuesto(Este))
+    }
+}
+
+
+
+
+function detectaSiHayMásOIgualDe_Árbol(cantidadDeÁrbol){
+    /*
+    Propósito: Indica si hay mas o igual *cantidadDeÁrbol* que la totalidad de árboles total. 
+    Precondición: *Requiere que haya al menos 1 arbol sobre la celda actual.
+    Parametros: *cantidadDeÁrbol - Número: Refiere a la cantidad de arbol que detectara si es mayor o igual.
+    Tipo: Booleano
+    */
+    return (cantidadDeÁrbol >= nroBolitas(árbol()))
+    
+}
+
+/*Trabajo de Unidad 7 - Punto 5*/
+/*a)*/
+function pesos(){
+    /*
+    Propósito: Describe a los pesos argentinos como Negro.
+    Precondición: *Ninguna
+    Tipo: Color
+    */
+    return (Negro)
+}
+
+/*b)*/
+function dólares(){
+    /*
+    Propósito: Describe a los dólares como Verde.
+    Precondición: *Ninguna
+    Tipo: Color
+    */
+    return(Verde)
+}
+
+/*c)*/
+function euros(){
+    /*
+    Propósito: Describe a los euros como Azul.
+    Precondición: *Ninguna.
+    Tipo: Color
+    */    
+    return(Azul)
+}
+
+/*d)*/
+function yuanes(){
+    /*
+    Propósito: Describe a los yuanes como Rojo.
+    Precondición: *Ninguna.
+    Tipo: Color
+    */  
+    return(Rojo)
+}
+
+/*e)*/
+function ahorrosEn_(moneda){
+    /*que dada una moneda, indica la cantidad de unidades de esa moneda en la cuenta actual.*/
+    /*
+    Propósito: Indica la cantidad de unidades de *moneda* seleccionada sobre la cuenta actual.
+    Precondición: *Ninguna.
+    Parametros: moneda - número: Indica la moneda a seleccionar.
+    Tipo: Número
+    */
+    return(nroBolitas(moneda))
+}
+
+function cuantosDolaresSePuedeComprarCon_Pesos(cantidadDePesos){
+    /*que indica la cantidad de dólares que se pueden comprar con una cantidad de pesos dada.*/
+    /*
+    Propósito: Indica la cantidad de dolares que se pueden comprar con *cantidadDePesos*.
+    Precondición: *Ninguna.
+    Parametros: cantidadDePesos - número: refiere a la cantidad de pesos a poner.
+    Tipo: Número
+    Observación *Valor del Dolar en pesos: 100 pesos.
+    */
+    return (cantidadDePesos div 100)
+}
+
+function cuantosEurosSePuedeComprarCon_Pesos(cantidadDePesos){
+    /*
+    que indica la cantidad de euros que se pueden comprar con una cantidad de pesos dada.
+    */
+    /*
+    Propósito: Indica la cantidad de euros que pueden comprar con *cantidadDePesos*.
+    Precondición: *Ninguna.
+    Parametro: *cantidadDePesos - Número: Refiere a la cantidad de pesos a poner.
+    Tipo: Número
+    Observación: *Valor del Euro en pesos: 115 pesos.
+    */
+    return (cantidadDePesos div 115)
+}
+
+function cuantosYuanesSePuedeComprarCon_Pesos(cantidadDePesos){
+    /*
+    Propósito: Indica la cantidad de yuanes que se pueden comprar con *cantidadDePesos*.
+    Precondición: *Ninguna.
+    Parametros: *cantidadDePesos - Número: Refiere a la cantidad de pesos a poner para calcular la cantidad a comprar.
+    Tipo: Número    
+    Observación: *Valor del Euro en pesos: 17 pesos. 
+    */
+    return (cantidadDePesos div 17)
+}
+
+function cuantosPesosSiVendo_Dólares(cantidadDeMonedaExtranjera){
+    /*que indica la cantidad de pesos a obtener si se venden (depositan) la cantidad de dólares dada.*/
+    /*
+    Propósito: Indica la cantidad de pesos a obtener si se venden *cantidadDeMonedaExtranjera* la cantidad de dólares.
+    Precondición: *Ninguna
+    Parametro: cantidadDeMonedaExtranjera - Número: cantidad de de moneda extranjera a introducir*
+    Tipo: Número
+    Observación: *Valor de dolares: 100 pesos.
+    */
+    return (cantidadDeMonedaExtranjera * 100)
+    
+}
+
+function cuantosPesosSiVendo_Euros(cantidadDeMonedaExtranjera){
+    /*que indica la cantidad de pesos a obtener si se venden (depositan) la cantidad de euros dada.*/
+    /*
+    Propósito: Indica la cantidad pesos a obtener si depositan *cantidadDeMonedaExtranjera* de Euros.
+    Precondición: *Ninguna.
+    Parametros: *cantidadDeMonedaExtranjera - Número: cantidad de de moneda extranjera a introducir*
+    Tipo: Número
+    Observación: *Valor de euros: 115 pesos.
+    */
+    return (cantidadDeMonedaExtranjera * 115)
+}
+
+function cuantosPesosSiVendo_Yuanes(cantidadDeMonedaExtranjera){
+    /*
+    Propósito: Indica la cantidad de pesos a obtener si depositan *cantidadDeMonedaExtranjera* de Yuanes.
+    Precondición: *Ninguna.
+    Parametros: *cantidadDeMonedaExtranjera - Número: cantidad de de moneda extranjera a introducir*
+    Tipo: Número.
+    Observación:  *Valor de Yuanes: 17 pesos.
+    */
+    return (cantidadDeMonedaExtranjera * 17)
+}
+
+
+
+

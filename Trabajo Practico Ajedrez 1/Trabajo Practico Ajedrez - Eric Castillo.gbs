@@ -1,0 +1,460 @@
+program {
+    
+}
+
+/*
+    Trabajo Practico Ajedrez
+    Estudiante:Eric Castillo
+*/
+
+/*Representar a cada tipo de ficha con un identificador numérico: 
+*el 1 para los peones, 
+*el 2 para los caballos, 
+*el 3 para los alfiles, 
+*el 5 para las torres, 
+*el 10 para la reina,
+*el 20 para el rey. 
+Este indicador numérico coincide con la cantidad de bolitas verdes que hay
+en la ubicación actual.
+
+Diferenciaremos piezas blancas de negras, con la presencia 
+de 1 bolita negra para identificar pieza de dicho color; 
+naturalmente la ausencia de este color, marca que la pieza es blanca. 
+
+Tambien vamos a diferenciar, casilleros blancos y 
+negros, con la presencia de 1 bolita de color azul o bien 1
+bolita roja, respectivamente.
+
+*/
+
+/*
+Biblioteca
+*/
+procedure Mover_VecesAl_(cantidadAMover, direcciónAMover){
+/*Falta proposito porque es de biblioteca*/
+    repeat(cantidadAMover){
+        Mover(direcciónAMover)
+    }
+}
+
+procedure Poner_DeColor_(cantidadAPoner, colorAPoner){
+/*Falta proposito porque es de biblioteca*/
+    repeat (cantidadAPoner){
+        Poner(colorAPoner)
+    }
+}
+
+
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+    repeat (cantidadASacar) {
+        Sacar(colorASacar)
+    }
+}
+
+/*
+Biblioteca
+*/
+
+
+
+///////////Trabajo Integrador - Ejercicio #01////////
+procedure MoverPeonNegroUnaUbicacion(){
+/*
+Proposito:  Mover el peon negro de la ubicación actual una posición.
+            El cabezal queda en el peon.
+            
+Precondición: *Hay un peon negro en la celda actual.
+              *El casillero a dejar el peon debe estar libre.
+*/
+    EliminarPeonNegroAqui()
+    IrACasilleroADejarPeon()
+    CrearPeonNegroAqui()
+}
+
+procedure EliminarPeonNegroAqui(){
+/*
+Proposito:  Eliminar el peon negro de la ubicación actual.
+
+Precondición:
+*/    
+    SacarIdentificadorNúmericoDePeon()
+    SacarIdentificadorDeColorDePieza()
+}
+
+procedure SacarIdentificadorNúmericoDePeon(){
+/*
+Proposito: Sacara el identificador numerico del peon sobre la posición actual.
+
+Precondición: *Requiere que haya al menos un peon en la ubicación actual.
+*/
+    Sacar(Verde)
+}
+
+procedure SacarIdentificadorDeColorDePieza(){
+/*
+Proposito: Sacar el identificador del color de la pieza.
+
+Precondición: Requiere que haya una pieza negra sobre la ubicación actual.
+*/
+    Sacar(Negro)
+}
+
+procedure CrearPeonNegroAqui(){
+/*
+Proposito: Crear peon negro sobre la ubicación actual.
+
+Precondición:   *Ninguna
+*/
+    PonerIdentificadorNúmericoDePeon()
+    PonerIdentificadorDeColorDePieza()
+}
+
+procedure IrACasilleroADejarPeon(){
+/*
+Proposito: Ir a casillero, hacia una celda al Sur a dejar al Peon.
+
+Precondición:   *Requiere que haya al menos una celda hacia el norte.
+*/    
+    Mover(Sur)
+}
+
+procedure PonerIdentificadorNúmericoDePeon(){
+/*
+Proposito:  Poner identificador numerico de peon sobre la ubicación actual.
+Precondiciones: *Ninguna.
+*/
+    Poner(Verde)
+}
+
+procedure PonerIdentificadorDeColorDePieza(){
+/*
+Proposito:  Poner identificador del color de la pieza negra sobre la ubicación actual.
+Precondición: *Ninguna
+*/
+    Poner(Negro)
+}
+     
+///////////Trabajo Integrador - Ejercicio #02////////
+
+
+procedure ComerATorreBlancaAIzquierdaConPeon(){
+    /*
+    Proposito: Comer torre blanca que esta a su diagonal izquierda 
+                utilizando el peon negro.
+                El Cabezal se mantendra donde comio el peon negro.
+               
+    Precondiciones: *Debe haber una torre blanca a comer hacia diagonal izquierda.
+    */
+    
+    EliminarPeonNegroAqui()
+    IrADejarPeonNegroDondeComeTorreBlanca()
+    EliminarTorreBlancaAqui()
+    CrearPeonNegroAqui()
+}
+
+
+procedure IrADejarPeonNegroDondeComeTorreBlanca(){
+/*
+Proposito:  Ir en diagonal izquierda para comer la torre blanca.
+            El cabezal se mantendra en la celda donde come.
+
+Precondiciones: *Requiere que haya una celda en diagonal a la izquierda.
+*/
+    Mover(Sur)
+    Mover(Este)
+}
+
+
+procedure EliminarTorreBlancaAqui(){
+/*
+Proposito: Eliminar torre blanca de la posición actual.
+Precondicones: Requiere que haya una torre blanca en la ubicación actual.
+*/
+    SacarIdentificadorNúmericoDeTorre()
+}
+
+procedure SacarIdentificadorNúmericoDeTorre(){
+/*
+Proposito: Sacar identificador númerico de torre sobre la ubicación actual.
+Precondición:   *Requiere que haya al menos un identificador de torre sobre
+                ubicación actual.
+*/
+    Sacar_DeColor_(5, Verde)
+}
+
+
+///////////Trabajo Integrador - Ejercicio #03////////
+
+procedure LlevarTorreBlancaHasta_Al_(cantidadAMover, direcciónAMover){
+/*
+Proposito:  Llevar torre blanca segun la cantidad *cantidadAMover* y hacia donde 
+            apunte *direcciónAMover*.
+Precondiciones: *Ninguna
+
+Parametros: *cantidadAMover - Número: cantidad de veces que se movera la torre.
+            *direcciónAMover - Dirección: dirección que tomara la torre.
+*/
+    EliminarTorreBlancaAqui()
+    Mover_VecesAl_(cantidadAMover, direcciónAMover)
+    BorrarPiezaAqui()
+    ColocarTorreBlancaAquí()
+
+}
+
+procedure BorrarPiezaAqui(){
+/*
+Proposito: Borrar pieza sobre la ubicación actual sin importar cual sea.
+Precondiciones: *Requiere que haya al menos una pieza de ajedrez sobre la
+                ubicación actual.
+*/
+    Sacar_DeColor_(nroBolitas(Negro), Negro)
+    Sacar_DeColor_(nroBolitas(Verde), Verde)
+}
+
+procedure ColocarTorreBlancaAquí(){
+/*
+Proposito: Colocar torre blanca sobre la ubicación actual.
+Precondición: *Ninguna
+*/
+    PonerIdentificadorNúmericoDeTorre()
+}
+
+procedure PonerIdentificadorNúmericoDeTorre(){
+/*
+Proposito: Poner identificador numerico de torre sobre la ubicación actual.
+Precondiciones: *Requiere que no haya otra pieza en la ubicación del cabezal.
+*/
+    Poner_DeColor_(5, Verde)    
+}
+
+
+///////////Trabajo Integrador - Ejercicio #04////////
+
+procedure EfectuarEnroqueCorto(direcciónAlEnroque){
+/*
+Proposito: Efectuar enroque corto con el rey en la ubicación actual y la torre 
+            posicionada 3 celdas lindantes al Este.
+            
+Precondición:   *El rey está en condiciones para efectuar el enroque si el trayecto
+                esta libre.
+                *El rey no tuvo que haber estado en jaque durante la partida
+                *El rey no tuvo que haberse movido en algún turno anterior.
+                *Solo entre la torre y el rey efectúan esta acción.
+*/
+    BorrarPiezaAqui()
+    IrAPosiciónDeLaTorre(direcciónAlEnroque)
+    BorrarPiezaAqui()
+    IrAPosiciónDeEnroqueDelRey(direcciónAlEnroque)
+    CrearReyBlanco()
+    IrAPosiciónDeEnroqueDeLaTorre(direcciónAlEnroque)
+    ColocarTorreBlancaAquí()
+}
+
+procedure IrAPosiciónDeLaTorre(direcciónAIrParaTorre){
+/*
+Proposito: Ir hacia la posición donde esta ubicada la torre.
+
+Precondiciones: *Debe haber 3 celdas hacia donde moverse.
+
+Parametros: *direcciónAIrParaTorre - dirección: Elige la dirección hacia donde
+            esta la torre.
+*/
+    Mover_VecesAl_(3, direcciónAIrParaTorre)
+}
+
+procedure IrAPosiciónDeEnroqueDelRey(direcciónAIrParaEnroque){
+/*
+Proposito: Mover hacia la posición del enroque donde tendra que situarse el rey.
+
+Precondición: *Debe haber 2 celdas hacia *direcciónAMover*
+
+Parametros: *direcciónAIrParaEnroque - dirección: Elige la dirección donde hara el enroque
+            para el rey.
+
+*/
+    Mover_VecesAl_(1, opuesto(direcciónAIrParaEnroque))
+
+}
+
+procedure CrearReyBlanco(){
+/*
+Proposito: Crear rey blanco en la posición actual.
+
+Precondición: *Requiere que no haya ninguna pieza sobre la ubicación actual.
+*/
+    PonerIdentificadorNúmericoDeRey()
+}
+
+procedure  IrAPosiciónDeEnroqueDeLaTorre(direcciónAMoverTorre){
+/*
+Proposito: Mover a posición donde se hara el enroque de la torre.
+
+Precondición: *Ninguna
+
+Parametros: *direcciónAMoverTorre - dirección: Sera la dirección seleccionada 
+            para mover la torre.
+*/
+    Mover_VecesAl_(1, opuesto(direcciónAMoverTorre))
+}
+
+procedure PonerIdentificadorNúmericoDeRey(){
+/*
+Proposito: Poner identificador numerico del rey sobre la posición actual.
+
+Precondición: *Requiere que no haya otro
+*/
+    Poner_DeColor_(20, Verde)
+}
+
+///////////Trabajo Integrador - Ejercicio #05////////
+
+/*
+numeroAConvertir = "19991204" 
+-----------------------------------------
+Describe el año de nacimiento de una persona, según numeroAConvertir.
+Formula: numeroAConvertir div 10000
+Ejemplo: 19991204 div 10000 = 1999
+-----------------------------------------
+Describe el mes de nacimiento de una persona, según numeroAConvertir.
+Formula:(numeroAConvertir mod 10000) div 100
+Ejemplo:(19991204 mod 10000) div 100 = 12
+-----------------------------------------
+Describe el dia de nacimiento de una persona, según numeroAConvertir.
+Formula: (numeroAConvertir) mod 100
+Ejemplo: 19991204 mod 100 = 04
+-----------------------------------------
+Nos indica si una persona es del milenio anterior, según numeroAConvertir.
+Formula: (numeroAConvertir div 10000) < 2000
+Ejemplo: (19991204 div 10000) < 2000 = Verdadero
+*/
+
+///////////Trabajo Integrador - Ejercicio #06////////
+
+procedure MoverCaballoHaciaEl_Y_SiEsPosible(primerMovimientoDeCaballo, SegundoMovimientoDeCaballo){
+/*
+Proposito:  Mover caballo negro o blanco, hacia donde indiquen *dirPrincipal* y *dirSecundaria, de ser posible. 
+            el tablero y puede ubicarse el caballo allí, no comer. 
+            El cabezal quedara sobre la posición donde se movio.
+            
+Precondición:*Requiere que sus argumentos, que son direcciones, no sean ni iguales, ni opuestas.
+
+Parametros: *priMovimientoDeCaballo - dirección: selección de dirección principal donde pasara el caballo.
+            *SegMovimientoDeCaballo - dirección: selección de dirección secundaria en la que finalizara el caballo.
+*/
+    if (hayBolitas(Negro){
+        MoverCaballoBlancoSiNoHayPieza_(primerMovimientoDeCaballo, SegundoMovimientoDeCaballo)
+    }
+    elseif (not hayBolitas(Negro)){
+        MoverCaballoNegroSiNoHayPieza_(primerMovimientoDeCaballo, SegundoMovimientoDeCaballo)
+}
+
+procedure MoverCaballoBlancoSiNoHayPieza_(priMovimiento, segMovimiento){
+/*
+Proposito: Mover caballo blanco, quitandolo de la posición actual y colocandolo en la nueva posición
+            segun *priMovimiento* y *segMovimiento*.
+            
+Precondición: *Requiere que sus argumentos, que son direcciones, no sean ni iguales, ni opuestas.
+
+Parametros: *priMovimiento - dirección: Primer movimiento que hara el caballo hacia la dirección dada. 
+            *segMovimiento - dirección: Segundo movimiento y ultimo que hara el caballo hacia la dirección dada.
+*/
+    SacarCaballoBlanco()
+    MoverCaballoSiNoHayPieza_(priMovimiento, segMovimiento)
+    PonerCaballoBlanco()
+}
+
+procedure MoverCaballoNegroSiNoHayPieza_(priMovimiento, segMovimiento){
+/*
+Proposito: Mover caballo Negro, quitandolo de la posición actual y colocandolo en la nueva posición
+            segun *priMovimiento* y *segMovimiento*.
+            
+Precondición: *Requiere que sus argumentos, que son direcciones, no sean ni iguales, ni opuestas.
+
+Parametros: *priMovimiento - dirección: Primer movimiento que hara el caballo hacia la dirección dada. 
+            *segMovimiento - dirección: Segundo movimiento y ultimo que hara el caballo hacia la dirección dada.
+*/
+    SacarCaballoNegro()
+    MoverCaballoSiNoHayPieza_(priMovimiento, segMovimiento)
+    PonerCaballoNegro()
+}
+
+
+
+procedure MoverCaballoSiNoHayPieza_(priMovimiento, segMovimiento){
+/*
+Proposito:  Mover el cabezal del caballo solo si no hay pieza en la dirección donde
+            se ubique por *priMovimiento* y *SegMovimiento*.
+            
+Precondición: *Requiere que sus argumentos, que son direcciones, no sean ni iguales, ni opuestas.
+
+Parametros: *priMovimiento - dirección: Primer movimiento que hara el caballo hacia la dirección dada. 
+            *segMovimiento - dirección: Segundo movimiento y ultimo que hara el caballo hacia la dirección dada.
+*/
+    if (not hayPiezaADosCeldasAl_YUnaAl_(priMovimiento, segMovimiento)
+        MoverCaballoDosCeldasHacia_SiEsPosible(priMovimiento)
+        MoverCaballoUnaCeldaHacia_SiEsPosible(SegMovimiento)
+    }
+}
+    
+
+procedure MoverCaballoDosCeldasHacia_SiEsPosible(dirección)(){
+/*
+Proposito: Mover caballo dos celdas hacia *dirección* solo si es posible.
+
+Precondicion: *Ninguna
+
+Parametros: *dirección - dirección: Mueve el cabezal a la dirección donde se lo indique.
+*/
+    if (hayDosCeldasHacia_(dirección)){
+        Mover_VecesAl_(2, dirección)}
+    }
+}
+
+procedure MoverCaballoUnaCeldaHacia_SiEsPosible(dirección)(){
+/*
+Proposito: Mover caballo una celda hacia *dirección* solo si es posible.
+Precondicion: *Ninguna
+Parametros: *dirección - dirección: Mueve el cabezal a la dirección donde se lo indique.
+*/
+    if (hayDosCeldasHacia_(dirección)){
+        Mover_VecesAl_(1, dirección)}
+    }
+}
+
+
+
+procedure PonerCaballoNegro(){
+/*
+Proposito: Poner caballo Negro en la ubicación actual.
+Precondición: *Requiere que la ubicación actual este vacia.
+*/
+    Poner_DeColor_(2, Verde)
+    Poner(Negro)
+    
+}
+
+procedure PonerCaballoBlanco(){
+/*
+Proposito: Poner caballo blanco en la ubicación actual.
+Precondición: *Requiere que la ubicación actual este vacia.
+*/
+    Poner_DeColor_(2, Verde)
+}
+
+procedure SacarCaballoBlanco(){
+/*
+Proposito: Sacar caballo blanco de la ubicación actual.
+Precondición: *Requiere que haya un caballo blanco sobre la ubicación actual.
+*/
+    Sacar_DeColor_(2, Verde)
+    
+}
+
+procedure SacarCaballoNegro(){
+/*
+Proposito: Sacar caballo negro de la ubicación actual.
+Precondición: *Requiere que haya un caballo negro sobre la ubicación actual.
+*/
+    Sacar_DeColor_(2, Verde)
+    Sacar(Negro)
+}

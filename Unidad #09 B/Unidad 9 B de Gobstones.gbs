@@ -1,0 +1,586 @@
+program {
+    Comprobación()
+}
+
+procedure Comprobación(){
+    if (direcciónHaciaLaCualHayBolitasDe_(Negro) == Oeste){
+        Mover(Norte)
+    }
+}
+
+
+function papel(){
+   return (Negro) 
+}
+
+
+function piedra(){
+    return(Azul)
+}
+
+
+function tijeras(){
+    return(Rojo)
+}
+
+
+function spock(){
+    return(Verde)
+}
+
+
+function lagarto(){
+    return(Norte)
+}
+
+/*Unidad 09 B punto 11*/
+function mínimoEntre_Y_(primerNúmero, segundoNúmero){
+/*Escribir la función mínimoEntre_Y_, que dados
+dos valores describe aquel que sea más chico. Por ejemplo, mínimoEntre_Y_(3, 7) describe 3,
+mientras que mínimoEntre_Y_(9, 4) describe 4.*/
+    /*
+    Propósito: Detectar el minimo entre *primerNúmero* y *segundoNúmero*.
+    Precondición: *Ninguno
+    Parámetros: *primerNúmero - Número: Primer número a indicar si es minimo o no. 
+                *segundoNúmero - Número: Segundo número a indicar si es minimo o no.
+    Tipo: Número
+    */
+    return (choose primerNúmero when (primerNúmero < segundoNúmero)
+            segundoNúmero otherwise)
+}
+
+/*Unidad 09 B punto 12*/
+function máximoEntre_Y_(primerNúmero, segundoNúmero){
+    /*
+    Propósito: Detectar el maximo entre *primerNúmero* y *segundoNúmero*.
+    Precondición: *Ninguno
+    Parámetros: *primerNúmero - Número: Primer número a indicar si es maximo o no. 
+                *segundoNúmero - Número: Segundo número a indicar si es maximo o no.
+    Tipo: Número
+    */
+    return (choose primerNúmero when (primerNúmero > segundoNúmero)
+        segundoNúmero otherwise)
+}
+
+/*Unidad 09 B punto 13 Primitiva del caminante*/
+
+
+/*Unidad 09 B punto 14*/
+function jugadaGanadoraDePiedraPapelOTijerasEntre_Y_(primeraMano, segundaMano){
+    /*
+    Propósito: Detecta la jugada ganadora entre *primeraMano* y *segundaMano*.
+    Precondición: *Requiere que se elija piedra(), papel() o tijeras() en la primera o segunda mano.
+    Parametros: *primeraMano - Color: jugada a elegir*.
+                *segundaMano - Color: jugada a elegir*.
+    Tipo: Color
+    */
+    return (choose  papel() when (papel() > piedra())
+                    piedra() when (piedra() > tijeras())    
+                    tijeras() when (tijeras() > papel())
+                    boom ("No es ni Piedra, Papel o Tijeras") otherwise)
+}
+
+/*Unidad 09 B punto 15*/
+function jugadaGanadoraDePiedraPapelOTijerasLagartoSpockEntre_Y_(primeraMano, segundaMano){
+    /*
+    Propósito: Detecta la jugada ganadora entre *primeraMano* y *segundaMano*.
+    Precondición: *Requiere que se elija entre piedra(), papel(), tijeras(), lagarto() o spock() en la primera o segunda mano.
+    Parametros: *primeraMano - Color: jugada a elegir*.
+                *segundaMano - Color: jugada a elegir*.
+    Tipo: Color
+    */
+    return (choose  piedra() when (piedra() > tijeras() || lagarto())
+                    papel() when (papel() > piedra() || spock())
+                    tijeras() when (tijeras() > papel() || lagarto())
+                    lagarto() when  (lagarto() > spock() || papel())
+                    spock() when (spock () > tijeras() || piedra())
+                    boom ("No es ni Piedra, Papel, Tijeras, Lagarto o Spock.") otherwise)
+}
+
+/*Unidad 09 B punto 16*/
+function nroBolitas_EnLaFilaActual(color){
+    /*
+    Propósito: Cuenta el número de bolitas de *color* que hay en la fila actual.
+    Precondición *Ninguna.
+    Tipo: Número.
+    */
+    cantidadDeBolitasYaVistas := 0
+    IrAlBorde(Oeste)
+    while (puedeMover(Este)){
+        cantidadDeBolitasYaVistas := cantidadDeBolitasYaVistas + nroBolitas(color)
+        Mover(Este)
+    }
+    return (cantidadDeBolitasYaVistas + nroBolitas(color))
+}
+
+/*Unidad #09 B Hecho punto 17 biblioteca*/
+function distanciaAlBorde_(dirección){
+    /*
+    Propósito: Describe la cantidad de celdas que quedan para llegar al borde.
+    Precondición: *Ninguna
+    Parametros: *dirección - Dirección: dirección a contar celdas.
+    Tipo: Número
+    puede empezar por cualquier celda
+    tiene que contar las celdas
+    */
+    cantidadDeCeldasVistas := 0
+    Mover(dirección)
+    while (puedeMover(dirección)){
+        cantidadDeCeldasVistas := cantidadDeCeldasVistas + 1
+        Mover(dirección)
+        
+    }
+    return (cantidadDeCeldasVistas + 1)
+}
+
+
+/*Unidad #09 Punto 18 Biblioteca*/
+function coordenadaX(){
+    /*
+    Propósito: Retorna la coordenada de la fila actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    coordenadaDeLaFila := 0
+    while (puedeMover(Oeste)){
+        coordenadaDeLaFila := coordenadaDeLaFila + 1
+        Mover(Oeste)
+    }
+    return (coordenadaDeLaFila)
+    
+}
+
+function coordenadaY(){
+    /*
+    Propósito: Retorna la coordenada de la columna actual.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    coordenadaDeLaColumna := 0
+    while (puedeMover(Sur)){
+        coordenadaDeLaColumna := coordenadaDeLaColumna + 1
+        Mover(Sur)
+    }
+    return (coordenadaDeLaColumna)
+}
+
+/*Unidad #09 Punto 19 Biblioteca*/
+function nroFilas(){
+    /*
+    Propósito: Describe la cantidad del número de filas.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    contadorDeFilas := 1
+    while (puedeMover(Norte)){
+        Mover(Norte)
+        contadorDeFilas := contadorDeFilas + 1
+    }
+    return (contadorDeFilas)
+}
+
+function nroColumna(){
+    /*
+    Propósito: Describe la cantidad del número de filas.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    contadorDeColumnas := 1
+    while (puedeMover(Este)){
+        Mover(Este)
+        contadorDeColumnas := contadorDeColumnas + 1
+    }
+    return (contadorDeFilas)
+}
+
+/*Unidad #09 Punto 20 Biblioteca*/
+function nroVacías(){
+    /*
+    Propósito: Describe la cantidad del número de celdas vacias en el tablero.
+    Precondición: *Ninguna
+    Tipo: Número
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeCeldasVacías := unoSi_ceroSino(esCeldaVacía())
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+         IrASiguienteCeldaEnUnRecorridoAl_Y_(Este,Norte)
+         contadorDeCeldasVacías := contadorDeCeldasVacías + unoSi_ceroSino(esCeldaVacía())
+    }
+    return(contadorDeCeldasVacías)
+}
+
+/*Unidad #09 Punto 21 Biblioteca*/
+function cantidadDeCeldasConBolitasDeColor_(color){
+    /*
+    Propósito: Describe la cantidad del número de celdas con bolitas de *color*.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeCeldasConBolitas := unoSi_ceroSino(hayBolitas(color))
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+        contadorDeCeldasConBolitas := contadorDeCeldasConBolitas + unoSi_ceroSino(hayBolitas(color))  
+    }
+    return (contadorDeCeldasConBolitas)
+}
+
+/*Unidad #09 Punto 22 Biblioteca*/
+function nroBolitasTotalDeColor_(color){
+    /*
+    Propósito: Describe la cantidad total de bolitas de *color* en el tablero.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    contadorDeBolitasDeColor := nroBolitas(color)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+        contadorDeBolitasDeColor := contadorDeBolitasDeColor + nroBolitas(color)
+    }
+    return (contadorDeBolitasDeColor)
+}
+
+/*Unidad #09 Punto 23 Biblioteca*/
+function cantidadDeAutosEnLaCarretera(){
+    /*
+    Propósito: Describe la cantidad total de bolitas de *color* en el tablero.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    cantidadDeAutos := unoSi_ceroSino(hayUnAuto())
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+        cantidadDeAutos := cantidadDeAutos + unoSi_ceroSino(hayUnAuto())
+    }
+    return (cantidadDeAutos)
+}
+
+/*Unidad #09 Punto 23 Biblioteca*/
+function cantidadTotalDeÁrbolesEnElTerreno(){
+    /*
+    Propósito: Describe la cantidad total de árboles en el terreno.
+    Precondición: *Ninguna
+    Tipo: Número
+    Parametros: color - Color: color a indicar si hay bolitas.
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Oeste, Sur)
+    cantidadDeÁrboles := unoSi_ceroSino(hayBolitas(árbol()))
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Oeste, Sur)){
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Oeste, Sur)
+        cantidadDeÁrboles := cantidadDeÁrboles + unoSi_ceroSino(hayBolitas(árbol()))
+    }
+    return(cantidadDeÁrboles)
+}
+
+
+function cantidadTotalDeÁrbolesEnElTerrenoLuegoDeExplociones(){
+    /*Es lo mismo que arriba usando unoSi_ceroSino*/
+    return(Azul)
+}
+
+function hayUnAuto(){
+    /*
+    PROPÓSITO. Indica si hay un auto en la celda actual.
+    TIPO. Booleano.
+    PRECONDICIONES. Ninguna.
+    */
+    return (hayBolitas(Azul))
+}
+
+
+/*Unidad #09 Punto 25 Biblioteca*/
+function unoSi_ceroSino(condición){
+    /*
+    Propósito: Selecciona uno si la *condición* se cumple o 0 sino.
+    Precondición: *Ninguna
+    Tipo: Boole
+    Parametros: condición - Boole: condición a proponer.
+    */
+    return (choose 1 when (condición)
+            0 otherwise)
+}
+
+
+/*Unidad #09 Punto 27 Biblioteca*/
+procedure PonerUnaDeCadaColor(){
+    /*
+    Propósito: Poner una de cada color en todo el tablero.
+    Precondición: *Ninguna
+    */
+    IrAPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while (haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)){
+        PonerUnaDeCada()
+        IrASiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    PonerUnaDeCada()
+}
+
+/*Unidad #09 Punto 28 Biblioteca*/
+procedure LimpiarCruzDeColor_(colorALimpiar){
+    /*
+    */
+    Mover(Norte)
+    SacarTodasLasDeColor_(colorALimpiar)
+    Mover(Sur)
+    LimpiadorDeColumnaDeColor_YHacía_(colorALimpiar, Sur)
+    LimpiadorDeFilaSiHay_(colorALimpiar)
+}
+
+procedure LimpiadorDeColumnaDeColor_YHacía_(colorALimpiar, dirección){
+    /*
+    */
+    contadorDeMovimientoDeColumna := 0
+    SacarTodasLasDeColor_(colorALimpiar)
+    while (hayBolitas_Al_(colorALimpiar, dirección)){
+        Mover(dirección)
+        SacarTodasLasDeColor_(colorALimpiar)
+        contadorDeMovimientoDeColumna := contadorDeMovimientoDeColumna + 1 
+    }
+    Mover_VecesAl_(contadorDeMovimientoDeColumna, opuesto(dirección))
+}
+
+procedure LimpiadorDeFilaSiHay_(colorARecorrerYLimpiar){
+    /*
+    */
+    LimpiadorDeFilaOeste(colorARecorrerYLimpiar)
+    LimpiadorDeFilaEste(colorARecorrerYLimpiar)
+    
+}
+
+procedure LimpiadorDeFilaOeste(colorALimpiar){
+    /**/
+    contadorDeMovimientoDeFilaOeste := 0
+    if (hayBolitas_Al_(colorALimpiar, Oeste)){
+        while (hayBolitas_Al_(colorALimpiar, Oeste)){
+            Mover(Oeste)
+            SacarTodasLasDeColor_(colorALimpiar)
+            contadorDeMovimientoDeFilaOeste := contadorDeMovimientoDeFilaOeste + 1
+        }
+        Mover_VecesAl_(contadorDeMovimientoDeFilaOeste, Este)
+    }
+}
+
+procedure LimpiadorDeFilaEste(colorALimpiar){
+    /**/
+    contadorDeMovimientoDeFilaEste := 0
+    if (hayBolitas_Al_(colorALimpiar, Este)){
+        while (hayBolitas_Al_(colorALimpiar, Este)){
+            Mover(Este)
+            SacarTodasLasDeColor_(colorALimpiar)
+            contadorDeMovimientoDeFilaEste := contadorDeMovimientoDeFilaEste + 1
+        }
+        Mover_VecesAl_(contadorDeMovimientoDeFilaEste, Oeste)
+    }
+}
+
+/*Unidad #09 Punto 29*/
+function direcciónHaciaLaCualHayBolitasDe_(color){
+    /*  
+    Propósito: Indica la dirección hacia la cual hay bolitas de *color*.
+    Precondición: *Ninguna
+    Parametros: *color - Color: color a indicar si hay bolitas en algunas de las 4 direcciones primitivas.
+    Tipo: Boole
+    Observación: Es un recorrido de direcciónes desde Norte hasta Oeste en sentido horario hacia la derecha.
+    */
+    movedorDir := minDir()
+    while (movedorDir /= maxDir() &&  not hayCeldasConBolitasHacía_(movedorDir, color)){
+        movedorDir := siguiente(movedorDir)
+    }
+    return(movedorDir)
+}
+
+function hayCeldasConBolitasHacía_(dir, color){
+    /*
+    Propósito: Indica si hay al menos una celda con bolitas de *color* hacia *dir*.
+    Precondición: *Ninguna.
+    Parametros: *dir - Dirección: dirección a mover para buscar bolitas.
+                *color - Color: color a revisar si hay bolitas.
+    Tipo: Boole
+    */
+    while (not hayBolitas(color) && puedeMover(dir)){
+        Mover(dir)
+    }
+    return(hayBolitas(color))
+}
+
+/*Unidad #09 Punto 30*/
+function cantidadDeVecinasConBolitas(){
+    /*
+    Propósito: Indica la cantidad de celdas vecinas que hay alrededor desde las direcciones primitivas y ortogonales.
+    Precondición: *Ninguna
+    Tipo: Número.
+    Observación: Recorrido de direcciones.
+    */
+    cantidadDeCeldasConBolitas := 0
+    dir := minDir()
+    while (dir /= maxDir()){
+        cantidadDeCeldasConBolitas := cantidadDeCeldasConBolitas + unoSi_ceroSino(celdasVecinas(dir)) + unoSi_ceroSino(celdasOrtagonalesVecinas(dir))
+        dir := siguiente(dir)
+    }
+    return(cantidadDeCeldasConBolitas + unoSi_ceroSino(celdasVecinas(dir)) + unoSi_ceroSino(celdasOrtagonalesVecinas(dir)))
+}
+
+function celdasVecinas(priDirección){
+    /*
+    Propósito: Describe si la celda vecina hacia *priDirección* es una celda con bolitas.
+    Precondición: *Ninguna.
+    Parametros: *priDirección - Dirección: dirección a mover.
+    Tipo: Boole
+    */
+    Mover_Si_(priDirección, puedeMover(priDirección))
+    return(esCeldaConBolitas()) 
+}
+
+function celdasOrtagonalesVecinas(segDirección){
+    /*
+    Propósito: Describe si la celda vecina ortogonal hacia *segDirección* es una celda con bolitas.
+    Precondición: *Ninguna.
+    Parametros: *segDirección - Dirección: dirección a mover.
+    Tipo: Boole
+    */
+    Mover_Si_(segDirección, puedeMover(segDirección))
+    Mover_Si_(siguiente(segDirección), puedeMover(siguiente(segDirección)))
+    return(esCeldaConBolitas())
+}
+
+/*Unidad #09 Punto 31*/
+procedure Poner_EnLineaHacia_De_IncrementandoDeA_ComenzandoEn_(cantidadDeCeldas, direcciónAPoner, colorAPoner, incremento, cantidadInicial){
+    /*
+    Propósito: Pone *cantidadInicial* de bolitas en *cantidadDeCeldas* hacía *dirección* del *color* de bolita sobre la fila actual. 
+                aumenta la cantidad de bolitas tomando la cantidad de *incremento* y duplicando hacía la celda siguiente.
+    Precondición: *Ninguna.
+    Parametros: *cantidad - Número: cantidad a colocar bolitas para duplicar.
+                *dirección - Dirección: dirección a poner bolitas.
+                *color - Color: color de bolitas a poner.
+    */
+    cantidadDeCeldasMovidas := cantidadDeCeldas - 1
+    cantidadDeBolitasDeLaCelda := cantidadInicial 
+    Poner_De_Color(cantidadInicial, color)
+    while (puedeMover(direcciónAPoner) && cantidaDeCeldasMovidas /= cantidadDeCeldas - 1){
+        Mover(direcciónAPoner)
+        cantidadDeBolitasDeLaCelda := cantidadDeBolitasDeLaCelda + incremento
+        cantidadDeCeldasMovidas := cantidadDeCeldasMovidas + 1
+        Poner_De_Color(cantidadDeBolitasDeLaCelda, colorAPoner)
+    }
+    Poner_De_Color(cantidadDeBolitasDeLaCelda, colorAPoner)
+}
+
+/*Unidad #09 Punto 32*/
+procedure FibonacciNro_(númeroDePosición){
+    /*
+    Propósito: Representa una posición dado el *número* colocado, de la secuencia de fibonacci.
+    Precondición: *Requiere que sea mayor o igual a cero.
+    Parametros: *númeroDePosición.
+    */
+    if (númeroDePosición == númerosDel1Al10(númeroDePosición)){
+        Poner_De_Color(númerosDel1Al10(númeroDePosición), Negro)
+    } 
+}
+
+function númerosDel1Al10(númeroDePosición){
+    /*
+    Propósito: Selecciona un número de fibonacci segun su *númeroDePosición* a escoger.
+    Precondición: *El *númeroDePosición* debe ser 0 o mayor que 0. Solo hasta el 10
+    Parametros: *númeroDePosición - Número: número de posición a escoger.
+    Tipo: Número
+    */
+    return (choose  1 when (númeroDePosición == 0)
+                    1 when (númeroDePosición == 1)
+                    2 when (númeroDePosición == 2)
+                    3 when (númeroDePosición == 3)
+                    5 when (númeroDePosición == 4)
+                    8 when (númeroDePosición == 5)
+                    13 when (númeroDePosición == 6)
+                    21 when (númeroDePosición == 7)
+                    34 when (númeroDePosición == 8)
+                    55 when (númeroDePosición == 9)
+                    89 when (númeroDePosición == 10)
+                    boom("Solo se puede seleccionar números del 1 al 10") otherwise
+            )
+}
+
+
+/*Unidad #09 Punto 33*/
+function coordenadaXConMásBolitas(){
+    /*
+    Propósito: Indica la coordenada X con más bolitas.
+    Precondición: *Tiene que haber una celda con más bolitas que el resto.
+    Tipo: Número.
+    */
+    IrAlBorde(Oeste)
+    cantidadRecordada := nroBolitasTotal
+    while (puedeMover(Este) && cantidadRecordada < nroBolitasTotal){
+        Mover(Este)
+        cantidadRecordada := máximoEntre_Y_(cantidadRecordada, nroBolitasTotal)
+        
+    }
+    return (coordenadaX())
+}
+
+function coordenadaYConMásBolitas(){
+    /*
+    Propósito: Indica la coordenada Y con más bolitas.
+    Precondición: *Tiene que haber una celda con más bolitas que el resto.
+    Tipo: Número.
+    */
+    IrAlBorde(Sur)
+    cantidadRecordada := nroBolitasTotal
+    while (puedeMover(Norte) && cantidadRecordada < nroBolitasTotal){
+        Mover(Norte)
+        cantidadRecordada := máximoEntre_Y_(cantidadRecordada, nroBolitasTotal)
+        
+    }
+    return (coordenadaY())
+}    
+
+
+function nroBolitasTotal(){
+    /*
+    Propósito: Indica la cantidad de bolitas en total de la celda actual.
+    Precondición: *Ninguna.
+    Tipo: Número
+    */
+    return(nroBolitas(Azul) + nroBolitas(Negro) + nroBolitas(Rojo) + nroBolitas(Verde))
+}
+
+/*Unidad #09 Punto 34*/
+function bordeMásCercanoAl_(dirPrincipal){
+    /*
+    Propósito: indica el borde más cercano a la celda actual.
+    Precondición: *Ninguna
+    Tipo: Dirección
+    Parametros: *dirPrincipal - Dirección: dirección a indicar.
+    */
+    cantidadDeCeldasVistas := 0
+    while (puedeMover(dirPrincipal) && esCeldaConBolitas()){
+        Mover(dirPrincipal)
+        cantidadDeCeldasVistas := cantidadDeCeldasVistas + 1
+    }
+    return (cantidadDeCeldasVistas)
+}
+
+function bordeMásCercano(){
+    /*
+    Propósito: indica el borde más cercano a la celda actual.
+    Precondición: *Ninguna
+    Tipo: Dirección
+    */
+    cantidadDeBordeNorte := bordeMásCercanoAl_(Norte)
+    cantidadDeBordeEste := bordeMásCercanoAl_(Este)
+    cantidadDeBordeSur := bordeMásCercanoAl_(Sur)
+    cantidadDeBordeOeste := bordeMásCercanoAl_(Oeste)
+    
+    return  (
+                choose  cantidadDeBordeNorte    when    (cantidadDeBordeNorte < cantidadDeBordeEste && cantidadDeBordeSur && cantidadDeBordeOeste)
+                        cantidadDeBordeEste     when    (cantidadDeBordeEste < cantidadDeBordeNorte && cantidadDeBordeSur && cantidadDeBordeOeste)
+                        cantidadDeBordeSur      when    (cantidadDeBordeSur < cantidadDeBordeNorte && cantidadDeBordeEste && cantidadDeBordeOeste)
+                        cantidadDeBordeOeste    otherwise
+            
+            )
+}
+

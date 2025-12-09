@@ -1,0 +1,172 @@
+program {
+    
+}
+
+
+/*
+    Trabajo Practico de Ajedrez 3
+    Estudiante: Eric Castillo
+*/
+
+type ColorDePieza is variant{
+    /*
+    PROPÓSITO. Modelar el color utilizado por un jugador en una partida de ajedrez.
+    */
+
+case Blanco	{}
+case Oscuro	{}
+
+}
+
+type TipoDePieza is variant{
+    /*
+    PROPÓSITO. Modela el tipo de pieza.
+    */
+
+case Peon	    {}
+case Caballo    {}
+case Alfil	    {}
+case Torre	    {}
+case Reina	    {}
+case Rey	    {}
+}
+
+
+type Pieza is record{
+    /*PROPÓSITO. Modela una pieza del ajedrez
+    INVARIANTE DE REPRESENTACIÓN. La pieza corresponde a una del set estándar de fichas de este juego.
+    */
+
+field clase				// TipoDePieza
+field color				// ColorDePieza
+field piezaEspecial 			// Booleano
+field posición				// Coordenada
+}
+
+type Coordenada is record{
+    /*
+    PROPÓSITO. Modela la coordenada cartesiana de una ubicación del tablero.
+    INVARIANTE DE REPRESENTACIÓN. Las componentes de las coordenadas son números no negativos.
+    */
+
+field coordenadaX	// Número
+field coordenadaY	// Número
+}
+
+/*Ejercicio 1 Ajedrez*/
+function puntosAGanarPor_(colorDePieza){
+    /*
+    Propósito: Describe los puntos a ganar del color *colorDePieza* que representa al jugardor 
+    Precondición: *Ninguna.
+    Parametros: *colorDePieza - ColorDePieza: color de jugador a colocar.
+    Tipo: Número.
+    */
+    return  (choose 1 when (hayPiezaAca() && piezaAca() == clase(Peon))
+                    3 when (hayPiezaAca() && piezaAca() == clase(Caballo))
+                    3 when (hayPiezaAca() && piezaAca() == clase(Alfil))
+                    5 when (hayPiezaAca() && piezaAca() == clase(Torre))
+                    9 when (hayPiezaAca() && piezaAca() == clase(Reina))
+                    0 otherwise
+            )
+    
+    
+}
+
+/*Ejercicio 2 Ajedrez*/
+function listaDePiezasAlrededor(){
+    /*
+    Propósito: lista que describe las piezas que hay alrededor de la celda actual. Incluyendo celdas ortogonales
+    Precondición: *Ninguna.
+    Tipo: Lista
+    Observación: Recorrido de lista de piezas de alrededor.
+    */
+    direcciónCambiante := minDir()
+    piezasAlrededor := []
+    while (direcciónCambiante /= maxDir){
+        direcciónCambiante := siguiente(direcciónCambiante)
+        piezasAlrededor := piezasAlrededor ++ listaDePiezasSiHayAl_(direcciónCambiante) ++ listaDePiezasSiguientesDe_(direcciónCambiante)
+    }
+    return(piezasAlrededor)
+}
+
+
+/*Ejercicio de prueba*/
+function hayPiezasAl_(dirección){
+    /*
+    Proposito: Indica si hay piezas al siguiente de *dirección*.
+    Precondición: *Ninguna.
+    Parametros: *dirección* - dirección a colocar.
+    Tipo: Boole
+    */
+    Mover(dirección)
+    return(hayPiezaAca())
+}
+
+/*Ejercicio de prueba*/
+function hayPiezasSiguientesAl_(dirección){
+    /*
+    Proposito: Indica si hay piezas al siguiente de *dirección*.
+    Precondición: *Ninguna.
+    Parametros: *dirección* - dirección a colocar.
+    Tipo: Boole
+    */
+    Mover(dirección)
+    Mover(siguiente(dirección))
+    return(hayPiezaAca())
+}
+
+/*Ejercicio de prueba*/
+function listaDePiezasSiHayAl_(dirección){
+    /*
+    Proposito: Agrega una pieza a la lista si hay hacía *dirección*.
+    Precondición: *Ninguna.
+    Parametros: *dirección - dirección: dirección a colocar.
+    Tipo: Lista
+    */
+    Mover(dirección)
+    return  (choose [piezaAca()] when (hayPiezaAca())
+            [] otherwise)
+}
+
+/*Ejercicio de prueba*/
+function listaDePiezasSiguientesDe_(dirección){
+    /*
+    Proposito: Agrega una pieza a la lista si hay en la *dirección* siguiente de esta.
+    Precondición: *Ninguna.
+    Parametros: *dirección - dirección: dirección a colocar.
+    Tipo: Lista
+    */
+    Mover(direccion)
+    Mover(siguiente(direccion))
+    return  (choose [piezaAca()]  when (hayPiezaAca())
+            [] otherwise)
+}
+
+
+
+
+/*Ejercicio 3 Ajedrez*/
+function hayEn_PiezaEspecial(listaDePiezas){
+    /* 
+    Proposito: Indica si hay una pieza especial en la lista *listaDePiezas*.
+    Precondicion:   *Ninguna.
+    Parametros:     *listaDePiezas -Lista: La lista de pieza a indicar si hay.
+    Tipo: Boole
+    */
+    listaARecorrer := listaDePiezas
+    while (not esVacia(listaARecorrer) && laPieza_EsEspecial(primero(listaARecorrer))){
+        listaARecorrer:= resto(listaARecorrer)
+    }
+    return(not esVacia(listaARecorrer))
+}
+
+function laPieza_EsEspecial(unaPieza){
+    /* 
+    Proposito: Indica si la pieza *unaPieza* es una pieza especial.
+    Parametro:  *unaPieza - Pieza: La pieza a determinar.
+    Precondicion:   *Requiere que haya una pieza *unaPieza* en la ubicacion actual.
+    Tipo:Boole
+    */
+    return(piezaEspecial(unaPieza))
+}
+

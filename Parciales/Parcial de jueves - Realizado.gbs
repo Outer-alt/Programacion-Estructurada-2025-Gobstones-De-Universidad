@@ -1,0 +1,205 @@
+program {
+    
+}
+
+/*
+1) Definir cantidadDeCamasEn_De_, que dado un numero de distrito y una lista no repetida de hospitales con al menos un elemento,
+describe le total de camas con que se cuenta en dicho distrito.
+
+2) Definir la funcion persona_ConAlgunRescatistaMedicoResponsable, que nos indica si una persona determinada por parametro tiene
+algun rescatista asociado que sea medico responsable.
+
+3) Definir la funcion soloDelTurno_En_, que dados respectivamente un turno y una lista de rescatistas, describe una nueva lista, 
+de tipo rescatista, con solo aquellos que trabajan en el 
+
+*/
+
+/*Primer Punto*/
+function cantidadDeCamasEn_De_(unDistrito, unaListaDeHospitales){
+    /*
+    Propósito:  Describe el total de camas del distrito dado el  *númeroDeDistrito* y *unaListaDeHospitales
+                no repetida, con al menos un elemento.
+                
+    Precondición: *Requiere que en *unaListaDeHospitales* sea una lista sin repetidos.
+    Parametros: *númeroDeDistrito - Número: número de distrito a colocar.
+                *unaListaDeHospitales - Lista de Hospital: lista de hospital a colocar.
+    Tipo: Número.
+    */
+    listaAuxiliar := unaListaDeHospitales
+    camasContadas := 0
+    while (not esVacía(listaAuxiliar)){
+        camasContadas := camasContadas + capacidadDe_Si_(primero(listaAuxiliar), esDistrito_De_(unDistrito, primero(listaAuxiliar)))
+        listaAuxiliar := resto(listaAuxiliar)
+    }
+    return(listaAuxiliar)
+    
+}
+
+function capacidadDe_Si_(unHospital, condición){
+    /*
+    Propósito: Describe la capacidad de *unHospital* solo si se cumple *condición* y 0 sino.
+    Precondición: *Ninguna.
+    Parametros: *unHospital - Hospital: hospital a colocar.
+                *condición - Boole: condición a evaluar.
+    Tipo: Número
+    */
+    return  (choose     capacidad(unHospital) when (condición)
+                        0 otherwise
+            )
+}
+
+function esDistrito_De_(númeroDeDistrito, unHospital){
+    /*
+    Propósito: Indica si el distritoEmplazamiento de *unHospital* es igual al *númeroDeDistrito*.
+    Precondición: *Ninguna.
+    Parametros: *númeroDeDistrito - Número: número de distrito a colocar.
+                *unHospital - Hospital: hospital a colocar.
+    Tipo: Boole
+    */
+    return(númeroDeDistrito == distritoEmplazamiento(unHospital))
+    
+}
+
+
+/*Segundo Punto
+2) Definir la funcion persona_ConAlgunRescatistaMedicoResponsable, que nos indica si una persona determinada por parametro tiene
+algun rescatista asociado que sea medico responsable.
+
+*/
+
+
+function persona_ConAlgunRescatistaMedicoResponsable(unaPersona){
+    /*
+    Propósito: Indica si una persona *unaPersona* tiene algun rescatista asociado que sea medico responsable.
+    Precondición: *Ninguno
+    Parametros: *unaPersona - Persona: persona a revisar si tiene un rescatista como medico responsable.
+    Tipo: Boole
+    */
+    listaAuxiliar := rescatistaUtilizados(unaPersona)
+    while (noEsVacía_YNoEsMedicoResponsable_(listaAuxiliar, primero(listaAuxiliar))){
+        listaAuxiliar := resto(listaAuxiliar)
+    }
+    return (not esVacía(listaAuxiliar) && esMedicoResponsable(primero(listaAuxiliar)))
+}
+
+function noEsVacía_YNoEsMedicoResponsable_(unaLista, unRescatista){
+    /*
+    Propósito: Indica si no es vacía *unaLista* y si *unRescatista* no es medico responsable.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: lista a colocar.
+                *unRescatista - Rescatista: Rescatista a evaluar si no es responsable.
+    Tipo: Boole
+    */
+    return(not esVacía(unaLista) && not esMedicoResponsable)
+}
+
+
+/*
+3) Definir la funcion soloDelTurno_En_, que dados respectivamente un turno y una lista de rescatistas, describe una nueva lista, 
+de tipo rescatista, con solo aquellos que trabajan en el 
+*/
+
+function soloDelTurno_En_(unTurno, unaListaDeRescatistas){
+    /*
+    Propósito: Describe una nueva lista de rescatistas provenientes de *unaLista* que trabajen solo en el turno *unTurno*.
+    Precondición: *Ninguno.
+    Parametros: *unTurno - Turno: turno de rescatistas a revisar.
+                *unaLista - Lista: lista a revisar rescatistas con el turno *unTurno*.
+    Tipo: Lista de Rescatistas.
+    */
+    listaAuxiliar := unaLista
+    listaDeRescatistasEnTurno := []
+    while (not esVacía(listaAuxiliar)){
+        listaDeRescatistasEnTurno :=    concatenar_Con_SoloSi_(listaDeRescatistasEnTurno, listaDeRescatistasEnTurno, 
+                                         Un_TrabajanEn_(primero(listaAuxiliar), turnos(unTurno))
+        listaAuxiliar := resto(listaAuxiliar))
+    }
+    return(listaDeRescatistasEnTurno)
+
+}
+
+function concatenar_Con_SoloSi_(unaLista, otraLista, condición){
+    /*
+    Propósito: Concatena *unaLista* con *otraLista*.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - Lista: lista a colocar.
+                *otraLista - Lista: lista a colocar.
+    */
+    return(unaLista ++ singular_Si_VacíaSino(unaLista), condición))
+    
+}
+
+
+function Un_TrabajanEn_(unRescatista, unTurno){
+    /*
+    Propósito: Indica si los de *unTurno* trabajaran en *otroTurno*.
+    Precondición: *Ninguna.
+    Parametros: *unTurno - Turno: turno a colocar para comparar.
+                *otroTurno - Turno: turno a colocar para comparar.
+    Tipo: Boole
+    */
+    return(contiene_A_(unRescatista, unTurno))
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function singular_(unElemento){
+    /*
+    Propósito: Describe una lista con un solo elemento de *unElemento*.
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Sobrecargado: elemento unico a devolver en lista.
+    Tipo: Lista
+    */
+    return([unElemento])
+}
+
+function esSingular_(unaLista){
+    /*
+    Propósito: Indica si *unaLista* es singular.
+    Precondición: *Ninguna.
+    Parametros: *unaLista - lista a revisar si es singular.
+    Tipo: Boole
+    */
+    return(not esVacía(unaLista) && esVacía(resto(unaLista)))
+}
+
+function singular_Si_VacíaSino(unElemento, condición){
+    /*
+    Propósito: Describe una lista singular de *unElemento* solo si *condición* se cumple, sino es una lista vacía.
+    Precondición: *Ninguna.
+    Parametros: *unElemento - Sobrecargado: elemento en lista a retornar.
+                *condición - Boole: condición a evaluar.
+    Tipo: Lista
+    */
+    return  (choose singular_(unElemento) when (condición)
+                    [] otherwise
+            )
+}

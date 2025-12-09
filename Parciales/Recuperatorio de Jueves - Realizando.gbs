@@ -1,0 +1,57 @@
+program {
+    return()
+}
+
+/*
+1) Crear el tipo de registro Ambulancia, el cual facilitara el trabajo de los rescatistas para llegar a tiempo
+a las emergencias. El mismo consta de un "Chofer", el cual es una Persona (se asume que el chofer no esta en emergencia),
+ un "rescatista" del tipo Rescatista, un "tipoDeUnidad" que es la variante TipoDeUnidad (el cual hay que crear con los casos
+ (Niños, Adultos), y un número de unidad que va del 1 al 100. Luego crear la función nuevaAMbulanciaCon_Y_Y_Y, que retorne 
+ una Ambulancia con sus campos asignados por valores que se pasan por parámetro.
+*/
+
+type Ambulancia is record{
+    /*
+    Propósito: Modelar una ambulancía.
+    INV.REP:
+        *El chofer es una persona que se asume que no esta en emergencia
+        *El número de unidad es un número que va del 1 al 100.
+    */
+    field chofer        //Persona
+    field rescatista    //Rescatista
+    field tipoDeUnidad  //tipoDeUnidad
+    field númeroDeUnidad //Número
+}
+
+type TipoDeUnidad is variant{
+    /*
+    Propósito: Modela un tipo de unidad de la ambulancía.
+    */
+    case Niños {}
+    case Adultos {}
+}
+
+function nuevaAmbulanciaCon_Y_Y_Y_(unChofer, unRescatista, tipoDeUnidad, númeroDeUnidad){
+    /*
+    Propósito: Constructor que incluye *unaPersona*, *unRescatista*, *tipoDeUnidad*, *númeroDeUnidad* para armar una ambulancia.
+    Precondición: Ninguna.
+    Parametros: *unChofer - Persona: persona a colocar como chofer de ambulancia.
+                *unRescatista - Rescatista: rescatista a asignar en ambulancía.
+                *tipoDeUnidad - TipoDeUnidad: variantes de tipo de unidad a asignar en ambulancia.
+                *númeroDeUnidad - número: Número de unidad a asignar.
+    Tipo: Constructor
+    */
+    return (Ambulancia  
+                        (
+                            chofer <- unaPersona
+                            rescatista <- unRescatista
+                            tipoDeUnidad <- tipoDeUnidad
+                            númeroDeUnidad <- númeroDeUnidad
+                        )
+            )
+}
+
+
+
+
+
